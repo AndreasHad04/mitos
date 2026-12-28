@@ -70,7 +70,7 @@ The two ways differ for two reasons. Judge B asks along the flat sheet and leave
 
 [atlas-fiber-2D](https://github.com/Qualzz/atlas-fiber-2D) by Qual came out on 28 December (code and weights MIT). Its README says what it is for: "Trace broad papyrus fibers from a single grayscale CT flatten." It also gives widths and proposes links over gaps, and calls those hypotheses. I ran it as it comes on one flat picture of each turn, 9.6 µm a pixel, and put its lines into the scan with `place`, along the same surfaces as mine.
 
-It looks at one layer, so the picture has to show the right one. On PHerc. 332 the surfaces lie on the fibre side of the sheet, there I took the surface itself. Those of PHerc. 1451 and 1667 run nearer to its middle. There the number of its own lines (5 mm and longer, round the scroll) chose the layer, on turns 14, 28, 42, 56 and 70 of PHerc. 1451 and 7, 16, 25 and 34 of PHerc. 1667, named before. The hand traced fibres had no say.
+It looks at one layer, so the picture has to show the right one. On PHerc. 332 the surfaces lie on the fibre side of the sheet, there I took the surface itself. The released turns of PHerc. 1451 and 1667 were not laid on that layer. There the number of its own lines (5 mm and longer, round the scroll) chose the layer, on turns 14, 28, 42, 56 and 70 of PHerc. 1451 and 7, 16, 25 and 34 of PHerc. 1667, named before. The hand traced fibres had no say.
 
 | PHerc. 1451, µm outside of the surface | -77 | -58 | -38 | -19 | 0 | +10 | +19 | +29 | +38 | +58 | +77 | +96 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ I kept the fibres that run round the scroll and are 5 mm and longer:
 | PHerc. 1451 | 8,489 | 74.06 | 7.5 mm | 56.9 mm | 19 µm outside of the surface |
 | PHerc. 1667 | 2,581 | 25.82 | 8.3 mm | 48.0 mm | 19 µm outside of the surface |
 
-They are in the release as stores of their own and in the joined ones, every line names its source. A line runs straight across the gaps the net links (1.2 mm at most), the widths are not in the store, and a line ends where its turn ends.
+They are in the release as stores of their own, every line names its source. A line runs straight across the gaps the net links (1.2 mm at most), the widths are not in the store, and a line ends where its turn ends.
 
 ## Both sets joined
 
