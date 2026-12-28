@@ -95,7 +95,7 @@ It takes the fibre nearest to the place, that can be the one beside. On half of 
 
 ## The files in VC3D
 
-The official build e875441 of 24 November opened the three stores on the public scans. It lists all 10,915, 31,105 and 0 fibres with their lengths, takes them by itself for fibres that run round (H), and opens the ones I picked.
+The official build e875441 of 24 November opened the three stores on the public scans. It lists all 10,915, 31,105 and 5,404 fibres with their lengths, takes them by itself for fibres that run round (H), and opens the ones I picked.
 
 ## Time
 
@@ -105,7 +105,7 @@ The official build e875441 of 24 November opened the three stores on the public 
 | laptop processor, four threads | 4.7 cm² | 305 s | 11 min |
 | laptop processor, two threads | 4.7 cm² | 478 s | 17 min |
 
-The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took ? s on the card beside another program. A whole turn takes 9.6 GB of the card. With less than 13 GB free the program works in smaller pieces and needs 2.9 GB, tried with the memory held down to 11, 7.5 and 5.5 GB: 56, 48, 56 s for a turn of 39 cm², the same lines. `follow` reads what it needs from the bucket: 37.7 and 43.6 mm of fibre took 103 and 158 s on the processor for 688 and 786 MB of scan, most of that is the download. An Apple GPU was not tried.
+The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took 1,008 s on the card beside another program. A whole turn takes 9.6 GB of the card. With less than 13 GB free the program works in smaller pieces and needs 2.9 GB, tried with the memory held down to 11, 7.5 and 5.5 GB: 56, 48, 56 s for a turn of 39 cm², the same lines. `follow` reads what it needs from the bucket: 37.7 and 43.6 mm of fibre took 103 and 158 s on the processor for 688 and 786 MB of scan, most of that is the download. An Apple GPU was not tried.
 
 ## What failed
 

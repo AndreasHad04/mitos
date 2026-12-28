@@ -38,7 +38,7 @@ That is counted along the sheet. A stricter count in the scan, with every fault 
 | --- | --- | --- | --- | --- | --- |
 | PHerc. 332 | 10,915 | 138.09 | 8.7 mm | 182.3 mm | 1,502 |
 | PHerc. 1451 | 31,105 | 315.16 | 8.0 mm | 99.9 mm | 2,341 |
-| PHerc. 1667 | 5,324 | 61.51 | 8.7 mm | 105.2 mm | 603 |
+| PHerc. 1667 | 5,404 | 63.51 | 8.7 mm | 104.6 mm | 637 |
 
 They are in the [release](https://github.com/AndreasHad04/mitos/releases), cut where the chance falls under .85. I know of no hand traced fibres in PHerc. 1667. A general image model looked at 40 random pieces of 10 mm there: 39 stay on one fibre, one it couldn't tell. It turned down all ten pieces moved aside by 0.15 mm.
 
