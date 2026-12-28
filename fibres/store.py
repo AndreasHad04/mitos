@@ -94,8 +94,8 @@ def vcobj(path, fibres, volume, um, author='mitos'):
         geometry = compact(dict(arrays=parts, attributes={}, coordinate_system='source_xyz', format_version=1, kind='fiber',
                                 sequences=dict(control_points=points, line_points=dict(annotations=None))))
         about = dict(coordinates=dict(scale_factor=1.0, volume_uuid=volume),
-                     source=dict(model_only=True, method='followed on a flat sheet by a net',
-                                 lowest_chance=round(f['low'], 3), mean_chance=round(f['mean'], 3)))
+                     source=f.get('source') or dict(model_only=True, method='followed on a flat sheet by a net',
+                                                    lowest_chance=round(f['low'], 3), mean_chance=round(f['mean'], 3)))
         u = uuid.uuid4()
         row = dict(id=i, uuid=u.bytes, state=0, lifecycle_epoch='', kind='fiber', name=f['name'], commit_sequence=1,
                    version=1, created_by=author, created_at=now, created_host='',

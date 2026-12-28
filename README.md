@@ -2,7 +2,9 @@
 
 ![A piece of PHerc. 332, bare and with the lines](figures/fibres.jpg)
 
-On the inner face of a scroll the fibres run round it, so one fibre keeps you on one sheet. By hand that takes a click every few millimetres. This program follows fibres on a flat sheet (tifxyz) and writes them in scan coordinates as a store that VC3D opens.
+On the inner face of a scroll the fibres run round it, so one fibre keeps you on one sheet. By hand that's a click every few millimetres. This program follows fibres on a flat sheet (tifxyz) and writes them in scan coordinates as a store that VC3D opens.
+
+To trace the broad fibres of a flat piece, with widths and links over gaps, take [atlas-fiber-2D](https://github.com/Qualzz/atlas-fiber-2D) by Qual. MITOS goes on from a place you pick, over the end of a turn into the next.
 
 **[The fibres of three scrolls in 3D](https://andreashad04.github.io/mitos/)**
 
@@ -51,8 +53,8 @@ They are in the [release](https://github.com/AndreasHad04/mitos/releases), cut w
 
 ## Other tools
 
-VC3D has a follower of its own that goes through the volume. [Automated Fiber Volumes](https://github.com/Qualzz/AVF_SPLINE_GENERATOR) by Qual and [fibrs](https://github.com/praveenperera/fibrs) by Praveen Perera trace whole scans. Qual's [atlas-fiber-2D](https://github.com/Qualzz/atlas-fiber-2D) came out while I was finishing this, it finds broad fibres in a flat picture, on a good surface more than mine. Mine looks at twelve depths, puts the lines into the scan and goes on into the next turn.
+VC3D has its own follower in the volume. [Automated Fiber Volumes](https://github.com/Qualzz/AVF_SPLINE_GENERATOR) by Qual and [fibrs](https://github.com/praveenperera/fibrs) by Praveen Perera trace whole scans. The release also has the lines of atlas-fiber-2D on PHerc. 332, put into the scan ([numbers](NOTES.md)).
 
 ## Licence and thanks
 
-Code MIT, weights and lines CC BY-NC 4.0. They come from scans and hand traced fibres of the [Vesuvius Challenge](https://scrollprize.org/data), thanks to everybody who traced them. How it was made and what failed: [NOTES.md](NOTES.md).
+Code MIT, weights and lines CC BY-NC 4.0. They come from scans and hand traced fibres of the [Vesuvius Challenge](https://scrollprize.org/data), thanks to everybody who traced them. What failed: [NOTES.md](NOTES.md).

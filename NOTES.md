@@ -66,6 +66,23 @@ Written apart from judge B: places by length on all hand traced fibres that run 
 
 The two ways differ for two reasons. Judge B asks along the flat sheet and leaves out places where my surface is no longer on the sheet of the fibre, this one counts them as lost. And it measures depth too: of the lines that it calls lost after 10 mm, 36 of 100 on PHerc. 332 and 49 on PHerc. 1451 are at the right height and only too deep or too shallow.
 
+## atlas-fiber-2D on the same turns
+
+[atlas-fiber-2D](https://github.com/Qualzz/atlas-fiber-2D) by Qual came out on 28 December (code and weights MIT). Its README says what it is for: "Trace broad papyrus fibers from a single grayscale CT flatten." It also gives widths and proposes links over gaps, and calls those hypotheses. I ran it as it comes on one flat picture of each turn of PHerc. 332 (the middle depth, 9.6 µm a pixel, 174 s on the card for the 65 turns) and put its lines into the scan along the same surface.
+
+I kept its fibres that run round the scroll and are 5 mm and longer: 7,746 with 114.52 m, middle 10.8 mm, longest 74.0 mm. They are in the release as a store of their own, every line names its source. A line runs straight across the gaps the net links (1.2 mm at most), the widths are not in the store, and a line ends where its turn ends.
+
+The same places and the same questions as for my lines:
+
+| PHerc. 332 | places with a line | 5 mm | 10 mm | 20 mm | 40 mm |
+| --- | --- | --- | --- | --- | --- |
+| judge B, atlas-fiber-2D | 0.657 | 0.937 | 0.953 | 0.932 | 0.846 |
+| judge B, MITOS | 0.502 | 0.952 | 0.952 | 0.932 | 0.800 |
+| stricter check, atlas-fiber-2D | 0.525 | 0.902 | 0.889 | 0.899 | 0.881 |
+| stricter check, MITOS | 0.416 | 0.891 | 0.862 | 0.871 | 0.861 |
+
+The hand traced fibres of PHerc. 332 set the limit of my lines, its limits came with it. On PHerc. 1451 I only tried one depth of the picture and not the others, so there is no fair number from there.
+
 ## A look at PHerc. 1667
 
 Lines of 10 mm and more, a place on them by lot, 40 pieces of 10 mm. Each was shown as bare flat papyrus and with the line as thin dots, twice enlarged. Mixed among them were ten pieces of the same kind with the dots moved aside by 0.15 mm. A general image model answered for all fifty whether the dots lie on the body of one fibre all the way, before the key was opened. It knew that ten were moved and by how much, not which. Right pieces: 39 yes, 0 no, 1 couldn't be told. Moved pieces: 0 yes, 10 no.
