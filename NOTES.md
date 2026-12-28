@@ -81,7 +81,7 @@ The same places and the same questions as for my lines:
 | stricter check, atlas-fiber-2D | 0.525 | 0.902 | 0.889 | 0.899 | 0.881 |
 | stricter check, MITOS | 0.416 | 0.891 | 0.862 | 0.871 | 0.861 |
 
-The hand traced fibres of PHerc. 332 set the limit of my lines, its limits came with it. On PHerc. 1451 I only tried one depth of the picture and not the others, so there is no fair number from there.
+The hand traced fibres of PHerc. 332 set the limit of my lines, its limits came with it. Its net learned from pieces of 36 papyri, PHerc. 332 among them, mine from two others. On PHerc. 1451 I only tried one depth of the picture and not the others, so there is no fair number from there.
 
 ## A look at PHerc. 1667
 
@@ -121,7 +121,7 @@ The official build e875441 of 24 November opened the three stores on the public 
 | fast graphics card | 10.3 cm² | 10 s | 10 s |
 | laptop processor, four threads | 5.0 cm² | 317 s | 11 min |
 
-The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took 1,008 s on the card beside another program. A whole turn takes 9.6 GB of the card. With less than 13 GB free the program works in smaller pieces and needs 2.9 GB, tried with the memory held down to 11, 7.5 and 5.5 GB: 56, 48, 56 s for a turn of 39 cm², the same lines. `follow` reads what it needs from the bucket: the 43.6 mm of the example took 158 s on the processor for 786 MB of scan, most of that is the download. On a Mac the program takes the processor. With `--device mps` the example gave the same line on an Apple GPU, but another program that was using the GPU was thrown out at that moment. `lines` was not tried there.
+The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took 1,008 s on the card beside another program. A whole turn takes 9.6 GB of the card. With less than 13 GB free the program works in smaller pieces and needs 2.9 GB, tried with the memory held down to 11, 7.5 and 5.5 GB: 56, 48, 56 s for a turn of 39 cm², the same lines. `follow` reads what it needs from the bucket: the 43.6 mm of the example took 135 s on the processor for 786 MB of scan, most of that is the download. On a Mac the program takes the processor. With `--device mps` the example gave the same line on an Apple GPU, but another program that was using the GPU was thrown out at that moment. `lines` was not tried there.
 
 ## What failed
 
