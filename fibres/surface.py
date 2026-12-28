@@ -81,9 +81,11 @@ def raw(folder):
     except Exception as e:
         raise SystemExit(f'{folder}: x.tif, y.tif and z.tif can not be read ({e}).')
     ok = np.isfinite(G).all(-1) & (G > 0).all(-1)
-    if os.path.exists(f'{folder}/mask.tif'):
-        mask = tifffile.imread(f'{folder}/mask.tif')
-        ok &= mask > 0 if mask.shape == ok.shape else True
+    if os.path.exists(f'{folder}/mask.tif'):        # may be finer than the grid, VC3D sometimes keeps a picture on a second page
+        mask, (rows, cols) = np.squeeze(tifffile.imread(f'{folder}/mask.tif', key=0)), ok.shape
+        if mask.ndim == 2 and mask.shape[0] % rows == 0 and mask.shape[1] % cols == 0 and mask.size:
+            full = mask >= (255 if mask.max() >= 255 else 1)
+            ok &= full.reshape(rows, mask.shape[0] // rows, cols, mask.shape[1] // cols).all((1, 3))
     if not ok.any():
         raise SystemExit(f'{folder} has no node with a place.')
     return G, ok, meta
