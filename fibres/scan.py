@@ -81,6 +81,7 @@ class Scan:
         z = json.loads(meta)
         self.files, self.level, self.f = files, level, 2 ** level
         self.shape, self.C, self.dtype = tuple(z['shape']), tuple(z['chunks']), np.dtype(z['dtype'])
+        self.middle = [self.shape[k] * self.f / 2 for k in (2, 1)]      # x y, voxels of level 0
         self.sep, self.order = z.get('dimension_separator', '.'), z['order']
         self.codec = None
         if z['compressor']:

@@ -33,7 +33,8 @@ class Sheet:
     @property
     def cm2(self):
         whole = self.ok[:-1, :-1] & self.ok[1:, :-1] & self.ok[:-1, 1:] & self.ok[1:, 1:]
-        return float(whole.sum()) * NODE ** 2 / 1e8
+        a, b = self.G[1:, :-1] - self.G[:-1, :-1], self.G[:-1, 1:] - self.G[:-1, :-1]
+        return float(np.linalg.norm(np.cross(a[whole], b[whole]), axis=1).sum()) * self.um ** 2 / 1e8
 
 
 def normals(G, ok):
@@ -75,7 +76,10 @@ def read(folder, um, turn=None):
     if os.path.exists(f'{folder}/meta.json'):
         with open(f'{folder}/meta.json') as f:
             meta = json.load(f)
-    G = np.stack([tifffile.imread(f'{folder}/{c}.tif') for c in 'xyz'], -1).astype(np.float32)
+    try:
+        G = np.stack([tifffile.imread(f'{folder}/{c}.tif') for c in 'xyz'], -1).astype(np.float32)
+    except Exception as e:
+        raise SystemExit(f'{folder}: x.tif, y.tif and z.tif can not be read ({e}).')
     ok = np.isfinite(G).all(-1) & (G > 0).all(-1)
     if os.path.exists(f'{folder}/mask.tif'):
         mask = tifffile.imread(f'{folder}/mask.tif')
@@ -90,17 +94,22 @@ def read(folder, um, turn=None):
     if gap[1][1] > gap[0][1]:       # the columns run up the scroll
         G, ok, gap = G.swapaxes(0, 1), ok.T, gap[::-1]
     step = [NODE / g[0] for g in gap]
-    if max(abs(s - 1) for s in step) > .04:
+    step = [v if abs(s / v - 1) < .04 else s for s, v in ((s, 2. ** round(np.log2(s))) for s in step)]     # 64 voxels: exactly halved
+    if step != [1., 1.]:
         G, ok = regrid(G, ok, *step)
     if turn is None:
         found = re.search(r'_t(\d+)', os.path.basename(folder.rstrip('/')))
         turn = meta.get('turn', int(found[1]) if found else None)
-    name = str(meta.get('uuid') or os.path.basename(os.path.abspath(folder)))
+    name = str(meta.get('name') or meta.get('uuid') or '')
+    if not name or re.fullmatch(r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}', name):
+        name = os.path.basename(os.path.abspath(folder))
     return Sheet(G, ok, um, re.sub(r'[^\w.-]', '_', name), turn)
 
 
 def folders(path):
     """The folder itself when it is a tifxyz, else all tifxyz in it."""
+    if not os.path.isdir(path):
+        raise SystemExit(f'There is no folder {path}.')
     if os.path.exists(f'{path}/x.tif'):
         return [path]
     found = sorted(f'{path}/{d}' for d in os.listdir(path) if os.path.exists(f'{path}/{d}/x.tif'))
@@ -118,32 +127,39 @@ def voxel(path):
         return json.load(f).get('voxel_um')
 
 
-def load(path, um):
-    """{number of the turn: sheet}"""
+def load(path, um, middle=None):
+    """{number of the turn: sheet}. middle: x y of the middle of the scan."""
     found, out = folders(path), {}
     for i, d in enumerate(found):
         s = read(d, um)
         t = s.turn if s.turn is not None and s.turn not in out else i
         out[t] = s
-    sides(list(out.values()))
+    sides(list(out.values()), middle)
     return dict(sorted(out.items()))
 
 
-def sides(sheets):
-    """Turns that can't tell their outside by themselves (the innermost ones) take the middle of the scroll from the others."""
+def sides(sheets, scan=None):
+    """Turns that can't tell their outside by themselves (the innermost ones) take the middle of the scroll from the others.
+    Small pieces alone take the middle of the scan. Where a piece doesn't face it, the way it bends has to do."""
     known = [s for s in sheets if s.sure_side]
-    if not known or len(known) == len(sheets):
+    if len(known) == len(sheets) or not known and scan is None:
         return
-    rows = np.concatenate([[np.median(s.G[r][s.ok[r]], axis=0) for r in np.flatnonzero(s.ok.sum(1) > 20)] for s in known])
-    edge = np.linspace(rows[:, 2].min(), rows[:, 2].max(), 41)
-    k = np.clip(np.digitize(rows[:, 2], edge) - 1, 0, 39)
-    middle = np.array([np.median(rows[k == i], axis=0) for i in range(40) if (k == i).any()])
+    if known:
+        rows = np.concatenate([[np.median(s.G[r][s.ok[r]], axis=0) for r in np.flatnonzero(s.ok.sum(1) > 20)] for s in known])
+        edge = np.linspace(rows[:, 2].min(), rows[:, 2].max(), 41)
+        k = np.clip(np.digitize(rows[:, 2], edge) - 1, 0, 39)
+        middle = np.array([np.median(rows[k == i], axis=0) for i in range(40) if (k == i).any()])
+    else:
+        middle = np.array([[*scan, 0.]])
+    least = .3 if known else .5
     for s in sheets:
         if not s.sure_side:
             p, n = s.G[s.ok], s.n[s.ok]
             away = np.stack([p[:, a] - np.interp(p[:, 2], middle[:, 2], middle[:, a]) for a in (0, 1)], 1)
             facing = (unit(away) * n[:, :2]).sum(1).mean()
-            s.n, s.sure_side = s.n * np.float32(np.sign(facing) or 1), bool(abs(facing) > .3)
+            s.sure_side = bool(abs(facing) > least)
+            if known or s.sure_side:
+                s.n = s.n * np.float32(np.sign(facing) or 1)
 
 
 def at(A, ok, r, c):

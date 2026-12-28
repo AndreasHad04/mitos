@@ -6,6 +6,7 @@ import torch
 import torch.nn.functional as F
 
 from . import net as N
+from .flat import room
 from .surface import NODE, PX
 
 MM = NODE / 1000        # mm between two profiles
@@ -146,7 +147,7 @@ class Follower:
         """log chance (lines x 96 profiles x 96 rows) and depth of the fibre in layers of 9.6 um"""
         s, chance, depth = self.strip, [], []
         k = torch.where((k >= 0) & (k < s.n), k, -1)
-        many = CROPS[self.dev.type]
+        many = CROPS[self.dev.type] // (1 if room(self.dev) > 13 else 4)
         for a in range(0, len(k), many):
             q = slice(a, a + many)
             x = N.crops(s.A, s.S, s.D, s.H, k[q], base[q], known[q], self.shift[q])

@@ -4,6 +4,7 @@ It sees 96 profiles along the way (48 behind, 48 ahead, 77 um apart) by 96 rows 
 and on its slope ahead: eight depths, the grey of three depths, the share of papyrus, and where the way is known already.
 For every profile it gives how likely the fibre runs at each row, and its depth."""
 import json
+import os
 
 import torch
 import torch.nn as nn
@@ -61,6 +62,8 @@ class Net(nn.Module):
 
 
 def load(path, dev):
+    if not os.path.exists(path):
+        raise SystemExit(f'There are no weights at {path}.')
     from safetensors import safe_open
     with safe_open(path, framework='pt', device='cpu') as f:
         w = json.loads((f.metadata() or {}).get('widths', '[48, 96, 160, 224]'))

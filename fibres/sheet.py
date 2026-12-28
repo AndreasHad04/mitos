@@ -1,11 +1,12 @@
 """All fibres of a sheet, and one fibre from one place."""
 import numpy as np
 import torch
+from scipy.ndimage import gaussian_filter1d
 
 from .flat import Flat
 from .follow import GAP, MM, Follower, Strip, contrast
+from .store import once
 from .surface import PX, NODE, at, project, unit
-from scipy.ndimage import gaussian_filter1d
 
 STOP, SEED, EVERY = .35, .6, 192    # chance under which a line ends, chance of a start, profiles between starts
 FAINT, CLEAR, SHORT = .05, .2, 3.   # contrast under which a line is cut, mean contrast of a line, mm
@@ -229,19 +230,20 @@ def join(L, sheets, joins, sure=.85, least=5.):
                 break
             if len(e):
                 end = p[e[-1]]
-                part.append((p[e], np.full(len(e), t), l['y'][q][e], l['k'][q][e] * PX, l['z'][q][e], l['q'][q][e]))
+                part.append((p[e], np.full(len(e), t), l['y'][q][e], l['k'][q][e] * PX, l['z'][q][e], l['q'][q][e], np.full(len(e), i)))
             at_ = on.get(at_)
         if not part:
             continue
-        P, T, r, c, z, q = (np.concatenate(v) for v in zip(*part))
+        P, T, r, c, z, q, no = (np.concatenate(v) for v in zip(*part))
         far = np.flatnonzero(np.linalg.norm(np.diff(P, axis=0), axis=1) * um > 1680) + 1
-        for no, w in enumerate(np.split(np.arange(len(P)), far)):
+        for w in np.split(np.arange(len(P)), far):
             if len(w) < 8:
                 continue
-            f = fibre(P[w], T[w], q[w], um, f'{sheets[T[w[0]]].name}_{start[1]:05d}' + (f'_{no}' if no else ''))
+            f = fibre(P[w], T[w], q[w], um, f'{sheets[T[w[0]]].name}_{no[w[0]]:05d}')
             if f['mm'] >= least:
                 f['rcz'] = np.stack([r[w], c[w], z[w]], 1)     # where it runs on the sheets, in pixels and layers
                 out.append(f)
+    once(out)
     return out
 
 
@@ -251,31 +253,22 @@ def fibre(P, T, q, um, name):
                 mm=float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum() * um / 1000))
 
 
-def outside(s, scan, net, dev):
-    """Turns the normals of a small piece to the side on which the net sees fibres better. -> chances (now, other way)"""
-    r, c = (int(v) for v in np.median(np.argwhere(s.ok), axis=0))
-    piece = s.crop(max(r - 32, 0), r + 33, max(c - 64, 0), c + 65)
-    seen = []
-    for _ in (0, 1):
-        f = Flat(piece, scan, dev).whole()
-        fo = Follower(Strip(0, lambda t: (f.A, f.S, f.D), ext=0), net)
-        q = [starts(fo, k)[1] for k in range(16, max(f.n - 8, 17), 16)]
-        seen.append(float(sum(v.sum() for v in q)))
-        piece.n = -piece.n
-    if seen[1] > seen[0]:
-        s.n = -s.n
-    return seen
+def nearest(sheets, place):
+    """The sheet a place lies on: (um away, turn, pixel row, profile, um along the normal)"""
+    found = []
+    for t, s in sheets.items():
+        q, r, c, d, side = project(place[None], s, 600.)
+        if len(q):
+            found.append((abs(d[0]) + side[0], t, r[0] * PX, c[0], d[0]))
+    return min(found) if found else None
 
 
 def one(sheets, joins, scan, net, dev, place, mm=40., sure=.85):
     """The fibre at one place, followed MM both ways. Only what the net has to see is read from the scan."""
-    best = None
-    for t, s in sheets.items():
-        q, r, c, d, side = project(place[None], s, 600.)
-        if len(q) and (best is None or abs(d[0]) + side[0] < best[0]):
-            best = (abs(d[0]) + side[0], t, r[0] * PX, c[0], d[0])
+    best = nearest(sheets, place)
     if best is None:
-        raise SystemExit('The place lies more than .6 mm away from the segment.')
+        raise SystemExit('The place lies more than .6 mm away from the segment.' + (
+            ' Read as x y z it lies on it, so type it the other way round (z y x).' if nearest(sheets, place[::-1]) else ''))
     _, t, row, k, depth = best
     s, far = sheets[t], int(mm / MM) + 16
     ext = far + 60 if joins and (k < far + 60 or k > s.ok.shape[1] - far - 60) else 0
@@ -311,6 +304,8 @@ def one(sheets, joins, scan, net, dev, place, mm=40., sure=.85):
     parts, size = [(t, np.zeros(2), np.zeros(2))], 32
     while True:
         missing = [lay(k + w * a, y, parts) for w, (a, y) in ways.items()]
+        if size == 32 and not flat[t].A.any():
+            raise SystemExit('The scan is empty at this place. Is it the scan the segment was made on?')
         strip = Strip(t, load, joins, ext)
         parts, fo = strip.parts, Follower(strip, net)
         k0 = int(round(k)) + ext

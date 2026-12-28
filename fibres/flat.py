@@ -1,5 +1,7 @@
 """Lays a sheet flat out of the scan and makes the profiles the net looks at: every 8 pixels along the sheet a line of
 pixels up the scroll, at twelve depths round the surface."""
+import functools
+
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -108,6 +110,12 @@ def profiles(P):
     return torch.stack(A), torch.stack(S), (m.T * 255).round().to(torch.uint8)
 
 
+@functools.lru_cache(None)
+def room(dev):
+    """GB that were free on the card at the start, more than enough for everything else."""
+    return torch.cuda.mem_get_info(dev)[0] / 2 ** 30 if dev.type == 'cuda' else 1e9
+
+
 class Flat:
     """The profiles of one sheet, filled in where they are needed."""
 
@@ -132,8 +140,10 @@ class Flat:
         self.A[:, to[0], to[1]], self.S[:, to[0], to[1]], self.D[to] = A[:, k, y], S[:, k, y], D[k, y]
 
     def whole(self, step=None):
-        """All of it, in strips of STEP nodes along the sheet."""
+        """All of it, in strips of STEP nodes along the sheet. A small card gets them in pieces."""
         step = step or max(min(512, 4000000 // max(self.H * PX, 1)), 64)
+        high = self.H if room(self.dev) > 13 else 256
         for c in range(0, self.n, step):
-            self.fill(0, 10 ** 9, c, c + step)
+            for r in range(0, self.H // PX, high):
+                self.fill(r, r + high, c, c + step)
         return self

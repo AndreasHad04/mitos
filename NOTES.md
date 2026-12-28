@@ -8,6 +8,8 @@
 4. For all fibres of a sheet the net is asked at every sixth row in columns 5 to 15 mm apart. Places where it is sure are starts, and every start is followed both ways. A line stays where the fibre stands out from what is beside it, and ends where the mean chance over 1.5 mm falls under .85.
 5. Where a turn ends, the next one is laid behind it, and a line that goes on there is joined. The points go back into the scan with the depth of the fibre.
 
+The program has to know which side of the sheet is the outside of the scroll. A turn that goes round tells it by itself. A small piece alone takes the direction away from the middle of the scan, and where it doesn't face that middle, the way it bends. On 9,600 pieces by lot of three scrolls this was right for 96 to 99 of 100 pieces of 3 mm and for all of 10 and 20 mm. A wrong side does little harm: on the six turns of PHerc. 332 used below, with the depths upside down, there are 1,405 lines in place of 1,306, and 80 of 100 parts of the first lines still have one within 20 µm.
+
 The net learned from hand traced fibres of two scrolls: 14.5 m of Paris 4 and 6.4 m of PHerc. MANB, 13 minutes on one card. A stretch of a fibre is shown with gaps, noise and wrong slopes, and it has to say where the fibre goes.
 
 ## Judge A: one start, does it stay
@@ -22,9 +24,9 @@ Starts by lot on hand traced fibres, one every 4 mm of fibre, way by lot. The ne
 | straight on, PHerc. 1451 | 0.086 | 0.048 | 0.030 | 0.017 | 0.032 | 0.020 |
 | PHerc. 332 on the picture of the turn outside | 0.303 | 0.204 | 0.116 | 0.062 | 0.158 | 0.086 |
 
-The error of the first row (fibres drawn again) is 0.011, 0.017, 0.020, 0.032, that of the second 0.009, 0.013, 0.021, 0.037. Starts that count at 10 mm: 1,556 and 1,966, there my turn had left the sheet at 331 and 952 more.
+The error of the first row (fibres drawn again) is 0.011, 0.017, 0.020, 0.032, that of the second 0.009, 0.013, 0.021, 0.037. Starts that count at 10 mm: 1,556 and 1,966, there my turn had left the sheet at 331 and 952 more. On the six innermost turns of PHerc. 1451 the depths were upside down in this run. With them put right it is 0.852 at 10 mm and 0.791 at 20 mm.
 
-Bars set before: .85 at 10 mm and .70 at 20 mm. PHerc. 332 passes both, PHerc. 1451 the second, the first is missed by .006. PHerc. 332 was looked at three times on the way (without a net, with a net from PHerc. MANB alone, with this one), PHerc. 1451 once. Its turns are the released ones, their surface lies further from the fibres than that of PHerc. 332.
+Bars set before: .85 at 10 mm and .70 at 20 mm. PHerc. 332 passes both, PHerc. 1451 the second, the first is missed by .006. PHerc. 332 was tested three times on the way (without a net, with a net from PHerc. MANB alone, with this one), PHerc. 1451 once. Its turns are the [released ones](https://github.com/AndreasHad04/voluta-pherc1451), as are those of [PHerc. 1667](https://github.com/AndreasHad04/voluta-pherc1667), so both can be repeated. The 65 turns of PHerc. 332 used here lie closer to the fibre side of the sheet and aren't public.
 
 Lines know how sure they are. Counted by the lowest chance over 1.5 mm of the way:
 
@@ -40,6 +42,7 @@ The limit of .85 was read from PHerc. 332, PHerc. 1451 had no say in it.
 Places by lot on hand traced fibres. Does a finished line (cut at .85, 5 mm and more) run within 40 µm there, and is it still on the same fibre further on? Nothing was started at these places.
 
 PHerc. 332: a line at 1,080 of 2,153 places (0.502).
+PHerc. 1451: a line at 1,217 of 3,449 places (0.353).
 
 |  | still on it | on another | ended before | share of those that go on |
 | --- | --- | --- | --- | --- |
@@ -47,30 +50,62 @@ PHerc. 332: a line at 1,080 of 2,153 places (0.502).
 | PHerc. 332, 10 mm | 396 | 20 | 510 | 0.952 |
 | PHerc. 332, 20 mm | 193 | 14 | 600 | 0.932 |
 | PHerc. 332, 40 mm | 56 | 14 | 528 | 0.800 |
+| PHerc. 1451, 5 mm | 563 | 55 | 398 | 0.911 |
+| PHerc. 1451, 10 mm | 261 | 22 | 632 | 0.922 |
+| PHerc. 1451, 20 mm | 70 | 13 | 697 | 0.843 |
+| PHerc. 1451, 40 mm | 18 | 6 | 530 | 0.750 |
 
 ## A stricter check in the scan
 
-?
+Written apart from judge B: places by length on all hand traced fibres that run round, the nearest line within 40 µm in the scan that runs the same way, both ways from there. After so many mm, is the line still within 40 µm of the same fibre?
+
+| share of those that go on | 5 mm | 10 mm | 20 mm | 40 mm | places with a line |
+| --- | --- | --- | --- | --- | --- |
+| PHerc. 332 | 0.891 | 0.862 | 0.871 | 0.861 | 0.416 |
+| PHerc. 1451 | 0.822 | 0.782 | 0.734 | 0.750 | 0.265 |
+
+The two ways differ for two reasons. Judge B asks along the flat sheet and leaves out places where my surface is no longer on the sheet of the fibre, this one counts them as lost. And it measures depth too: of the lines that it calls lost after 10 mm, 36 of 100 on PHerc. 332 and 49 on PHerc. 1451 are at the right height and only too deep or too shallow.
 
 ## A look at PHerc. 1667
 
-Lines of 10 mm and more, a place on them by lot, 40 pieces of 10 mm. Each was shown as bare flat papyrus and with the line as thin dots, twice enlarged. Mixed among them were ten pieces of the same kind with the dots moved aside by 0.15 mm. A general image model answered for all fifty whether the dots lie on the body of one fibre all the way, before the key was opened. Right pieces: 39 yes, 0 no, 1 couldn't be told. Moved pieces: 0 yes, 10 no. No person has looked at them.
+Lines of 10 mm and more, a place on them by lot, 40 pieces of 10 mm. Each was shown as bare flat papyrus and with the line as thin dots, twice enlarged. Mixed among them were ten pieces of the same kind with the dots moved aside by 0.15 mm. A general image model answered for all fifty whether the dots lie on the body of one fibre all the way, before the key was opened. It knew that ten were moved and by how much, not which. Right pieces: 39 yes, 0 no, 1 couldn't be told. Moved pieces: 0 yes, 10 no.
 
 ## The program against the first version of it
 
-?
+Turns 30 and 49 of PHerc. 332 again with the released program. On the same flat pictures it finds 452 of 452 and 500 of 500 lines of the first version, 9,995 of 10,000 points and more within one pixel. With its own flat pictures out of the scan (some values differ by one rounding step) 97 and 98 of 100 parts of the first lines have a line of the program within 20 µm.
+
+The same turns with their neighbours, moved outwards by 0.3 mm: the mean chance falls from 0.89 to 0.73, and of 1,306 lines with 19.29 m only 223 with 1.5 m are left. None of them is over 20 mm, 228 were before.
+
+How much hangs on the grid: turns 29 to 31 of PHerc. 1451 again from the released files. On the same grid ? of 100 parts of the lines of turn 30 come back within 20 µm, on a grid whose rows run up to 1.2 pixels apart 75. So at weak places it's partly chance which fibres get a line. A surface with a node every 64 voxels is halved exactly, so the released files give the lines of the release.
 
 ## The command `follow`
 
-?
+Places by lot on hand traced fibres, the command as it is, both ways, stopping where it is no longer sure. Is the line within 40 µm of the same hand fibre in the scan?
+
+|  | ways that long | goes on that far | and is still on the fibre |
+| --- | --- | --- | --- |
+| PHerc. 332, 40 places, 5 mm | 77 | 41 | 33 |
+| PHerc. 332, 40 places, 10 mm | 72 | 31 | 23 |
+| PHerc. 332, 40 places, 20 mm | 63 | 22 | 19 |
+| PHerc. 1451, 40 places, 5 mm | 76 | 35 | 26 |
+| PHerc. 1451, 40 places, 10 mm | 69 | 19 | 15 |
+| PHerc. 1451, 40 places, 20 mm | 62 | 11 | 9 |
+
+It takes the fibre nearest to the place, that can be the one beside. On half of the ways it says before 5 mm that it is no longer sure. Then the way out is another place further on.
 
 ## The files in VC3D
 
-?
+The official build e875441 of 24 November opened the three stores on the public scans. It lists all 10,915, 31,105 and 0 fibres with their lengths, takes them by itself for fibres that run round (H), and opens the ones I picked.
 
 ## Time
 
-?
+|  | piece | time | 10 cm² |
+| --- | --- | --- | --- |
+| fast graphics card | 10.0 cm² | 10 s | 10 s |
+| laptop processor, four threads | 4.7 cm² | 305 s | 11 min |
+| laptop processor, two threads | 4.7 cm² | 478 s | 17 min |
+
+The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took ? s on the card beside another program. The card needs ? GB for a whole turn. When less is free the program works in smaller pieces, tried with the memory held down to 11, 7.5 and 5.5 GB (None, None, None s for a turn of 39 cm²). `follow` reads what it needs from the bucket: 38 to 44 mm of fibre took 103 and 195 s on the processor, 690 and 790 MB of scan, most of the time is the download. An Apple GPU was not tried.
 
 ## What failed
 
@@ -79,5 +114,6 @@ Lines of 10 mm and more, a place on them by lot, 40 pieces of 10 mm. Each was sh
 - Finding glued joints the same way: nothing.
 - More hand fibres (24.8 m of Paris 4 in place of 14.5) and a newer surface left the number at 10 mm where it was.
 - What is lost is mostly the surface: where the hand fibre lies within 30 µm of it on nearly the whole way, 96 of 100 stay after 10 mm, where the surface is off for more than half of the way, 48.
-- The net always answers, also where no fibre is. The rule that a fibre has to stand out cuts that away, and with it about half of the places on hand traced fibres.
+- The net always answers, also where no fibre is. The rule that a fibre has to stand out cuts that away, and with it many places on hand traced fibres.
+- Asking the net which side of a small piece is the outside (it sees more fibres on one side): right in 3 of 8 tries, so I took it out.
 - My first store files could be read by the team's Python reader, but VC3D refused them. Two rows with the identity of the store and the tables of control points were missing. Fixed before anything went out.

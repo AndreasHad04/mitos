@@ -33,17 +33,18 @@ def device(name):
 
 def ready(a):
     """Net, scan, sheets and joins"""
+    if a.out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     dev = device(a.device)
     if dev.type == 'cuda':
         torch.backends.cuda.matmul.allow_tf32 = True
     scan = Scan(a.scan, a.um or surface.voxel(a.segment), a.level, a.cache)
-    net, sheets = N.load(a.weights, dev), surface.load(a.segment, scan.um)
+    net, sheets = N.load(a.weights, dev), surface.load(a.segment, scan.um, scan.middle)
     print(f'{len(sheets)} sheet{"s" * (len(sheets) > 1)}, {sum(s.cm2 for s in sheets.values()):.1f} cm2, scan at '
           f'{scan.um * scan.f:.2f} um, on {dev}', flush=True)
     for s in sheets.values():
         if not s.sure_side:
-            now, other = S.outside(s, scan, net, dev)
-            print(f'{s.name}: a piece, the outside was found by the fibres ({max(now, other):.1f} against {min(now, other):.1f})', flush=True)
+            print(f'{s.name}: a small piece, which side is the outside is taken from the way it bends', flush=True)
     joins = surface.Joins(sheets) if len(sheets) > 1 else None
     found = re.search(r'(20\d{12})', a.scan)
     return dev, scan, net, sheets, joins, a.volume or (found[1] if found else 'scan')
@@ -86,7 +87,8 @@ def lines(a):
         print(f'{s.name}: {len(L[t]["first"]) - 1} pieces, {len(L[t]["k"]) * S.MM / 1000:.2f} m, {time.time() - t1:.0f} s', flush=True)
     F = S.join(L, sheets, joins, a.sure, a.least)
     if not F:
-        raise SystemExit('No fibre was found. Does the sheet lie on papyrus, and are the places voxels of level 0 of this scan?')
+        raise SystemExit('No fibre was found. Is the piece 10 mm or more along the turn, does it lie on papyrus, and are its places voxels of '
+                         'level 0 of this scan?')
     files, mm = store.write(a.out, F, volume, scan.um), np.array([f['mm'] for f in F])
     print(f'{len(F)} fibres of {a.least:g} mm and more, {mm.sum() / 1000:.2f} m, middle {np.median(mm):.1f} mm, longest '
           f'{mm.max():.1f} mm, over two turns or more {sum(len(set(f["turn"])) > 1 for f in F)}, {time.time() - t0:.0f} s')
@@ -103,6 +105,8 @@ def follow(a):
         end = ' '.join(f'{v:.0f}' for v in p[::-1])
         print(f'{arm["mm"]:5.1f} mm to z y x {end}: ' + (
             f'stops there, the chance falls to {arm["at"]:.2f}' if arm['lost'] else 'could go on' if arm['mm'] > a.mm - 1 else 'the sheet ends'))
+    if f['mm'] < 1:
+        raise SystemExit('No fibre can be followed from here.')
     print(f'{f["mm"]:.1f} mm in all, lowest chance over 1.5 mm {f["low"]:.2f}, mean {f["mean"]:.2f}, '
           f'{scan.read / 1e6:.0f} MB read, {time.time() - t0:.0f} s')
     if a.out:

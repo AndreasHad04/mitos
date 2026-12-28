@@ -146,10 +146,21 @@ def obj(path, fibres, um):
             n += len(p)
 
 
+def once(fibres):
+    """Gives every fibre a name of its own: a second one with the same name gets a b behind it, a third one a c."""
+    seen = {}
+    for f in fibres:
+        name = f['name']
+        seen[name] = seen.get(name, 0) + 1
+        if seen[name] > 1:
+            f['name'] = name + chr(96 + seen[name])
+
+
 def write(out, fibres, volume, um):
     out = out[:-6] if out.endswith('.vcobj') else out
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     fibres = sorted(fibres, key=lambda f: (f['turn'][0], f['name']))
+    once(fibres)
     vcobj(out + '.vcobj', fibres, volume, um)
     table(out + '.csv', fibres)
     obj(out + '.obj', fibres, um)
