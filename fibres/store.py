@@ -104,7 +104,7 @@ def vcobj(path, fibres, volume, um, author='mitos'):
                    geometry_manifest=geometry, meta=json.dumps(about, separators=(',', ':')))
         put('objects', {k: v for k, v in row.items() if k in columns})
         box = {f'bbox_{k}': v for k, v in extent(p).items()}
-        put('fibers', dict(object_id=i, family='H', manual_family=0, control_point_count=len(ends),
+        put('fibers', dict(object_id=i, family=f.get('family', 'H'), manual_family=0, control_point_count=len(ends),
                            line_point_count=len(p), length=float(np.linalg.norm(np.diff(p, axis=0), axis=1).sum()),
                            width=0., width_gap_fraction=.2, optimization_mode='native_fiber_trace3d', **box))
         put('object_tags', dict(object_id=i, tag='fibers'))
@@ -126,13 +126,18 @@ def vcobj(path, fibres, volume, um, author='mitos'):
 
 
 def table(path, fibres):
-    """One row a line. Places are z y x in voxels of level 0 of the scan."""
+    """One row a line. Places are z y x in voxels of level 0 of the scan. Lines of another program name it."""
+    placed = 'source' in fibres[0]
     with open(path, 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow('id turn_from turn_to length_mm lowest_chance mean_chance z1 y1 x1 z2 y2 x2'.split())
+        w.writerow(('id turn length_mm family score links linked_mm source' if placed else
+                    'id turn_from turn_to length_mm lowest_chance mean_chance').split() + 'z1 y1 x1 z2 y2 x2'.split())
         for l in fibres:
             a, b = (np.round(l['P'][e][::-1].astype(float), 1).tolist() for e in (0, -1))
-            w.writerow([l['name'], l['turn'][0], l['turn'][-1], round(l['mm'], 2), round(l['low'], 3), round(l['mean'], 3), *a, *b])
+            q = l.get('source')
+            w.writerow([l['name'], l['turn'][0], *(
+                (round(l['mm'], 2), l['family'], round(l['score'], 3), q['links'], q['linked_mm'], q['made_with']) if placed else
+                (l['turn'][-1], round(l['mm'], 2), round(l['low'], 3), round(l['mean'], 3))), *a, *b])
 
 
 def obj(path, fibres, um):
@@ -141,7 +146,8 @@ def obj(path, fibres, um):
     with open(path, 'w') as f:
         for l in fibres:
             p = even(l['P'].astype(float), 154 / um)
-            f.write(f"o {l['name']}\n" + ''.join('v %.1f %.1f %.1f\n' % tuple(q) for q in p))
+            f.write((f"# {l['source']['made_with']}\n" if 'source' in l else '') + f"o {l['name']}\n")
+            f.write(''.join('v %.1f %.1f %.1f\n' % tuple(q) for q in p))
             f.write('l ' + ' '.join(map(str, range(n, n + len(p)))) + '\n')
             n += len(p)
 
@@ -156,12 +162,12 @@ def once(fibres):
             f['name'] = name + chr(96 + seen[name])
 
 
-def write(out, fibres, volume, um):
+def write(out, fibres, volume, um, author='mitos'):
     out = out[:-6] if out.endswith('.vcobj') else out
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     fibres = sorted(fibres, key=lambda f: (f['turn'][0], f['name']))
     once(fibres)
-    vcobj(out + '.vcobj', fibres, volume, um)
+    vcobj(out + '.vcobj', fibres, volume, um, author)
     table(out + '.csv', fibres)
     obj(out + '.obj', fibres, um)
     return [out + e for e in ('.vcobj', '.csv', '.obj')]

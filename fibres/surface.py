@@ -70,8 +70,8 @@ def regrid(G, ok, fr, fc):
     return out.astype(np.float32), good
 
 
-def read(folder, um, turn=None):
-    """A tifxyz as a sheet with a node every 76.8 um, columns running round the scroll."""
+def raw(folder):
+    """A tifxyz as it stands: places of the nodes, where there is one, and what meta.json says."""
     meta = {}
     if os.path.exists(f'{folder}/meta.json'):
         with open(f'{folder}/meta.json') as f:
@@ -86,24 +86,41 @@ def read(folder, um, turn=None):
         ok &= mask > 0 if mask.shape == ok.shape else True
     if not ok.any():
         raise SystemExit(f'{folder} has no node with a place.')
+    return G, ok, meta
+
+
+def steps(G, ok, um):
+    """Whether the columns of a tifxyz run up the scroll, and the way from node to node of ours (rows, columns) in nodes of
+    the tifxyz, rows being what runs up the scroll."""
     gap = []
     for ax in (0, 1):
         d = np.diff(G, axis=ax)
         both = np.take(ok, range(1, ok.shape[ax]), ax) & np.take(ok, range(ok.shape[ax] - 1), ax)
         gap.append((np.median(np.linalg.norm(d[both], axis=1)) * um, np.median(np.abs(unit(d[both])[:, 2]))))
-    if gap[1][1] > gap[0][1]:       # the columns run up the scroll
-        G, ok, gap = G.swapaxes(0, 1), ok.T, gap[::-1]
-    step = [NODE / g[0] for g in gap]
-    step = [v if abs(s / v - 1) < .04 else s for s, v in ((s, 2. ** round(np.log2(s))) for s in step)]     # 64 voxels: exactly halved
-    if step != [1., 1.]:
-        G, ok = regrid(G, ok, *step)
+    up = bool(gap[1][1] > gap[0][1])
+    step = [NODE / g[0] for g in (gap[::-1] if up else gap)]
+    # 64 voxels: exactly halved
+    return up, [v if abs(s / v - 1) < .04 else s for s, v in ((s, 2. ** round(np.log2(s))) for s in step)]
+
+
+def read(folder, um, turn=None, fine=True):
+    """A tifxyz as a sheet with a node every 76.8 um, columns running round the scroll. Not FINE: with its own nodes."""
+    G, ok, meta = raw(folder)
+    if fine:
+        up, step = steps(G, ok, um)
+        if up:
+            G, ok = G.swapaxes(0, 1), ok.T
+        if step != [1., 1.]:
+            G, ok = regrid(G, ok, *step)
     if turn is None:
         found = re.search(r'_t(\d+)', os.path.basename(folder.rstrip('/')))
         turn = meta.get('turn', int(found[1]) if found else None)
     name = str(meta.get('name') or meta.get('uuid') or '')
     if not name or re.fullmatch(r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}', name):
         name = os.path.basename(os.path.abspath(folder))
-    return Sheet(G, ok, um, re.sub(r'[^\w.-]', '_', name), turn)
+    s = Sheet(G, ok, um, re.sub(r'[^\w.-]', '_', name), turn)
+    s.folder, s.scale, s.volume = folder, meta.get('scale'), str(meta.get('volume') or '')
+    return s
 
 
 def folders(path):
@@ -127,11 +144,11 @@ def voxel(path):
         return json.load(f).get('voxel_um')
 
 
-def load(path, um, middle=None):
+def load(path, um, middle=None, fine=True):
     """{number of the turn: sheet}. middle: x y of the middle of the scan."""
     found, out = folders(path), {}
     for i, d in enumerate(found):
-        s = read(d, um)
+        s = read(d, um, None, fine)
         t = s.turn if s.turn is not None and s.turn not in out else i
         out[t] = s
     sides(list(out.values()), middle)
@@ -139,8 +156,8 @@ def load(path, um, middle=None):
 
 
 def sides(sheets, scan=None):
-    """Turns that can't tell their outside by themselves (the innermost ones) take the middle of the scroll from the others.
-    Small pieces alone take the middle of the scan. Where a piece doesn't face it, the way it bends has to do."""
+    """Turns that can't tell their outside by themselves (shreds of the outermost ones) take the middle of the scroll from the
+    others. Small pieces alone take the middle of the scan. Where a piece doesn't face it, the way it bends has to do."""
     known = [s for s in sheets if s.sure_side]
     if len(known) == len(sheets) or not known and scan is None:
         return

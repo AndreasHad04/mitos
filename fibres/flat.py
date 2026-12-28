@@ -57,12 +57,12 @@ def sample(box, p):
     return out
 
 
-def picture(sheet, scan, r0, r1, c0, c1, dev):
+def picture(sheet, scan, r0, r1, c0, c1, dev, depths=DEPTHS):
     """The flat sheet between nodes r0 .. r1 and c0 .. c1: depths x rows x columns of pixels, 0 where nothing is."""
     x = scan.place(sheet.G[r0:r1 + 1, c0:c1 + 1])
     n, ok = sheet.n[r0:r1 + 1, c0:c1 + 1], sheet.ok[r0:r1 + 1, c0:c1 + 1]
-    out = torch.zeros((len(DEPTHS), (r1 - r0) * PX, (c1 - c0) * PX), dtype=torch.uint8, device=dev)
-    off = torch.tensor([l for d in DEPTHS for l in d], device=dev).float() * scan.pixel
+    out = torch.zeros((len(depths), (r1 - r0) * PX, (c1 - c0) * PX), dtype=torch.uint8, device=dev)
+    off = torch.tensor([l for d in depths for l in d], device=dev).float() * scan.pixel
     far = float(off.abs().max()) + 2
     todo = []
     for i in range(0, r1 - r0, SIDE):
@@ -82,7 +82,7 @@ def picture(sheet, scan, r0, r1, c0, c1, dev):
         p = finer(x[here] - lo[::-1].astype(np.float32), dev)[o]
         v = finer(n[here], dev)[o]
         v = v / v.norm(dim=1, keepdim=True).clamp(min=1e-6)
-        g = sample(box, p[:, None] + v[:, None] * off[None, :, None]).reshape(len(p), len(DEPTHS), -1).mean(2)
+        g = sample(box, p[:, None] + v[:, None] * off[None, :, None]).reshape(len(p), len(depths), -1).mean(2)
         a, b = torch.nonzero(o, as_tuple=True)
         out[:, a + here[0].start * PX, b + here[1].start * PX] = g.round().clamp(1, 255).to(torch.uint8).T
     return out
