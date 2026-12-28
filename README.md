@@ -16,7 +16,7 @@ python mitos.py lines example/PHerc1667_t024 $SCAN all
 
 `follow` is for tracing by hand: from one place (z y x, voxels of level 0) it goes both ways, says how sure it is and where it stops. The example gives 43.6 mm. `lines` takes every fibre of a sheet. Both write `.vcobj` (in VC3D: attach as object store), `.csv` and `.obj`.
 
-A segment is one tifxyz folder or a folder with one for every turn, then fibres go on from turn to turn. The scan is a zarr or its public address. 10 cm² take 10 seconds on a fast graphics card and 11 minutes on a laptop's processor. Apple GPUs: untested.
+A segment is one tifxyz folder or a folder with one for every turn, then fibres go on from turn to turn. The scan is a zarr or its public address. 10 cm² take 10 seconds on a fast graphics card, 11 minutes on a laptop's processor. Apple GPUs only with `--device mps`, barely tested.
 
 ## Does it stay on the fibre?
 
@@ -51,7 +51,7 @@ They are in the [release](https://github.com/AndreasHad04/mitos/releases), cut w
 
 ## Other tools
 
-VC3D has a follower of its own that goes through the volume. [Automated Fiber Volumes](https://github.com/Qualzz/AVF_SPLINE_GENERATOR) by Qual and [fibrs](https://github.com/praveenperera/fibrs) by Praveen Perera trace whole scans. Qual's [atlas-fiber-2D](https://github.com/Qualzz/atlas-fiber-2D) came out while I was finishing this, it finds broad fibres in a flat picture, on a good surface more than mine. Mine looks at twelve depths round the surface, puts the lines into the scan and goes on into the next turn.
+VC3D has a follower of its own that goes through the volume. [Automated Fiber Volumes](https://github.com/Qualzz/AVF_SPLINE_GENERATOR) by Qual and [fibrs](https://github.com/praveenperera/fibrs) by Praveen Perera trace whole scans. Qual's [atlas-fiber-2D](https://github.com/Qualzz/atlas-fiber-2D) came out while I was finishing this, it finds broad fibres in a flat picture, on a good surface more than mine. Mine looks at twelve depths, puts the lines into the scan and goes on into the next turn.
 
 ## Licence and thanks
 

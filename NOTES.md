@@ -101,11 +101,10 @@ The official build e875441 of 24 November opened the three stores on the public 
 
 |  | piece | time | 10 cm² |
 | --- | --- | --- | --- |
-| fast graphics card | 10.0 cm² | 10 s | 10 s |
-| laptop processor, four threads | 4.7 cm² | 305 s | 11 min |
-| laptop processor, two threads | 4.7 cm² | 478 s | 17 min |
+| fast graphics card | 10.3 cm² | 10 s | 10 s |
+| laptop processor, four threads | 5.0 cm² | 317 s | 11 min |
 
-The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took 1,008 s on the card beside another program. A whole turn takes 9.6 GB of the card. With less than 13 GB free the program works in smaller pieces and needs 2.9 GB, tried with the memory held down to 11, 7.5 and 5.5 GB: 56, 48, 56 s for a turn of 39 cm², the same lines. `follow` reads what it needs from the bucket: 37.7 and 43.6 mm of fibre took 103 and 158 s on the processor for 688 and 786 MB of scan, most of that is the download. An Apple GPU was not tried.
+The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took 1,008 s on the card beside another program. A whole turn takes 9.6 GB of the card. With less than 13 GB free the program works in smaller pieces and needs 2.9 GB, tried with the memory held down to 11, 7.5 and 5.5 GB: 56, 48, 56 s for a turn of 39 cm², the same lines. `follow` reads what it needs from the bucket: the 43.6 mm of the example took 158 s on the processor for 786 MB of scan, most of that is the download. On a Mac the program takes the processor. With `--device mps` the example gave the same line on an Apple GPU, but another program that was using the GPU was thrown out at that moment. `lines` was not tried there.
 
 ## What failed
 

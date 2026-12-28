@@ -24,11 +24,8 @@ from fibres.scan import Scan                                # noqa: E402
 
 
 def device(name):
-    if name:
-        return torch.device(name)
-    if torch.cuda.is_available():
-        return torch.device('cuda')
-    return torch.device('mps' if torch.backends.mps.is_available() else 'cpu')
+    """An Apple GPU only when asked for, it's hardly tested"""
+    return torch.device(name or ('cuda' if torch.cuda.is_available() else 'cpu'))
 
 
 def ready(a):
@@ -135,7 +132,7 @@ def main():
         q.add_argument('--level', type=int, help='level of the scan to read')
         q.add_argument('--cache', help='folder that keeps the pieces read from the bucket')
         q.add_argument('--volume', help='name of the scan in the store, else taken from SCAN')
-        q.add_argument('--device', help='cuda, mps or cpu')
+        q.add_argument('--device', help='cuda, cpu or mps (Apple, hardly tested), else cuda if there is one')
         q.add_argument('--weights', default=os.path.join(HERE, 'weights', 'mitos.safetensors'))
     a = p.parse_args()
     a.go(a)
