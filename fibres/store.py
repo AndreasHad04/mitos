@@ -5,14 +5,14 @@ import json
 import os
 import sqlite3
 import time
+import urllib.parse
 import uuid
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
 TABLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vcobj_tables.json')
-
-
+MITOS = 'MITOS, https://github.com/AndreasHad04/mitos'
 BOUNDS = 'spatial_regions_insert', 'object_bounds_insert'
 # what VC3D keeps between two control points, in the words of the team's own fibre follower
 SPAN = dict(
@@ -34,14 +34,23 @@ def extent(p):
 
 
 def even(p, every):
-    """Points EVERY voxels apart along a line."""
+    """Points EVERY voxels apart along a line, and its end."""
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     q = np.r_[True, np.diff(s) > 1e-3]
     s, p = s[q], p[q]
-    return PchipInterpolator(s, p, axis=0)(np.arange(0, s[-1], every)) if len(p) > 3 else p
+    return PchipInterpolator(s, p, axis=0)(np.r_[np.arange(0, s[-1] - every / 100, every), s[-1]]) if len(p) > 3 else p
 
 
-def vcobj(path, fibres, volume, um, author='mitos'):
+def origin(f, um):
+    """What is known of a line: who made it and how, how sure it is, its length, and at how many mm which turn begins"""
+    own = dict(model_only=True, made_with=MITOS, method='followed on a flat sheet by a net',
+               lowest_chance=round(f['low'], 3), mean_chance=round(f['mean'], 3)) if 'low' in f else {}
+    T, s = np.asarray(f['turn']), np.r_[0, np.cumsum(np.linalg.norm(np.diff(f['P'].astype(float), axis=0), axis=1))] * um / 1000
+    begins = [[int(T[k]), round(float(s[k]), 3)] for k in np.flatnonzero(np.r_[True, np.diff(T) != 0])]
+    return dict(own | f.get('source', {}), length_mm=round(f['mm'], 5), turns=begins, voxel_um=um)
+
+
+def vcobj(path, fibres, volume, um):
     """The tables, indexes and triggers are those of the team's store (version 22), kept in vcobj_tables.json."""
     if os.path.exists(path):
         os.remove(path)
@@ -82,7 +91,7 @@ def vcobj(path, fibres, volume, um, author='mitos'):
         return chunk(compact({'0': chunk(compact(entries).encode())}).encode())
 
     for i, f in enumerate(fibres, 1):
-        p = even(f['P'].astype(float), 38.4 / um).astype('<f8')
+        p = (f['P'] if f.get('even') else even(f['P'].astype(float), 38.4 / um)).astype('<f8')
         step = max(64, -(-len(p) // 120))
         ends = p[np.unique(np.r_[np.arange(0, len(p), step), len(p) - 1])]
         n, parts = len(ends), {}
@@ -93,10 +102,8 @@ def vcobj(path, fibres, volume, um, author='mitos'):
         points = dict(allocated=book({str(j): True for j in range(n)}), identities=book(spans))
         geometry = compact(dict(arrays=parts, attributes={}, coordinate_system='source_xyz', format_version=1, kind='fiber',
                                 sequences=dict(control_points=points, line_points=dict(annotations=None))))
-        about = dict(coordinates=dict(scale_factor=1.0, volume_uuid=volume),
-                     source=f.get('source') or dict(model_only=True, method='followed on a flat sheet by a net',
-                                                    lowest_chance=round(f['low'], 3), mean_chance=round(f['mean'], 3)))
-        u = uuid.uuid4()
+        about = dict(coordinates=dict(scale_factor=1.0, volume_uuid=volume), source=origin(f, um))
+        author, u = about['source']['made_with'].split(',')[0].split(' by ')[0], uuid.uuid4()
         row = dict(id=i, uuid=u.bytes, state=0, lifecycle_epoch='', kind='fiber', name=f['name'], commit_sequence=1,
                    version=1, created_by=author, created_at=now, created_host='',
                    changed_by=author, changed_at=now, changed_host='', approval_state='pending', format_version=4,
@@ -125,19 +132,45 @@ def vcobj(path, fibres, volume, um, author='mitos'):
         raise SystemExit(f'{path}: {good}')
 
 
-def table(path, fibres):
-    """One row a line. Places are z y x in voxels of level 0 of the scan. Lines of another program name it."""
-    placed = 'source' in fibres[0]
+def read(path):
+    """The lines of a store that this program has written, and the name of their scan."""
+    path = path if path.endswith('.vcobj') else path + '.vcobj'
+    if not os.path.exists(path):
+        raise SystemExit(f'There is no file {path}.')
+    c = sqlite3.connect(f'file:{urllib.parse.quote(os.path.abspath(path))}?mode=ro', uri=True)
+    chunk = lambda h: c.execute('select data from geometry_chunks where hash=?', (bytes.fromhex(h),)).fetchone()[0]
+    out, scans = [], set()
+    try:
+        for name, meta, shape, family in c.execute(
+                "select o.name, o.meta, o.geometry_manifest, b.family from objects o join fibers b on b.object_id = o.id "
+                "where o.kind = 'fiber' order by o.id").fetchall():
+            a, meta = json.loads(shape)['arrays']['line_points'], json.loads(meta)
+            P, q = np.frombuffer(b''.join(map(chunk, a['chunks'])), a['dtype']).reshape(a['shape']), meta['source']
+            s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))] * q['voxel_um'] / 1000
+            turns, at = np.array(q['turns']).T
+            out.append(dict(P=P, turn=turns.astype(int)[np.searchsorted(at, s + 1e-6, side='right') - 1], mm=q['length_mm'], name=name,
+                            family=family, source=q, even=True))
+            scans.add(meta['coordinates']['volume_uuid'])
+    except (sqlite3.DatabaseError, KeyError, TypeError):
+        raise SystemExit(f'{path} is not a store of this version of lines or place, it lacks the turns of its lines.')
+    finally:
+        c.close()
+    if not out:
+        raise SystemExit(f'{path} holds no line.')
+    return out, scans.pop()
+
+
+def table(path, fibres, um):
+    """One row a line, with the program that found it. Places are z y x in voxels of level 0 of the scan."""
     with open(path, 'w', newline='') as f:
         w = csv.writer(f)
-        w.writerow(('id turn length_mm family score links linked_mm source' if placed else
-                    'id turn_from turn_to length_mm lowest_chance mean_chance').split() + 'z1 y1 x1 z2 y2 x2'.split())
+        known = 'lowest_chance mean_chance score links linked_mm'.split()       # empty where the program doesn't say it
+        w.writerow('id source family turn_from turn_to length_mm'.split() + known + 'z1 y1 x1 z2 y2 x2'.split())
         for l in fibres:
             a, b = (np.round(l['P'][e][::-1].astype(float), 1).tolist() for e in (0, -1))
-            q = l.get('source')
-            w.writerow([l['name'], l['turn'][0], *(
-                (round(l['mm'], 2), l['family'], round(l['score'], 3), q['links'], q['linked_mm'], q['made_with']) if placed else
-                (l['turn'][-1], round(l['mm'], 2), round(l['low'], 3), round(l['mean'], 3))), *a, *b])
+            q = origin(l, um)
+            w.writerow([l['name'], q['made_with'], l.get('family', 'H'), l['turn'][0], l['turn'][-1], round(l['mm'], 2),
+                        *(q.get(k, '') for k in known), *a, *b])
 
 
 def obj(path, fibres, um):
@@ -146,7 +179,7 @@ def obj(path, fibres, um):
     with open(path, 'w') as f:
         for l in fibres:
             p = even(l['P'].astype(float), 154 / um)
-            f.write((f"# {l['source']['made_with']}\n" if 'source' in l else '') + f"o {l['name']}\n")
+            f.write(f"# {l['source']['made_with'] if 'source' in l else MITOS}\no {l['name']}\n")
             f.write(''.join('v %.1f %.1f %.1f\n' % tuple(q) for q in p))
             f.write('l ' + ' '.join(map(str, range(n, n + len(p)))) + '\n')
             n += len(p)
@@ -162,12 +195,12 @@ def once(fibres):
             f['name'] = name + chr(96 + seen[name])
 
 
-def write(out, fibres, volume, um, author='mitos'):
+def write(out, fibres, volume, um):
     out = out[:-6] if out.endswith('.vcobj') else out
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     fibres = sorted(fibres, key=lambda f: (f['turn'][0], f['name']))
     once(fibres)
-    vcobj(out + '.vcobj', fibres, volume, um, author)
-    table(out + '.csv', fibres)
+    vcobj(out + '.vcobj', fibres, volume, um)
+    table(out + '.csv', fibres, um)
     obj(out + '.obj', fibres, um)
     return [out + e for e in ('.vcobj', '.csv', '.obj')]

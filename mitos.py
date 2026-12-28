@@ -4,6 +4,7 @@
     python mitos.py follow SEGMENT SCAN Z Y X               the fibre at one place, both ways
     python mitos.py place FIBERS.json SEGMENT SCAN OUT      lines that atlas-fiber-2D traced on a flat picture of the sheet
     python mitos.py flat SEGMENT SCAN OUT                   the flat picture for it, 9.6 um a pixel
+    python mitos.py merge ONE.vcobj OTHER.vcobj OUT         the lines of both, a fibre that both have is kept once
 
 SEGMENT is a folder with x.tif, y.tif and z.tif, or a folder of such folders, one a turn. Then a fibre goes on over the
 end of a turn into the next. SCAN is a zarr on this disk or its address in the public bucket (https:// or s3://).
@@ -23,6 +24,7 @@ sys.path.insert(0, HERE)
 from fibres import net as N, place as P, sheet as S, store, surface     # noqa: E402
 from fibres.flat import Flat, picture                       # noqa: E402
 from fibres.follow import Strip                             # noqa: E402
+from fibres.merge import merge                              # noqa: E402
 from fibres.scan import Scan                                # noqa: E402
 
 
@@ -145,7 +147,7 @@ def flat(a):
 def place(a):
     scan = Scan(a.scan, a.um or surface.voxel(a.segment), a.level, a.cache)
     sheets, F, lost, name = surface.load(a.segment, scan.um, scan.middle, fine=False), [], dict(P.NOTHING), volume(a)
-    files, traced, by = P.files(a.fibers, sheets), 0, ''
+    files, traced = P.files(a.fibers, sheets), 0
     if a.picture and len(files) > 1:
         raise SystemExit('--picture is for one segment.')
     unsure(sheets, a.depth)
@@ -156,7 +158,7 @@ def place(a):
         s, doc = sheets[t], P.read(f)
         l = P.layout(doc, s, a.made_by, a.px_per_node, a.offset, a.rotate, a.flip)
         G, L = P.lines(doc, s, l, a.depth, a.least, not a.no_links, a.family)
-        many, by, lost = len(doc['lines']), doc['by'], {k: v + L[k] for k, v in lost.items()}
+        many, lost = len(doc['lines']), {k: v + L[k] for k, v in lost.items()}
         traced += many
         print(f'{s.name}: {many} line{"s" * (many > 1)} on a picture of {doc["size"][0]} x {doc["size"][1]} pixels, taken as made by '
               f'{P.MAKERS[l.by]}, {l.p[0]:g}' + (f' x {l.p[1]:g}' if l.p[0] != l.p[1] else '') + f' pixels a node, {l.um:.1f} um a pixel',
@@ -173,7 +175,7 @@ def place(a):
         print(f'no fibers.json for {len(sheets) - len(files)} of {len(sheets)} segments')
     if not F:
         raise SystemExit(f'None of the {traced} lines is {a.least:g} mm or longer on the segment. --least takes a shorter length.')
-    out, mm = store.write(a.out, F, name, scan.um, 'atlas-fiber-2D' if by == P.ATLAS else by), np.array([f['mm'] for f in F])
+    out, mm = store.write(a.out, F, name, scan.um), np.array([f['mm'] for f in F])
     around, over = sum(f['family'] == 'H' for f in F), [f['source']['linked_mm'] for f in F if f['source']['links']]
     print(f'{len(F)} line{"s" * (len(F) > 1)}, {mm.sum() / 1000:.2f} m, middle {np.median(mm):.1f} mm, longest {mm.max():.1f} mm. Round '
           f'the scroll (H) {around}, up (V) {len(F) - around}. With gaps that were linked and are run over straight: {len(over)}, '
@@ -183,6 +185,20 @@ def place(a):
         f', {lost["mm"]:.1f} mm of {lost["lines"]} lines where the segment has no nodes, they are cut there' if lost['lines'] else
         '. No line runs over missing nodes'))
     print('written', *out)
+
+
+def both(a):
+    (A, scan), (B, other) = store.read(a.first), store.read(a.second)
+    if scan != other:
+        raise SystemExit(f'{a.first} lies in the scan {scan}, {a.second} in {other}.')
+    um = A[0]['source']['voxel_um']
+    F, (one, two) = merge(A, B, um, a.near)
+    files, mm, by = store.write(a.out, F, scan, um), np.array([f['mm'] for f in F]), [f['source']['made_with'].split(',')[0] for f in F]
+    print(f'{len(A)} and {len(B)} lines. {one} of the first and {two} of the second ran within {a.near:g} mm of a longer one of the '
+          'other set over more than half of their length, they are left out')
+    print(f'{len(F)} lines, {mm.sum() / 1000:.2f} m, middle {np.median(mm):.1f} mm, longest {mm.max():.1f} mm. '
+          + ', '.join(f'{by.count(n)} by {n}' for n in sorted(set(by))))
+    print('written', *files)
 
 
 def tell(c, l, a):
@@ -249,6 +265,12 @@ def main():
             q.add_argument('--volume', help='name of the scan in the store, else taken from SCAN')
         if name != 'place':
             q.add_argument('--device', help='cuda, cpu or mps (Apple, hardly tested), else cuda if there is one')
+    q = sub.add_parser('merge')
+    q.set_defaults(go=both)
+    q.add_argument('first', metavar='ONE.vcobj', help='store that lines or place wrote')
+    q.add_argument('second', metavar='OTHER.vcobj', help='another one for the same turns')
+    q.add_argument('out', help='name of the files without ending')
+    q.add_argument('--near', type=float, default=.25, help='mm within which two lines are the same fibre')
     a = p.parse_args()
     a.go(a)
 
