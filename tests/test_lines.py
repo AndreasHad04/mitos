@@ -1,0 +1,135 @@
+"""A scroll of two turns that this file rolls by itself, with fibres where it says so. Nothing is read from the net.
+
+    python tests/test_lines.py
+
+Asked: is there a line on every fibre and none beside them, do lines go on over the end of the turn, is the fibre's depth
+right, does the store hold what the table says, does a stopped run go on, and does a scroll without fibres give no line."""
+import csv
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+import tifffile
+from scipy.ndimage import gaussian_filter
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+from fibres import store                                    # noqa: E402
+
+UM, F = 2.4, 4                                              # level 0, and a voxel of the level that is read
+STEP, INNER, HIGH, MIDDLE = 64, 300., 640, 420              # voxels: node to node (level 0), radius, height, middle (level 2)
+ROWS = [90, 170, 250, 330, 410, 490, 560]                   # where fibres run, voxels of level 2 up the scroll
+
+
+def radius(turn):
+    return INNER + 34 * turn
+
+
+def way(a, row):
+    """Height of a fibre along the turns, it wanders a little"""
+    return row + 9 * np.sin(1.3 * a + row)
+
+
+def build(folder, fibres=True, deep=0.):
+    """A scan with a sheet of two turns. The fibres lie DEEP voxels outside of the surface."""
+    size = 2 * MIDDLE
+    y, x = np.mgrid[:size, :size].astype(np.float32) - MIDDLE
+    r, a = np.hypot(x, y), np.mod(np.arctan2(y, x), 2 * np.pi)
+    turn = np.round((r - INNER - 34 * a / (2 * np.pi)) / 34)
+    off = r - radius(turn + a / (2 * np.pi))
+    on = (turn >= 0) & (turn <= 1)
+    rng = np.random.default_rng(7)
+    V = np.zeros((HIGH, size, size), np.float32)
+    sheet = np.where(on, np.exp(-(off / 15) ** 4), 0)
+    for z in range(HIGH):
+        v = 95 * sheet
+        for row in ROWS if fibres else ():
+            up = z - way(a + 2 * np.pi * turn, row)
+            v = v + 70 * np.where(on, np.exp(-(up / 8) ** 2 - ((off - deep) / 3) ** 2), 0)
+        V[z] = v
+    V += np.where(V > 5, gaussian_filter(rng.normal(size=V.shape).astype(np.float32), 1.2) * 45, 0)
+    V = V.clip(0, 255).astype(np.uint8)
+    os.makedirs(f'{folder}/scan.zarr/2')
+    with open(f'{folder}/scan.zarr/2/.zarray', 'w') as f:
+        json.dump(dict(zarr_format=2, shape=V.shape, chunks=[128] * 3, dtype='|u1', compressor=None, fill_value=0, order='C', filters=None), f)
+    for k in np.ndindex(*(-(-n // 128) for n in V.shape)):
+        piece = np.zeros((128,) * 3, np.uint8)
+        part = V[tuple(slice(i * 128, i * 128 + 128) for i in k)]
+        piece[tuple(slice(0, n) for n in part.shape)] = part
+        piece.tofile(f'{folder}/scan.zarr/2/' + '.'.join(map(str, k)))
+    for t in (0, 1):
+        n = int(np.ceil(2 * np.pi * radius(t) * F / STEP))
+        a, z = np.meshgrid(np.linspace(0, 2 * np.pi, n + 1), np.arange(2, HIGH - 2, STEP / F))
+        R = radius(t + a / (2 * np.pi))
+        os.makedirs(f'{folder}/turns/made_t{t:03d}')
+        for c, v in zip('xyz', (MIDDLE + R * np.cos(a), MIDDLE + R * np.sin(a), z)):
+            tifffile.imwrite(f'{folder}/turns/made_t{t:03d}/{c}.tif', ((v + .5) * F - .5).astype(np.float32))
+        with open(f'{folder}/turns/made_t{t:03d}/meta.json', 'w') as f:
+            json.dump(dict(format='tifxyz', name=f'made_t{t:03d}', turn=t, voxel_um=UM), f)
+
+
+def run(folder, out, *more):
+    return subprocess.run([sys.executable, f'{HERE}/mitos.py', 'lines', f'{folder}/turns', f'{folder}/scan.zarr', f'{folder}/{out}',
+                           '--device', 'cpu', '--volume', 'made', *more], capture_output=True, text=True)
+
+
+def judge(folder, out, deep=0.):
+    """Share of every fibre with a line within 20 um, share of the lines' way that lies on a fibre, depth, and the lines"""
+    lines, scan = store.read(f'{folder}/{out}')
+    assert scan == 'made'
+    P = np.concatenate([(l['P'] + .5) / F - .5 for l in lines])
+    r, a = np.hypot(P[:, 0] - MIDDLE, P[:, 1] - MIDDLE), np.mod(np.arctan2(P[:, 1] - MIDDLE, P[:, 0] - MIDDLE), 2 * np.pi)
+    a = a + 2 * np.pi * np.round((r - INNER - 34 * a / (2 * np.pi)) / 34)
+    miss = np.stack([P[:, 2] - way(a, row) for row in ROWS])
+    near, on = np.abs(miss).argmin(0), np.abs(miss).min(0) * UM * F < 20
+    bins = np.linspace(.1, 4 * np.pi - .1, 200)
+    have = [np.histogram(a[on & (near == i)], bins)[0] > 0 for i in range(len(ROWS))]
+    off = (r - radius(a / (2 * np.pi)))[on]
+    return np.array([h.mean() for h in have]), on.mean(), float(np.median(off)) * UM * F, lines
+
+
+def main():
+    with tempfile.TemporaryDirectory() as d:
+        build(d + '/one')
+        p = run(d + '/one', 'lines')
+        assert p.returncode == 0, p.stdout + p.stderr
+        found, right, depth, lines = judge(d + '/one', 'lines')
+        print(f'{len(lines)} lines. Of each fibre {" ".join(f"{v:.2f}" for v in found)} has a line, {right:.2f} of the way of the lines '
+              f'lies on a fibre, {depth:+.0f} um from the depth of the fibres')
+        assert found.min() > .8 and right > .95 and abs(depth) < 10
+        over = sum(len(set(l['turn'])) > 1 for l in lines)
+        print(f'{over} lines go on over the end of the first turn')
+        assert over >= len(ROWS) - 2
+        with open(d + '/one/lines.csv') as f:
+            table = {r['id']: float(r['length_mm']) for r in csv.DictReader(f)}
+        assert len(table) == len(lines) and all(abs(table[l['name']] - l['mm']) < .01 for l in lines)
+
+        # a run that was stopped behind the first turn gives the same lines, another setting may not go on in the same folder
+        first = [l['P'] for l in lines]
+        os.remove(d + '/one/lines.work/lines_001.npz')
+        assert run(d + '/one', 'lines').returncode == 0
+        again = [l['P'] for l in store.read(d + '/one/lines')[0]]
+        assert len(first) == len(again) and all(np.array_equal(x, y) for x, y in zip(first, again))
+        p = run(d + '/one', 'lines', '--least', '7')
+        assert p.returncode and 'another run' in p.stderr
+        print('a stopped run goes on, a folder of another run is refused')
+
+        build(d + '/deep', deep=4.)
+        assert run(d + '/deep', 'lines').returncode == 0
+        found, right, depth, _ = judge(d + '/deep', 'lines')
+        print(f'fibres 38 um outside of the surface: {found.mean():.2f} of them has a line, {right:.2f} on a fibre, depth {depth:+.0f} um')
+        assert found.mean() > .8 and right > .95 and 24 < depth < 52
+
+        build(d + '/none', fibres=False)
+        p = run(d + '/none', 'lines')
+        length = 0. if p.returncode else sum(l['mm'] for l in store.read(d + '/none/lines')[0])
+        print(f'the same scroll without fibres: {length:.0f} mm of line, with them {sum(l["mm"] for l in lines):.0f} mm')
+        assert length < .05 * sum(l['mm'] for l in lines)
+    print('all right')
+
+
+if __name__ == '__main__':
+    main()

@@ -138,12 +138,3 @@ class Flat:
         k, y = slice(c0 - c, c1 - c), slice((r0 - a) * PX, (r1 - a) * PX)
         to = slice(c0, c1), slice(r0 * PX, r1 * PX)
         self.A[:, to[0], to[1]], self.S[:, to[0], to[1]], self.D[to] = A[:, k, y], S[:, k, y], D[k, y]
-
-    def whole(self, step=None):
-        """All of it, in strips of STEP nodes along the sheet. A small card gets them in pieces."""
-        step = step or max(min(512, 4000000 // max(self.H * PX, 1)), 64)
-        high = self.H if room(self.dev) > 13 else 256
-        for c in range(0, self.n, step):
-            for r in range(0, self.H // PX, high):
-                self.fill(r, r + high, c, c + step)
-        return self

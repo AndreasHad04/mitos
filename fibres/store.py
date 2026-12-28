@@ -152,7 +152,7 @@ def read(path):
                             family=family, source=q, even=True))
             scans.add(meta['coordinates']['volume_uuid'])
     except (sqlite3.DatabaseError, KeyError, TypeError):
-        raise SystemExit(f'{path} is not a store of this version of lines or place, it lacks the turns of its lines.')
+        raise SystemExit(f'{path} is not a store of this version of MITOS, it lacks the turns of its lines.')
     finally:
         c.close()
     if not out:
@@ -161,25 +161,24 @@ def read(path):
 
 
 def table(path, fibres, um):
-    """One row a line, with the program that found it. Places are z y x in voxels of level 0 of the scan."""
+    """One row a line. Places are z y x in voxels of level 0 of the scan."""
     with open(path, 'w', newline='') as f:
         w = csv.writer(f)
-        known = 'lowest_chance mean_chance score links linked_mm'.split()       # empty where the program doesn't say it
-        w.writerow('id source family turn_from turn_to length_mm'.split() + known + 'z1 y1 x1 z2 y2 x2'.split())
+        w.writerow('id turn_from turn_to length_mm lowest_chance mean_chance z1 y1 x1 z2 y2 x2'.split())
         for l in fibres:
             a, b = (np.round(l['P'][e][::-1].astype(float), 1).tolist() for e in (0, -1))
             q = origin(l, um)
-            w.writerow([l['name'], q['made_with'], l.get('family', 'H'), l['turn'][0], l['turn'][-1], round(l['mm'], 2),
-                        *(q.get(k, '') for k in known), *a, *b])
+            w.writerow([l['name'], l['turn'][0], l['turn'][-1], round(l['mm'], 2), q['lowest_chance'], q['mean_chance'], *a, *b])
 
 
 def obj(path, fibres, um):
     """Lines as text, x y z in voxels of level 0."""
     n = 1
     with open(path, 'w') as f:
+        f.write(f'# {MITOS}\n')
         for l in fibres:
             p = even(l['P'].astype(float), 154 / um)
-            f.write(f"# {l['source']['made_with'] if 'source' in l else MITOS}\no {l['name']}\n")
+            f.write(f"o {l['name']}\n")
             f.write(''.join('v %.1f %.1f %.1f\n' % tuple(q) for q in p))
             f.write('l ' + ' '.join(map(str, range(n, n + len(p)))) + '\n')
             n += len(p)
