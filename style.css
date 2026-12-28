@@ -66,7 +66,7 @@ h1 {
   touch-action: none;
   cursor: grab;
 }
-button, select, #card, #tip {
+button, select, #card, #tip, #by {
   background: rgba(20, 18, 15, .92);
   color: var(--fg);
   border: 1px solid var(--line);
@@ -108,11 +108,40 @@ output {
   min-width: 3.4em;
   color: var(--dim);
 }
-#card, #tip {
+#card, #tip, #by {
   position: absolute;
   z-index: 3;
   padding: 10px 14px;
   font-size: 14px;
+}
+#by {
+  left: 14px;
+  top: calc(var(--head) + 14px);
+  color: var(--dim);
+}
+#by nav {
+  align-items: center;
+}
+#legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+#nets {
+  margin-top: 8px;
+}
+#nets i {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  margin: 0 6px 3px 0;
+  border-radius: 2px;
+}
+#run {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
 }
 #card {
   right: 14px;
@@ -162,6 +191,11 @@ output {
     flex: 1;
   }
 }
+@media (max-width: 900px) {
+  input[type=range] {
+    width: 104px;
+  }
+}
 @media (max-width: 700px) {
   :root {
     --head: 92px;
@@ -195,8 +229,18 @@ output {
     padding: 6px 12px;
     font-size: 13px;
   }
+  #by {
+    right: 14px;
+    padding: 7px 10px;
+  }
   #card {
     left: 14px;
+    top: auto;
+    bottom: calc(var(--foot) + 80px);
     max-width: none;
   }
+}
+button:disabled {
+  opacity: .35;
+  cursor: default;
 }

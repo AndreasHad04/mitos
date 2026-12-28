@@ -4,50 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MITOS, papyrus fibres followed through closed scrolls</title>
-<meta name="description" content="The fibres of closed Herculaneum scrolls in 3D: 47,424 lines, 517 m, followed by a program along flat sheets out of the CT scans.">
+<meta name="description" content="The fibres of closed Herculaneum scrolls in 3D: 52,293 lines, 585 m, followed along flat sheets out of the CT scans.">
 <meta property="og:title" content="MITOS, papyrus fibres followed through closed scrolls">
-<meta property="og:description" content="47,424 papyrus fibres of three closed Herculaneum scrolls in 3D. Turn them, click one for its place in the scan.">
+<meta property="og:description" content="52,293 papyrus fibres of three closed Herculaneum scrolls in 3D. Turn them, click one for its place in the scan.">
 <meta property="og:image" content="https://andreashad04.github.io/mitos/cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://andreashad04.github.io/mitos/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 22c6-14 10 8 16-6s8-4 10-6' fill='none' stroke='%23c9b48a' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="importmap">{"imports": {"three": "./three.module.min.js"}}</script>
 </head>
 <body>
 <header>
   <h1>MITOS</h1>
-  <p id="sub">papyrus fibres of closed scrolls, followed by a program along flat sheets</p>
+  <p id="sub">papyrus fibres of closed scrolls, followed along flat sheets</p>
   <nav aria-label="Scroll"><button type="button" data-scroll="pherc332">PHerc. 332</button><button type="button" data-scroll="pherc1451">PHerc. 1451</button><button type="button" data-scroll="pherc1667">PHerc. 1667</button></nav>
   <nav aria-label="View"><button type="button" id="view-scroll">In the scroll</button><button type="button" id="view-flat">One turn flat</button></nav>
   <button type="button" id="about-open">About</button>
 </header>
 <canvas id="three" aria-label="The fibres of the scroll in space"></canvas>
 <canvas id="flat" hidden aria-label="One turn laid flat"></canvas>
+<div id="by" data-two="pherc332 pherc1451 pherc1667">
+  <nav aria-label="Program"><span>Lines by</span><button type="button" data-by="both">both</button><button type="button" data-by="mitos">MITOS</button><button type="button" data-by="atlas">atlas-fiber-2D</button></nav>
+  <div id="legend">core<span id="run"></span>outside</div>
+  <div id="nets" hidden><i style="background: #f2c261"></i>MITOS &nbsp; <i style="background: #5cadf7"></i>atlas-fiber-2D</div>
+</div>
 <div id="card" hidden></div>
 <div id="tip" role="status"></div>
 <footer>
   <label title="Shorter lines are left out">At least <input id="least" type="range" min="5" max="100" value="5"><output id="least-now"></output></label>
   <label class="space">Turns <input id="from" type="range" aria-label="First turn"><input id="to" type="range" aria-label="Last turn"><output id="turns-now"></output></label>
-  <label class="space">Colour <select id="colour"><option value="0">by turn</option><option value="1">how sure</option><option value="2">by length</option></select></label>
+  <label>Colour <select id="colour"><option value="0">by turn</option><option value="1">how sure</option><option value="2">by length</option><option value="3">by program</option></select></label>
   <button type="button" class="sheet" id="lines" title="Lines on or off (L)">Lines</button>
 </footer>
 <section id="about" hidden>
   <div>
     <button type="button" id="about-close">Close</button>
     <h2>What you see</h2>
-    <p>Papyrus is made of plant fibres. On the inner face of a scroll they run round it, so somebody who follows one fibre stays on one sheet. Tracing them by hand takes a click every few millimetres. These lines come from a program: a small net looks at the flat papyrus and says how the fibre goes on, and the line is put back into the CT scan. There are 47,424 of them in three scrolls, 517 m in all.</p>
+    <p>Papyrus is made of plant fibres. On the inner face of a scroll they run round it, so somebody who follows one fibre stays on one sheet. Tracing them by hand takes a click every few millimetres. These lines come from two programs. The small net of MITOS goes on along a fibre on the flat papyrus, over the end of a turn into the next. The net of <a href="https://github.com/Qualzz/atlas-fiber-2D">atlas-fiber-2D</a> by Qual traces the broad fibres of a flat picture. MITOS puts the lines of both into the CT scan, and a fibre that both found is shown once. There are 52,293 of them in three scrolls, 585 m in all.</p>
     <p>"One turn flat" shows one turn of the scroll as the scan sees it, with its lines on and off. Only fibres that run round the scroll are followed.</p>
+    <p>"Lines by" shows one program alone, then with all its lines. "Colour by program" tells them apart in the joined set.</p>
     <h2>How far to trust it</h2>
-    <p>On hand traced fibres of scrolls the net never saw it's still on the same fibre at 89 (PHerc. 332) and 84 (PHerc. 1451) of 100 places after 10 mm, and at 97 and 96 where it's sure. The lines here are cut where it isn't. A stricter count in the scan itself, with every fault of the surface on the line's account, gives 86 and 78. PHerc. 1667 has no hand traced fibres to test on that I know of. There a general image model looked at 40 pieces by lot and found 39 of them on one fibre all the way.</p>
-    <p>A line is only as good as the surface under it. Where the surface leaves the sheet the line goes with it, and a jump to the next sheet isn't found this way. 50 of 100 places on hand traced fibres of PHerc. 332 have a line, 35 on PHerc. 1451.</p>
-    <p>Click a line for its length, its chances and both ends in the scan (z y x, full resolution).</p>
+    <p>The hand traced fibres of two scrolls can be asked. At 73% (PHerc. 332) and 42% (PHerc. 1451) of random places on them there is a line, and of the lines that go on, 95% and 91% are still on the same fibre after 10 mm. A stricter count in the scan itself, with every fault of the surface on the line's account, gives 88% and 78%. PHerc. 1667 has no hand traced fibres to test on that I know of. Of 40 random pieces of its MITOS lines 39 lie on one fibre all the way.</p>
+    <p>A line is only as good as the surface under it. Where the surface leaves the sheet the line goes with it, and a jump to the next sheet isn't found this way.</p>
+    <p>Click a line for its length, its program, how sure that was, and both ends in the scan (z y x, full resolution).</p>
     <p><a href="https://github.com/AndreasHad04/mitos">Program, weights, lines and numbers on GitHub</a></p>
-    <p>Scans: Vesuvius Challenge and EduceLab. The net learned from hand traced fibres of the Vesuvius Challenge (Paris 4 and PHerc. MANB). 3D: three.js.</p>
+    <p>Scans: Vesuvius Challenge and EduceLab. The net of MITOS learned from hand traced fibres of the Vesuvius Challenge (Paris 4 and PHerc. MANB). 3D: three.js.</p>
   </div>
 </section>
-<script type="module" src="viewer.js"></script>
+<script type="module" src="viewer.js?v=3"></script>
 </body>
 </html>
