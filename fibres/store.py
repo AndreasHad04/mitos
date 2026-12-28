@@ -1,4 +1,4 @@
-"""Writes fibres: .vcobj (the store VC3D and the spiral fitter read), .csv and .obj."""
+"""Writes fibres: .vcobj (the object store of VC3D), .csv and .obj."""
 import csv
 import hashlib
 import json

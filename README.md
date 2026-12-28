@@ -2,9 +2,9 @@
 
 ![A piece of PHerc. 332, bare and with the lines](figures/fibres.jpg)
 
-Mitos is Greek for thread. On the inner face of a scroll the fibres run round it, so one fibre keeps you on one sheet. By hand that's a click every few millimetres. This program follows fibres on a flat sheet (tifxyz) and writes them in scan coordinates as a store that VC3D opens.
+On the inner face of a scroll the fibres run round it, so one fibre keeps you on one sheet. By hand that takes a click every few millimetres. This program follows fibres on a flat sheet (tifxyz) and writes them in scan coordinates as a store that VC3D opens.
 
-**[Fibres of three closed scrolls in 3D](https://andreashad04.github.io/mitos/)**
+**[The fibres of three scrolls in 3D](https://andreashad04.github.io/mitos/)**
 
 ```
 git clone https://github.com/AndreasHad04/mitos && cd mitos
@@ -14,9 +14,9 @@ python mitos.py follow example/PHerc1667_t024 $SCAN 15785 2910 6977 --out one
 python mitos.py lines example/PHerc1667_t024 $SCAN all
 ```
 
-`follow` is for tracing by hand: from one place (z y x, voxels of level 0) it goes both ways, says how sure it is and where it stops. `lines` takes every fibre of a sheet. Both write `.vcobj` (attach it in VC3D as an object store), `.csv` and `.obj`.
+`follow` is for tracing by hand: from one place (z y x, voxels of level 0) it goes both ways, says how sure it is and where it stops. The example gives 43.6 mm. `lines` takes every fibre of a sheet. Both write `.vcobj` (in VC3D: attach as object store), `.csv` and `.obj`.
 
-A segment is one tifxyz folder or a folder with one for every turn, then fibres go on from turn to turn. The scan is a zarr or its public address. 10 cm² take 10 seconds on a fast graphics card and 11 minutes on a laptop's processor (scan on the disk). Apple GPUs are untested.
+A segment is one tifxyz folder or a folder with one for every turn, then fibres go on from turn to turn. The scan is a zarr or its public address. 10 cm² take 10 seconds on a fast graphics card and 11 minutes on a laptop's processor. Apple GPUs: untested.
 
 ## Does it stay on the fibre?
 
@@ -45,9 +45,9 @@ They are in the [release](https://github.com/AndreasHad04/mitos/releases), cut w
 ## What it can't do
 
 - It doesn't notice when a surface jumps to the next sheet (my best try found 11 to 31 of 100 counted jumps) or runs over a glued joint. Where the surface leaves the sheet, the line goes with it.
-- It takes only fibres that run round the scroll, not all: 50 of 100 places on hand traced fibres of PHerc. 332 have a line, 35 on PHerc. 1451.
-- It learned from hand traced fibres of Paris 4 and PHerc. MANB, so those two test nothing. PHerc. 332 was tested three times on the way.
-- It was only tried on 2.4 µm scans. A surface on the fibre side of the sheet works better than one in its middle.
+- It takes only fibres that run round the scroll, not all: 50 of 100 places on hand traced fibres of PHerc. 332 have a line, 35 on PHerc. 1451. From such places `follow` gets 10 mm or further on 43 and 28 of 100 ways.
+- It learned from hand traced fibres of Paris 4 and PHerc. MANB, so those two test nothing.
+- Only tried on 2.4 µm scans. A surface on the fibre side of the sheet works better than one in its middle.
 
 ## Other tools
 

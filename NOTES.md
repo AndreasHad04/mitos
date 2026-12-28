@@ -76,7 +76,7 @@ Turns 30 and 49 of PHerc. 332 again with the released program. On the same flat 
 
 The same turns with their neighbours, moved outwards by 0.3 mm: the mean chance falls from 0.89 to 0.73, and of 1,306 lines with 19.29 m only 223 with 1.5 m are left. None of them is over 20 mm, 228 were before.
 
-How much hangs on the grid: turns 29 to 31 of PHerc. 1451 again from the released files. On the same grid ? of 100 parts of the lines of turn 30 come back within 20 µm, on a grid whose rows run up to 1.2 pixels apart 75. So at weak places it's partly chance which fibres get a line. A surface with a node every 64 voxels is halved exactly, so the released files give the lines of the release.
+PHerc. 1451 is less steady. Turns 29 to 31 again from the released files: on the same grid 86 of 100 parts of the lines of turn 30 come back within 20 µm, on a grid whose rows run up to 1.2 pixels apart 75. So at weak places it's partly chance which fibres get a line. Nodes that lie 64 voxels apart are halved exactly, so the released surfaces give the grid of the release.
 
 ## The command `follow`
 
@@ -105,7 +105,7 @@ The official build e875441 of 24 November opened the three stores on the public 
 | laptop processor, four threads | 4.7 cm² | 305 s | 11 min |
 | laptop processor, two threads | 4.7 cm² | 478 s | 17 min |
 
-The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took ? s on the card beside another program. The card needs ? GB for a whole turn. When less is free the program works in smaller pieces, tried with the memory held down to 11, 7.5 and 5.5 GB (None, None, None s for a turn of 39 cm²). `follow` reads what it needs from the bucket: 38 to 44 mm of fibre took 103 and 195 s on the processor, 690 and 790 MB of scan, most of the time is the download. An Apple GPU was not tried.
+The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took ? s on the card beside another program. A whole turn takes 9.6 GB of the card. With less than 13 GB free the program works in smaller pieces and needs 2.9 GB, tried with the memory held down to 11, 7.5 and 5.5 GB: 56, 48, 56 s for a turn of 39 cm², the same lines. `follow` reads what it needs from the bucket: 37.7 and 43.6 mm of fibre took 103 and 158 s on the processor for 688 and 786 MB of scan, most of that is the download. An Apple GPU was not tried.
 
 ## What failed
 
@@ -116,4 +116,4 @@ The scan lay on the disk. The 986.9 cm² of PHerc. 1667 took ? s on the card bes
 - What is lost is mostly the surface: where the hand fibre lies within 30 µm of it on nearly the whole way, 96 of 100 stay after 10 mm, where the surface is off for more than half of the way, 48.
 - The net always answers, also where no fibre is. The rule that a fibre has to stand out cuts that away, and with it many places on hand traced fibres.
 - Asking the net which side of a small piece is the outside (it sees more fibres on one side): right in 3 of 8 tries, so I took it out.
-- My first store files could be read by the team's Python reader, but VC3D refused them. Two rows with the identity of the store and the tables of control points were missing. Fixed before anything went out.
+- VC3D refused my first store files: two rows with the identity of the store and the tables of control points were missing. That is mended. The spiral fitter takes the same kind of store, I haven't tried it with these.
