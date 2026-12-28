@@ -156,8 +156,9 @@ def place(a):
         s, doc = sheets[t], P.read(f)
         l = P.layout(doc, s, a.made_by, a.px_per_node, a.offset, a.rotate, a.flip)
         G, L = P.lines(doc, s, l, a.depth, a.least, not a.no_links, a.family)
-        traced, by, lost = traced + len(doc['lines']), doc['by'], {k: v + L[k] for k, v in lost.items()}
-        print(f'{s.name}: {len(doc["lines"])} lines on a picture of {doc["size"][0]} x {doc["size"][1]} pixels, taken as made by '
+        many, by, lost = len(doc['lines']), doc['by'], {k: v + L[k] for k, v in lost.items()}
+        traced += many
+        print(f'{s.name}: {many} line{"s" * (many > 1)} on a picture of {doc["size"][0]} x {doc["size"][1]} pixels, taken as made by '
               f'{P.MAKERS[l.by]}, {l.p[0]:g}' + (f' x {l.p[1]:g}' if l.p[0] != l.p[1] else '') + f' pixels a node, {l.um:.1f} um a pixel',
               flush=True)
         top = np.array(scan.shape[::-1]) * scan.f
@@ -174,8 +175,8 @@ def place(a):
         raise SystemExit(f'None of the {traced} lines is {a.least:g} mm or longer on the segment. --least takes a shorter length.')
     out, mm = store.write(a.out, F, name, scan.um, 'atlas-fiber-2D' if by == P.ATLAS else by), np.array([f['mm'] for f in F])
     around, over = sum(f['family'] == 'H' for f in F), [f['source']['linked_mm'] for f in F if f['source']['links']]
-    print(f'{len(F)} lines, {mm.sum() / 1000:.2f} m, middle {np.median(mm):.1f} mm, longest {mm.max():.1f} mm. {around} run round the '
-          f'scroll (H), {len(F) - around} up (V). {len(over)} have gaps that were linked and are run over straight, '
+    print(f'{len(F)} line{"s" * (len(F) > 1)}, {mm.sum() / 1000:.2f} m, middle {np.median(mm):.1f} mm, longest {mm.max():.1f} mm. Round '
+          f'the scroll (H) {around}, up (V) {len(F) - around}. With gaps that were linked and are run over straight: {len(over)}, '
           f'{sum(over) / 1000:.2f} m in all')
     print(f'left out: {lost["short"]} short of {a.least:g} mm ({lost["short_mm"] / 1000:.2f} m)' + (
         f', {lost["other"]} that are not {a.family}' if lost['other'] else '') + (
@@ -188,9 +189,10 @@ def tell(c, l, a):
     """What the comparison of picture and scan says. A picture that lies elsewhere ends the program."""
     dx, dy = np.round(c['shift'], 1) + 0.
     near = max(abs(dx), abs(dy)) * l.um < 25
+    layer = f'{abs(c["depth"]):.0f} um {"outside" if c["depth"] > 0 else "inside"} of the segment\'s surface'
     if c['depth_best'] > c['best'] + .1 and c['depth_best'] > .3:
-        raise SystemExit(f'The picture shows the layer {c["depth"]:.0f} um outside of the sheet, there it agrees with the scan by '
-                         f'{c["depth_best"]:.2f} of 1, at the depth given by {c["here"]:.2f}. Say --depth {c["depth"]:.0f}')
+        raise SystemExit(f'The picture shows the layer {layer}, there it agrees with the scan by {c["depth_best"]:.2f} of 1, at the '
+                         f'depth given by {c["here"]:.2f}. Say --depth {c["depth"]:.0f}')
     if c['best'] < .3 or not near and c['best'] < c['here'] + .1:
         raise SystemExit(f'The picture does not show this segment in this scan, they agree by {c["best"]:.2f} of 1 at best. Is it another '
                          'segment, turned or mirrored (--rotate, --flip), or another layer (--depth)?')
@@ -201,8 +203,7 @@ def tell(c, l, a):
                          f'by {c["here"]:.2f}. Try --px-per-node {" ".join(f"{v:g}" for v in l.p)} --offset {x:g} {y:g}')
     print(f'picture and scan agree by {c["here"]:.2f} of 1 at {c["n"]} places on the lines')
     if abs(c['depth'] - a.depth) > 15 and c['depth_best'] > c['here'] + .05:
-        print(f'they agree better {c["depth"]:.0f} um outside of the sheet ({c["depth_best"]:.2f}): is the picture another layer? Then say '
-              f'--depth {c["depth"]:.0f}')
+        print(f'they agree better {layer} ({c["depth_best"]:.2f}): is the picture another layer? Then say --depth {c["depth"]:.0f}')
 
 
 def main():
@@ -228,7 +229,7 @@ def main():
             q.add_argument('--mm', type=float, default=40., help='how far, each way')
             q.add_argument('--out', help='name of the files without ending')
         else:
-            q.add_argument('--depth', type=float, default=0., help='um the picture lies outside of the sheet, inwards minus')
+            q.add_argument('--depth', type=float, default=0., help='um the picture lies outside of the segment, inwards minus')
         if name == 'place':
             q.add_argument('--picture', help='the picture itself, then the command looks up in the scan whether it lies right')
             q.add_argument('--made-by', default='auto', choices=['auto', 'vc3d', 'mitos', 'atlas'], help='else the size of the picture tells')
