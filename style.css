@@ -1,0 +1,202 @@
+:root {
+  --bg: #0e0e0e;
+  --fg: #ece6da;
+  --dim: #a59d8e;
+  --line: #3a352c;
+  --gold: #c9b48a;
+  --head: 52px;
+  --foot: 58px;
+}
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+[hidden] {
+  display: none !important;
+}
+header, footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 0 14px 0 18px;
+  background: #14120f;
+  z-index: 2;
+}
+header {
+  top: 0;
+  height: var(--head);
+  border-bottom: 1px solid var(--line);
+}
+footer {
+  bottom: 0;
+  height: var(--foot);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+h1 {
+  font: 600 21px/1 Georgia, "Times New Roman", serif;
+  margin: 0;
+}
+#sub {
+  flex: 1;
+  min-width: 0;
+  margin: 2px 0 0;
+  color: var(--dim);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#three, #flat {
+  position: absolute;
+  inset: var(--head) 0 var(--foot) 0;
+  width: 100%;
+  height: calc(100% - var(--head) - var(--foot));
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+button, select, #card, #tip {
+  background: rgba(20, 18, 15, .92);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+button, select {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 4px 11px;
+  cursor: pointer;
+}
+button:hover, select:hover {
+  border-color: var(--dim);
+}
+button[aria-pressed=true] {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+nav {
+  display: flex;
+  gap: 8px;
+}
+footer label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+input[type=range] {
+  width: 130px;
+  accent-color: var(--gold);
+}
+output {
+  min-width: 3.4em;
+  color: var(--dim);
+}
+#card, #tip {
+  position: absolute;
+  z-index: 3;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+#card {
+  right: 14px;
+  top: calc(var(--head) + 14px);
+  max-width: 330px;
+}
+#card b {
+  display: block;
+  font: 600 16px/1.3 Georgia, serif;
+  margin-bottom: 4px;
+}
+#card code {
+  user-select: all;
+}
+#tip {
+  left: 14px;
+  bottom: calc(var(--foot) + 14px);
+  color: var(--dim);
+}
+#about {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: auto;
+  background: rgba(10, 9, 8, .97);
+}
+#about > div {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 22px 40px;
+}
+#about h2 {
+  font: 600 20px/1.3 Georgia, serif;
+  margin: 26px 0 6px;
+}
+#about a {
+  color: #6fb1e6;
+}
+#about-close {
+  float: right;
+}
+@media (max-width: 1100px) {
+  #sub {
+    display: none;
+  }
+  h1 {
+    flex: 1;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --head: 92px;
+    --foot: 112px;
+  }
+  header, footer {
+    flex-wrap: wrap;
+    align-content: center;
+    padding: 0 10px;
+    gap: 7px 8px;
+  }
+  header nav:first-of-type {
+    order: 9;
+    width: 100%;
+  }
+  header nav:first-of-type button {
+    flex: 1;
+  }
+  button, select {
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  footer label {
+    gap: 6px;
+  }
+  input[type=range] {
+    width: 96px;
+  }
+  #tip {
+    right: 14px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  #card {
+    left: 14px;
+    max-width: none;
+  }
+}
