@@ -116,6 +116,8 @@ This table was measured before the release, on flat pictures of 1 to 3 mm above 
 
 I know of no hand traced fibres of this scroll. So 40 random pieces of 10 mm were drawn from its lines, on the flat picture, bare and with the line as dots. Mixed among them were 20 more whose dots were moved sideways by 0.3 mm. For all 60 it was written down whether the dots lie on one fibre all the way, before the key was opened. The lines of the release: 40 yes. The moved ones: 1 yes, 17 no, 2 couldn't be told.
 
+The same on turn 49 of PHerc. 332, the one in the first picture, finer: 20 random pieces of its lines and 10 more moved sideways by 0.15 mm. All 20 lie on one fibre, all 10 moved ones were told.
+
 ## The lines of six scrolls
 
 |  | turns | cm² | lines | metres | middle | longest | over 50 mm | over the end of a turn |
