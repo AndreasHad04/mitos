@@ -25,13 +25,20 @@ Random places on hand traced fibres, about one for every 4 mm of fibre. Is there
 
 These are the files of the release, read back out of the archives:
 
-{{table_release}}
+|  | places | with a line | by luck | 5 mm | 10 mm | 20 mm | 40 mm |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PHerc. 332 | 2,153 | 0.741 | 0.087 | 0.972 | 0.955 | 0.953 | 0.719 |
+| PHerc. 1451, on the turns of the release | 2,379 | 0.710 | 0.071 | 0.948 | 0.937 | 0.927 | 0.769 |
+| PHerc. 1451, all places | 3,449 | 0.490 | 0.049 | 0.948 | 0.937 | 0.927 | 0.769 |
 
-By luck means the same places moved up or down by 0.25 to 1 mm. {{cut1451}}
+By luck means the same places moved up or down by 0.25 to 1 mm. 1,070 of the 3,449 places on PHerc. 1451 lie on the parts of its turns that I left out of the release, so they have no line. On PHerc. 332 53 places have no turn in version 1.1, they count as places without a line.
 
 How many ways stand behind the shares:
 
-{{table_ways}}
+|  | 5 mm | 10 mm | 20 mm | 40 mm |
+| --- | --- | --- | --- | --- |
+| PHerc. 332 | 969 | 559 | 211 | 64 |
+| PHerc. 1451, on the turns of the release | 934 | 478 | 137 | 26 |
 
 I asked this test seven times while I built the net. The rule that ends a line came after the third time. Its value of 0.80 comes from Paris 4, where ways that stay over it are right at 96 to 99% and the others at 75 to 92%. A second net, taught the same way from another random start, has a line at 0.789 and 0.667 of the places, 0.978 and 0.959 of them still right after 10 mm.
 
@@ -39,7 +46,42 @@ I asked this test seven times while I built the net. The rule that ends a line c
 
 Random places by length on all hand traced fibres that run round, also those no turn of mine comes near. The line has to lie within 40 µm in all three directions, so every fault of my surface counts against it.
 
-{{table_strict}}
+|  | places | with a line | 5 mm | 10 mm | 20 mm | 40 mm |
+| --- | --- | --- | --- | --- | --- | --- |
+| PHerc. 332 | 2,638 | 0.559 | 0.900 (of 1,862) | 0.879 (of 1,071) | 0.912 (of 441) | 0.936 (of 94) |
+| PHerc. 1451, on the turns of the release | 1,763 | 0.387 | 0.821 (of 778) | 0.795 (of 376) | 0.879 (of 91) | 0.833 (of 12) |
+| PHerc. 1451, all places | 2,348 | 0.290 | 0.821 (of 778) | 0.795 (of 376) | 0.879 (of 91) | 0.833 (of 12) |
+
+## In a spiral fit
+
+The team's [spiral fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) reads `PHerc0332_fibres.vcobj` as it is: 14,052 fibres, all of them running round the scroll (H), in the voxels of the scan. It takes a fibre as a strip that stays on one turn. The 552 rows of points it takes as relative winding numbers. They go outward from line to line, every 3 mm of height and every 15 degrees, and each point has the turn number of its line. For a fit at 9.6 µm set `fit_volume_level` to 2, every other default stays. It reads one store, so your own patches, tracks and points have to go into the same one.
+
+I fitted planes 7,600 to 10,000 of PHerc. 332 (5.8 mm of its height) twice. Both fits had the public [surface prediction](https://scrollprize.org/data_browser) as 37,026 tracks, the public normals, and no patch and no shell. 1,453 lines and 47 rows of the release lie in that piece. The only difference is that they're switched off in one of the two. Each fit took 6,000 steps, about an hour on a laptop without its graphics card. I chose the settings on another piece, by how well the tracks and the lines themselves are met.
+
+17 pieces of the team's hand traced fibres run round in there, 1,374 mm in all. No fit has seen them. A fibre stays on one sheet, so its turn (the winding of the fitted spiral, with the angle taken off) has to stay the same:
+
+| along hand traced fibres | within a quarter turn | within half a turn | on the same sheet 10 mm on | 20 mm on | 40 mm on |
+| --- | --- | --- | --- | --- | --- |
+| without the lines | 0.416 | 0.679 | 0.692 | 0.616 | 0.565 |
+| with the lines | 0.554 | 0.821 | 0.736 | 0.694 | 0.691 |
+
+11 of the 17 pieces gained within half a turn. The one that gained most is 183 mm long and goes over 7 turns, without it the share goes from 73% to 81%. Fibres that run up lost a little, 88% to 85% within half a turn.
+
+The rows count. For 100 of my turns the fit without the store has 92, with it 100 (in the middle of the 23 rows that lie wholly in the piece). A point of a row lies within half a turn of its number at 26% of the places without the store and at 97% with it. That's against my own turn numbers, the hand traced fibres know nothing of them.
+
+These were short fits, 6,000 steps in place of 30,000, with the pull to the nearest turn from step 5,000 on (by default it's 25,000), and the lines weighed as much as the tracks (`loss_weight_unattached_pcl_radius` 50, `loss_weight_unattached_pcl_dt` 10, `sample_count_unattached_pcls_per_step` 2000). On the piece where I tried the settings, planes 25,800 to 28,200, it went from 73% to 77% within half a turn, and with the fitter's own weights and 2,000 steps from 77% to 78%.
+
+## Which turn a segment lies on
+
+`turns` asks the lines of a store. A fibre that lies within 40 µm of the segment for 2 mm or more gives it its turn number, one that only goes through it doesn't. Where a fibre goes on and the segment has left it by more than 80 µm, and the fibres that lie on the segment there carry another number, it says so. At least three fibres have to agree within 2.5 mm, and three of four around each of them. A jump on the way up the scroll, which no fibre crosses, shows as one number below and another above.
+
+All turns of a set begin on one side of the scroll. A segment that goes past that place gets the next number there and is still on the same sheet, so that isn't called. Where the place is comes out of the lines too: it's the only wall from the middle outward that none of them goes through with one number.
+
+In 60 random places of each of PHerc. 332 and PHerc. 1451 I let a turn go over to the next one within 2 mm. `turns` found 60 of 61 jumps on the way round and 58 of 59 on the way up, with the right numbers and within 3 mm. On 144 turns as they are it calls nothing.
+
+{{team}}
+
+It can only be as right as the turn numbers of my lines.
 
 ## Other nets on the same places
 
@@ -56,7 +98,7 @@ Random places by length on all hand traced fibres that run round, also those no 
 | PHerc. 1451, right after 40 mm | 0.750 (of 24) | 0.000 (of 3) | 0.814 |
 | PHerc. 1451, with a line, stricter count | 0.264 | 0.087 | 0.368 |
 
-This table was measured on flat pictures that reach 1 to 3 mm above and below the hand traced fibres, the release on whole turns. That's why the last column differs a little from the first table.
+This table was measured before the release, on flat pictures of 1 to 3 mm above and below the hand traced fibres. On PHerc. 332 its last column is higher than the first table. The turns of version 1.1 aren't quite the surfaces I had then: at half of the places they lie 8 µm or more apart, at one in twenty more than 42 µm, and the net finds a little less there. The pictures and the program are the same.
 
 - The small net is the one `follow` uses, asked for all fibres of the sheet.
 - atlas-fiber-2D ran as it comes, on one picture of each turn. On PHerc. 332 that was the surface itself, on PHerc. 1451 the layer 19 µm outside of it, where it finds the most lines. It learned from pieces of both papyri, MITOS from neither. It's made for the broad fibres of a flat picture and also finds the ones that run up.
@@ -70,26 +112,32 @@ This table was measured on flat pictures that reach 1 to 3 mm above and below th
 
 ## PHerc. 1667
 
-I know of no hand traced fibres of this scroll. So 40 random pieces of 10 mm were drawn from its lines, on the flat picture, bare and with the line as dots. Mixed among them were 20 more whose dots were moved sideways by 0.3 mm. For all 60 it was written down whether the dots lie on one fibre all the way, before the key was opened. {{look_long}}
+I know of no hand traced fibres of this scroll. So 40 random pieces of 10 mm were drawn from its lines, on the flat picture, bare and with the line as dots. Mixed among them were 20 more whose dots were moved sideways by 0.3 mm. For all 60 it was written down whether the dots lie on one fibre all the way, before the key was opened. The lines of the release: 40 yes. The moved ones: 1 yes, 17 no, 2 couldn't be told.
 
 ## The lines of six scrolls
 
 |  | turns | cm² | lines | metres | middle | longest | over 50 mm | over the end of a turn |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PHerc. 332 | 62 | 1,608 | 14,052 | 177 | 9.3 mm | 135.9 mm | 154 | 378 |
+| PHerc. 1451 | 82 | 2,956 | 24,930 | 261 | 8.3 mm | 128.3 mm | 69 | 238 |
+| PHerc. 1667 | 41 | 987 | 7,245 | 80 | 8.8 mm | 89.4 mm | 15 | 97 |
+| PHerc. MANB | 48 | 4,548 | 29,398 | 407 | 10.2 mm | 97.8 mm | 455 | 78 |
+| PHerc. 139 | 118 | 11,784 | 94,871 | 1,157 | 8.9 mm | 120.4 mm | 1,042 | 1 |
+| Paris 4 | 133 | 10,017 | 73,627 | 1,038 | 10.1 mm | 130.4 mm | 1,292 | 239 |
 
 - PHerc. 332: version 1.1 of [its turns](https://github.com/AndreasHad04/voluta-pherc0332).
 - PHerc. 1451: [its turns](https://github.com/AndreasHad04/voluta-pherc1451) without 20 to 48 below plane 34,900 and 49 to 61 below plane 31,500. There they lie on wrong sheets. Those parts come out with version 1.2.
 - PHerc. 1667 and PHerc. MANB: [these](https://github.com/AndreasHad04/voluta-pherc1667) and [these](https://github.com/AndreasHad04/voluta-phercmanb) turns.
-- PHerc. 139: [its turns](https://github.com/AndreasHad04/pherc139-unrolled) lie in the 9.4 µm scan 20250728140407. I moved them into the 2.4 µm scan 20260102150214 with the published transform, and the lines lie there.
+- PHerc. 139: [its turns](https://github.com/AndreasHad04/pherc139-unrolled) lie in the 9.4 µm scan 20250728140407. I moved them into the 2.4 µm scan 20260102150214 with the published transform, and the lines lie there. Where one of its turns ends there's mostly a gap before the next one begins, so only one line goes over.
 - Paris 4: version 1.2 of [its turns](https://github.com/AndreasHad04/voluta-paris4).
 
-For these lines the scans were read from [compressed copies](https://dl.ash2txt.org/community-uploads/forrest/volcomp/) that lose a little. {{raw_copy}}
+For these lines the scans were read from [compressed copies](https://dl.ash2txt.org/community-uploads/forrest/volcomp/) that lose a little. On turn 24 of PHerc. 1667 the scan as it is gave 339 lines and its copy 340, and 99% of the way of each has a line of the other within 40 µm.
 
 The hand traced fibres of Paris 4, PHerc. MANB and PHerc. 139 taught the net, so I give no share for these three.
 
 ## The command `follow`
 
-It has its own small net with 3.5 million weights that sees 3.7 mm of the way behind and 3.6 mm ahead. It learned from hand traced fibres of Paris 4 (14.5 m) and PHerc. MANB (6.4 m). The first 1.2 mm of the best way ahead are kept, then it looks again. It stops where the mean chance over 1.5 mm falls under 0.85.
+It has its own small net with 3.5 million weights that sees 3.7 mm of the way behind and 3.6 mm ahead. It learned from hand traced fibres of Paris 4 (14.5 m) and PHerc. MANB (6.4 m). It keeps the first 1.2 mm of the likeliest way ahead, then it looks again. It stops where the mean chance over 1.5 mm falls under 0.85.
 
 Random places on hand traced fibres, both ways. Is the line within 40 µm of the same hand traced fibre in the scan?
 
@@ -106,11 +154,17 @@ It takes the fibre nearest to the place, and that can be the one beside it. On h
 
 ## The files in VC3D
 
-{{vc3d}}
+The official build e875441 of 24 November opened the stores of PHerc. 332, 1667 and 139 out of the archives, on the public scans. It lists all their lines with their lengths, takes them by itself for fibres that run round (H), and opens the ones I picked. The 94,871 lines of PHerc. 139 take it two to three minutes.
 
 ## Time
 
-{{time}}
+|  | sheet | laying flat | net | lines |
+| --- | --- | --- | --- | --- |
+| V100, scan laid flat already | 10 cm² | - | 0.6 s | 2.1 s |
+| four cores of a server, scan on its disk | 39 cm² | 64 s | 69 s | 14 s |
+| laptop, three threads, scan on its disk | 2.4 cm² | 2.3 s | 4.0 s | 0.4 s |
+
+Most of the time goes into reading the scan when it comes from the bucket. The example reads 610 MB and took 70 s on the laptop. The whole turn it is cut from (39 cm²) reads 10 GB, that took 16 minutes. `follow` read 786 MB for its 43.6 mm and took two minutes. `turns` needs no scan: 4 s and 0.6 GB of memory for turn 9 of PHerc. 332, a minute and 2.9 GB for turn 50 of Paris 4.
 
 The scan is read from the disk or from the bucket. `--cache FOLDER` keeps what was read. Apple's graphics cards aren't tried, a Mac takes the processor. `--tile 512` needs less memory and is slower.
 
@@ -124,9 +178,9 @@ VC3D has its own follower in the volume that goes on from one place. [Automated 
 - Without the rule that ends a line, the net has one at 0.852 and 0.794 of the places. After 10 mm 0.947 of them are right on PHerc. 332, my limit was 0.95.
 - Longer bridges over gaps and looser joins: 0.856 and 0.798 of the places, but only 0.939 and 0.906 right after 10 mm.
 - One layer in place of 17 loses fibres that lie deeper or higher than the surface. From five layers on it made no difference on Paris 4. I kept 17, because on PHerc. 1451 the fibres lie from 33 µm inside to 52 µm outside of my surface.
-- The mean of two nets is no better than one.
+- The mean of two nets finds nothing more than one of them.
 - Finding jumps of a surface to the next sheet by broken fibres: at 5% false alarms it finds 11 to 31% of the counted jumps on three scrolls. At most of those places the fibres simply run through.
 - Following without a net, along the ridge of the picture, held 64% of the fibres after 10 mm on PHerc. 332.
-- VC3D refused my first store files, because two rows with the identity of the store and the tables of control points were missing. The spiral fitter takes the same kind of store, I haven't tried it with these.
+- VC3D refused my first store files, because two rows with the identity of the store and the tables of control points were missing.
 
 This work was supported by computing time awarded on the Aphroditi infrastructure of the High Performance Computing and AI Facility of The Cyprus Institute under project ID 423. Computational resources were provided by the High Performance Computing facility of the University of Cyprus (UCY HPC), https://hpc.ucy.ac.cy.

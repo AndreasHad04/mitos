@@ -98,8 +98,9 @@ def turns(a):
     F, scan = store.read(a.lines, most=1)
     um, folders = F[0]['source']['voxel_um'], surface.folders(a.segment)
     F, _ = store.read(a.lines, TURNS.beside(surface.read(folders[0], um)) if len(folders) == 1 else None)
+    begin = store.seam(a.lines)
     for d in folders:
-        print(*TURNS.tell(F, d, um, scan), sep='\n', flush=True)
+        print(*TURNS.tell(F, d, um, scan, begin), sep='\n', flush=True)
 
 
 def follow(a):

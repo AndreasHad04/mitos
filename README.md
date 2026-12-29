@@ -1,48 +1,73 @@
 # MITOS: the papyrus fibres of six closed scrolls
 
-![A piece of PHerc. 332, bare and with its lines](figures/fibres.jpg)
+Fibres that run round a scroll stay on one sheet. Here are 244,123 lines along them, 3,120 m. **[See them in 3D](https://andreashad04.github.io/mitos/)**
 
-On the inner face of a scroll the fibres run round it, so one fibre keeps you on one sheet. MITOS finds them on a flat sheet (tifxyz) and writes them in scan coordinates, as a store that VC3D opens.
-
-**[See them in 3D](https://andreashad04.github.io/mitos/)**, or take the [files](https://github.com/AndreasHad04/mitos/releases):
-
-|  | turns | lines | metres | longest |
-| --- | --- | --- | --- | --- |
-
-## Use it
+**Is a turn number wrong?** Ask the lines which turn a segment lies on, and where that changes:
 
 ```
-git clone https://github.com/AndreasHad04/mitos && cd mitos
-pip install -r requirements.txt
+git clone https://github.com/AndreasHad04/mitos && cd mitos && pip install -r requirements.txt
+curl -LO https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc0332_fibres.zip && unzip PHerc0332_fibres.zip
+python mitos.py turns example/PHerc0332_t009 PHerc0332_fibres.vcobj
+```
+
+```
+PHerc0332_t009: turn 10 on 90%, turn 9 on 10%
+  goes from turn 10 to turn 9 at rows 378 to 387, columns 16 to 88, z y x 27058 7736 8178, on the way up the scroll
+```
+
+![Turn 9 before and after](figures/turn.jpg)
+
+Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 below the tear, version 1.1 doesn't. The team's 20 segments of PHerc. 1667 come out with the team's own numbers.
+
+**You fit spirals?** The team's [fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) takes the store as it is. Every line is a strip that stays on one turn, rows of points count the turns outward:
+
+```
+python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj
+```
+
+In a short fit on 5.8 mm of PHerc. 332, 68% of the way along hand traced fibres stayed on one turn, with the store 82% ([how](NOTES.md)).
+
+|  | lines | metres |
+| --- | --- | --- |
+| [PHerc. 332](https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc0332_fibres.zip) | 14,052 | 177 |
+| [PHerc. 1451](https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc1451_fibres.zip) | 24,930 | 261 |
+| [PHerc. 1667](https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc1667_fibres.zip) | 7,245 | 80 |
+| [PHerc. MANB](https://github.com/AndreasHad04/mitos/releases/latest/download/PHercMANB_fibres.zip) | 29,398 | 407 |
+| [PHerc. 139](https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc0139_fibres.zip) | 94,871 | 1,157 |
+| [Paris 4](https://github.com/AndreasHad04/mitos/releases/latest/download/PHercParis4_fibres.zip) | 73,627 | 1,038 |
+
+Each zip has `.vcobj` (for VC3D), `.csv`, `.obj`.
+
+## Your own sheet
+
+`lines` finds the fibres of any flat sheet (tifxyz):
+
+```
 SCAN=https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/volumes/20251217075048-2.399um-0.2m-78keV-masked.zarr
-python mitos.py lines example/PHerc1667_t024 $SCAN out
+python mitos.py lines example/PHerc1667_t024_piece $SCAN out
 ```
 
-{{example}} It writes `out.vcobj` (in VC3D: attach as object store), `out.csv` and `out.obj`. With a folder that has one tifxyz for every turn, lines go on over the ends of the turns.
-
-`follow` is for tracing by hand. From one place (z y x) it goes both ways and says where it isn't sure any more:
-
-```
-python mitos.py follow example/PHerc1667_t024 $SCAN 15785 2910 6977
-```
+That took a laptop's processor 70 seconds. In a folder with all turns, lines go on into the next one.
 
 ## How far to trust it
 
-Random places on hand traced fibres of two scrolls that the net never saw. Is there a line, and is it still on the same fibre further on?
+Random places on hand traced fibres of two scrolls the net never saw:
 
-{{table_judge}}
+|  | places | with a line | same fibre after 10 mm | 20 mm | 40 mm |
+| --- | --- | --- | --- | --- | --- |
+| PHerc. 332 | 2,153 | 74% | 96% | 95% | 72% |
+| PHerc. 1451 | 2,379 | 71% | 94% | 93% | 77% |
 
-The last three columns count the lines that go that far. {{strict}} ([how](NOTES.md)).
+Counted stricter, with every fault of my surface against the lines, it's 88% and 80% after 10 mm. With its two parts on wrong sheets, PHerc. 1451 has 49%. [How I measured](NOTES.md)
 
-Hand traced fibres of Paris 4, PHerc. MANB and PHerc. 139 taught the net, so they can't test it. PHerc. 1667 has none that I know of. {{look}}
+Paris 4, PHerc. MANB and 139 taught the net, so they can't test it.
 
 ## What it can't do
 
-- {{none332}} and {{none1451}} of those places have no line.
-- It doesn't notice when a surface jumps to the next sheet. The line goes with it.
-- It only finds fibres that run round the scroll, not the ones that run up.
-- I only tried it on 2.4 µm scans.
+- 26% and 29% of those places have no line.
+- `lines` doesn't notice when a surface jumps to the next sheet. `turns` does, and is as right as my turn numbers.
+- Only fibres that run round the scroll, only 2.4 µm scans.
 
 ## Licence and thanks
 
-Code MIT, weights and lines CC BY-NC 4.0. The body of the net is that of [atlas-fiber-2D](https://github.com/Qualzz/atlas-fiber-2D) by Qual (MIT). It learned from [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) by Qual (MIT) and the hand traced fibres of the [Vesuvius Challenge](https://scrollprize.org/data) team. Thanks to all of them.
+Code MIT, weights and lines CC BY-NC 4.0. The body of the net is that of [atlas-fiber-2D](https://github.com/Qualzz/atlas-fiber-2D) by Qual (MIT), it learned from [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) by Qual (MIT) and the [team's](https://scrollprize.org/data) hand traced fibres.

@@ -19,8 +19,9 @@ from scipy.ndimage import gaussian_filter
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-from fibres import store                                    # noqa: E402
-from fibres.rows import rows                                # noqa: E402
+from fibres import store, turns                             # noqa: E402
+from fibres.rows import rows, seam                          # noqa: E402
+from fibres.surface import NODE, Sheet                      # noqa: E402
 
 UM, F = 2.4, 4                                              # level 0, and a voxel of the level that is read
 STEP, INNER, HIGH, MIDDLE = 64, 300., 640, 420              # voxels: node to node (level 0), radius, height, middle (level 2)
@@ -108,19 +109,37 @@ def counts():
     """Lines on a scroll of 14 turns that begin at 70 degrees: do the rows that go outward count every sheet between two points?"""
     rng, F, gap = np.random.default_rng(3), [], 30.
     for turn in range(3, 17):
-        for z in np.arange(100, 5000, 210):
-            a0 = rng.uniform(0, 300)
+        for z in np.arange(100, 5000, 42):
+            a0 = rng.uniform(0, 360)
             a = np.radians(np.arange(a0, a0 + 45, .5))
             whole = turn + a / (2 * np.pi)                      # a goes from where the turn begins
             r, way = 400 + gap * 4 * whole, a + np.radians(70)
-            F.append(dict(P=np.stack([3000 + r * np.cos(way), 2500 + r * np.sin(way), np.full(len(a), z)], 1), turn=np.floor(whole).astype(int)))
-    found = rows(F, UM)
-    for p, t in found:
+            P, n = np.stack([3000 + r * np.cos(way), 2500 + r * np.sin(way), np.full(len(a), z)], 1), np.floor(whole).astype(int)
+            F += [dict(P=P[n == k], turn=n[n == k]) for k in np.unique(n) if (n == k).sum() > 5]      # a fibre ends where the turn does
+    begin = seam(F, UM)
+    assert begin.step == 1 and np.abs(begin.table[:, 3] - 70).max() < 3, (begin.step, begin.table[:, 3])
+    print(f'the turns begin at {np.median(begin.table[:, 3]):.0f} degrees, there a sheet goes on under the next larger number')
+    found = rows(F, UM, begin)
+    for p, t, _ in found:
         r, a = np.hypot(p[:, 0] - 3000, p[:, 1] - 2500), np.mod(np.arctan2(p[:, 1] - 2500, p[:, 0] - 3000) - np.radians(70), 2 * np.pi)
         true = np.round((r - 400) / gap / 4 - a / (2 * np.pi))
         assert (np.diff(t) > 0).all() and np.array_equal(np.diff(true), np.diff(t)), (t, true)
-    print(f'{len(found)} rows outward, {sum(len(t) for _, t in found)} points, every step counts the sheets between them')
+    print(f'{len(found)} rows outward, {sum(len(t) for _, t, _ in found)} points, every step counts the sheets between them')
     assert len(found) > 50
+
+    def sheet(first, jump):
+        """Almost two turns, they begin 200 degrees after their number does. JUMP: goes over to the sheet outside from there on"""
+        a, z = np.meshgrid(np.radians(np.arange(200, 900, 1.1)), np.arange(200, 4900, NODE / UM))
+        r = 400 + gap * 4 * (first + a / (2 * np.pi)) + gap * 4 * (np.degrees(a) > jump)
+        X = np.stack([3000 + r * np.cos(a + np.radians(70)), 2500 + r * np.sin(a + np.radians(70)), z], -1).astype(np.float32)
+        return Sheet(X, np.ones(X.shape[:2], bool), UM, 'made', None)
+
+    share, jumps = turns.ask(F, sheet(9, 1e9), begin)
+    assert set(share) == {9, 10, 11} and not jumps, (share, jumps)
+    for at, two in ((300, (9, 10)), (500, (10, 11))):
+        share, jumps = turns.ask(F, sheet(9, at), begin)
+        assert jumps and {j[2:4] for j in jumps} == {two} and all(abs(np.median(j[1]) - (at - 200) / 1.1) < 40 for j in jumps), (at, jumps)
+    print('a segment that goes past that place stays on its fibres, one that jumps before or behind it is found out')
 
 
 def main():

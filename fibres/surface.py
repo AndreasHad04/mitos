@@ -118,10 +118,12 @@ def read(folder, um, turn=None, fine=True):
         found = re.search(r'_t(\d+)', os.path.basename(folder.rstrip('/')))
         turn = meta.get('turn', int(found[1]) if found else None)
     name = str(meta.get('name') or meta.get('uuid') or '')
-    if not name or re.fullmatch(r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}', name):
-        name = os.path.basename(os.path.abspath(folder))
+    own = os.path.basename(os.path.abspath(folder))
+    if name in ('', 'out', 'output_tifxyz') or re.fullmatch(r'[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}', name):
+        name = own
+    on = re.search(r'-on-(\d{14})-', own)                # the team's meshes say so in the name of the folder
     s = Sheet(G, ok, um, re.sub(r'[^\w.-]', '_', name), turn)
-    s.folder, s.scale, s.volume = folder, meta.get('scale'), str(meta.get('volume') or '')
+    s.folder, s.scale, s.volume = folder, meta.get('scale'), str(meta.get('volume') or (on[1] if on else ''))
     return s
 
 

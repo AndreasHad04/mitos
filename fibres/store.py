@@ -11,7 +11,7 @@ import uuid
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
-from .rows import rows
+from .rows import Seam, rows
 
 TABLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vcobj_tables.json')
 MITOS = 'MITOS, https://github.com/AndreasHad04/mitos'
@@ -132,13 +132,13 @@ def vcobj(path, fibres, volume, um, counts=()):
             for a in range(0, max(len(v) - 1, 1), step):
                 b = v[a:a + step + 1]
                 put('spatial_regions', dict(object_id=i, array_name=part, row_start=a, row_count=len(b), **extent(b)))
-    for i, (p, turns) in enumerate(counts, len(fibres) + 1):
+    for i, (p, turns, begin) in enumerate(counts, len(fibres) + 1):
         p, n = (np.round(16 * p) / 16).astype('<f8'), len(p)
         said = {str(j): dict(annotation=dict(inline=dict(wind_a=float(v))), row=j) for j, v in enumerate(turns)}
         points = dict(allocated=book({str(j): True for j in range(n)}), identities=book(said))
         thing(i, 'point_collection', f'turns {turns[0]} to {turns[-1]} at plane {p[:, 2].mean():.0f}',
               dict(point_ids=whole(np.arange(n).astype('<i8')), points=whole(p)), dict(points=points),
-              dict(winding_is_absolute=False, made_with=MITOS), 'turns', p, 'MITOS', 0)
+              dict(winding_is_absolute=False, made_with=MITOS, **begin), 'turns', p, 'MITOS', 0)
         put('spatial_regions', dict(object_id=i, array_name='points', row_start=0, row_count=n, **extent(p)))
     for kind, n, sql, _ in T['schema']:
         if kind == 'trigger' and n not in BOUNDS:
@@ -184,6 +184,15 @@ def read(path, near=None, most=None):
     if not out and near is None:
         raise SystemExit(f'{path} holds no line.')
     return out, scans.pop() if scans else ''
+
+
+def seam(path):
+    """Where the turns of a set begin, as the rows of its store know it, None when they don't"""
+    c = sqlite3.connect(f'file:{urllib.parse.quote(os.path.abspath(path if path.endswith(".vcobj") else path + ".vcobj"))}?mode=ro', uri=True)
+    said = [json.loads(m)['source'] for m, in c.execute("select meta from objects where kind = 'point_collection'")]
+    c.close()
+    said = [s for s in said if 'seam' in s]
+    return Seam({tuple(s['seam']) for s in said}, said[0]['seam_step']) if said else None
 
 
 def table(path, fibres, um):
