@@ -1,6 +1,7 @@
 """mitos: finds the papyrus fibres that run round a rolled scroll, on any flat sheet (tifxyz).
 
     python mitos.py lines SEGMENT SCAN OUT                  every fibre of the sheet
+    python mitos.py turns SEGMENT LINES.vcobj               which turn it lies on, and where it jumps to another
     python mitos.py follow SEGMENT SCAN Z Y X               the fibre at one place, both ways
 
 SEGMENT is a folder with x.tif, y.tif and z.tif, or a folder of such folders, one a turn. Then a fibre goes on over the
@@ -20,7 +21,7 @@ import torch
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import flatnet                                              # noqa: E402
-from fibres import net as N, sheet as S, store, surface     # noqa: E402
+from fibres import net as N, sheet as S, store, surface, turns as TURNS     # noqa: E402
 from fibres.flat import picture                             # noqa: E402
 from fibres.scan import Scan                                # noqa: E402
 
@@ -93,6 +94,13 @@ def lines(a):
     print('written', *files)
 
 
+def turns(a):
+    F, scan = store.read(a.lines)
+    um = F[0]['source']['voxel_um']
+    for d in surface.folders(a.segment):
+        print(*TURNS.tell(F, d, um, scan), sep='\n', flush=True)
+
+
 def follow(a):
     t0 = time.time()
     net = N.load(a.weights, torch.device('cpu'))
@@ -115,6 +123,10 @@ def follow(a):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='what', required=True)
+    q = sub.add_parser('turns')
+    q.set_defaults(go=turns)
+    q.add_argument('segment')
+    q.add_argument('lines', help='the store of a scroll, .vcobj')
     for name, go in (('lines', lines), ('follow', follow)):
         q = sub.add_parser(name)
         q.set_defaults(go=go)

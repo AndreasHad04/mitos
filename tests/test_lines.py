@@ -3,10 +3,12 @@
     python tests/test_lines.py
 
 Asked: is there a line on every fibre and none beside them, do lines go on over the end of the turn, is the fibre's depth
-right, does the store hold what the table says, does a stopped run go on, and does a scroll without fibres give no line."""
+right, does the store hold what the table says, does a stopped run go on, does a scroll without fibres give no line, and
+is a segment that jumps from one turn to the other found out. And do the rows that count the turns count right."""
 import csv
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -18,6 +20,7 @@ from scipy.ndimage import gaussian_filter
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 from fibres import store                                    # noqa: E402
+from fibres.rows import rows                                # noqa: E402
 
 UM, F = 2.4, 4                                              # level 0, and a voxel of the level that is read
 STEP, INNER, HIGH, MIDDLE = 64, 300., 640, 420              # voxels: node to node (level 0), radius, height, middle (level 2)
@@ -71,6 +74,16 @@ def build(folder, fibres=True, deep=0.):
             json.dump(dict(format='tifxyz', name=f'made_t{t:03d}', turn=t, voxel_um=UM), f)
 
 
+def jump(folder, name, across):
+    """A segment that lies on turn 0 and goes over to turn 1, along the way (ACROSS) or from one row to the next"""
+    n = int(np.ceil(2 * np.pi * radius(0) * F / STEP))
+    a, z = np.meshgrid(np.linspace(0, 2 * np.pi, n + 1), np.arange(2, HIGH - 2, STEP / F))
+    R = INNER + 34 * (a / (2 * np.pi) + (((a - 3) * 300 / 260 if across else (z - 290) / 180) + 0).clip(0, 1))
+    os.makedirs(f'{folder}/{name}')
+    for c, v in zip('xyz', (MIDDLE + R * np.cos(a), MIDDLE + R * np.sin(a), z)):
+        tifffile.imwrite(f'{folder}/{name}/{c}.tif', ((v + .5) * F - .5).astype(np.float32))
+
+
 def run(folder, out, *more):
     return subprocess.run([sys.executable, f'{HERE}/mitos.py', 'lines', f'{folder}/turns', f'{folder}/scan.zarr', f'{folder}/{out}',
                            '--device', 'cpu', '--volume', 'made', *more], capture_output=True, text=True)
@@ -91,7 +104,27 @@ def judge(folder, out, deep=0.):
     return np.array([h.mean() for h in have]), on.mean(), float(np.median(off)) * UM * F, lines
 
 
+def counts():
+    """Lines on a scroll of 14 turns that begin at 70 degrees: do the rows that go outward count every sheet between two points?"""
+    rng, F, gap = np.random.default_rng(3), [], 30.
+    for turn in range(3, 17):
+        for z in np.arange(100, 5000, 210):
+            a0 = rng.uniform(0, 300)
+            a = np.radians(np.arange(a0, a0 + 45, .5))
+            whole = turn + a / (2 * np.pi)                      # a goes from where the turn begins
+            r, way = 400 + gap * 4 * whole, a + np.radians(70)
+            F.append(dict(P=np.stack([3000 + r * np.cos(way), 2500 + r * np.sin(way), np.full(len(a), z)], 1), turn=np.floor(whole).astype(int)))
+    found = rows(F, UM)
+    for p, t in found:
+        r, a = np.hypot(p[:, 0] - 3000, p[:, 1] - 2500), np.mod(np.arctan2(p[:, 1] - 2500, p[:, 0] - 3000) - np.radians(70), 2 * np.pi)
+        true = np.round((r - 400) / gap / 4 - a / (2 * np.pi))
+        assert (np.diff(t) > 0).all() and np.array_equal(np.diff(true), np.diff(t)), (t, true)
+    print(f'{len(found)} rows outward, {sum(len(t) for _, t in found)} points, every step counts the sheets between them')
+    assert len(found) > 50
+
+
 def main():
+    counts()
     with tempfile.TemporaryDirectory() as d:
         build(d + '/one')
         p = run(d + '/one', 'lines')
@@ -116,6 +149,22 @@ def main():
         p = run(d + '/one', 'lines', '--least', '7')
         assert p.returncode and 'another run' in p.stderr
         print('a stopped run goes on, a folder of another run is refused')
+
+        ask = lambda s: subprocess.run([sys.executable, f'{HERE}/mitos.py', 'turns', f'{d}/one/{s}', f'{d}/one/lines.vcobj'],
+                                       capture_output=True, text=True).stdout
+        jump(d + '/one', 'across', True)
+        jump(d + '/one', 'up', False)
+        says = ask('across')
+        print(says.strip())
+        at = [int(v) for v in re.search(r'from turn 0 to turn 1 at rows \d+ to \d+, columns (\d+) to (\d+)', says).groups()]
+        n = 3 / (2 * np.pi) * np.ceil(2 * np.pi * radius(0) * F / STEP)
+        assert says.count('goes from') == 1 and n - 5 < at[0] <= at[1] < n + 30
+        says = ask('up')
+        print(says.strip())
+        assert says.count('goes from') == 1 and 'from turn 0 to turn 1' in says
+        says = ask('turns')
+        assert 'goes from' not in says and says.count('stays on its fibres') == 2, says
+        print('both turns as they are stay on their fibres')
 
         build(d + '/deep', deep=4.)
         assert run(d + '/deep', 'lines').returncode == 0

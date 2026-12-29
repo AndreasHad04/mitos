@@ -11,6 +11,8 @@ import uuid
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
+from .rows import rows
+
 TABLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vcobj_tables.json')
 MITOS = 'MITOS, https://github.com/AndreasHad04/mitos'
 BOUNDS = 'spatial_regions_insert', 'object_bounds_insert'
@@ -47,10 +49,11 @@ def origin(f, um):
                lowest_chance=round(f['low'], 3), mean_chance=round(f['mean'], 3)) if 'low' in f else {}
     T, s = np.asarray(f['turn']), np.r_[0, np.cumsum(np.linalg.norm(np.diff(f['P'].astype(float), axis=0), axis=1))] * um / 1000
     begins = [[int(T[k]), round(float(s[k]), 3)] for k in np.flatnonzero(np.r_[True, np.diff(T) != 0])]
-    return dict(own | f.get('source', {}), length_mm=round(f['mm'], 5), turns=begins, voxel_um=um)
+    # a line that comes out of a store keeps its places
+    return dict(dict(own, length_mm=round(f['mm'], 5), turns=begins, voxel_um=um) | f.get('source', {}))
 
 
-def vcobj(path, fibres, volume, um):
+def vcobj(path, fibres, volume, um, counts=()):
     """The tables, indexes and triggers are those of the team's store (version 22), kept in vcobj_tables.json."""
     if os.path.exists(path):
         os.remove(path)
@@ -78,7 +81,7 @@ def vcobj(path, fibres, volume, um):
     for t in ('store_required_features', 'store_write_state', 'table_directory', 'table_key_columns'):
         for r in rows(t):
             put(t, r, 'insert or ignore')
-    put('key_allocators', dict(rows('key_allocators')[0], namespace_uuid=own, next_id=len(fibres) + 1))
+    put('key_allocators', dict(rows('key_allocators')[0], namespace_uuid=own, next_id=len(fibres) + len(counts) + 1))
     columns = {x[1] for x in c.execute("pragma table_info('objects')")}
 
     def chunk(data):
@@ -90,6 +93,24 @@ def vcobj(path, fibres, volume, um):
         """A table of control points the way the store keeps it: pages of 128, here never more than one."""
         return chunk(compact({'0': chunk(compact(entries).encode())}).encode())
 
+    def thing(i, kind, name, parts, sequences, source, tag, p, author, version):
+        """The rows that every object has"""
+        u = uuid.uuid4()
+        geometry = compact(dict(arrays=parts, attributes={}, coordinate_system='source_xyz', format_version=1, kind=kind, sequences=sequences))
+        about = dict(coordinates=dict(scale_factor=1.0, volume_uuid=volume), source=source)
+        row = dict(id=i, uuid=u.bytes, state=0, lifecycle_epoch='', kind=kind, name=name, commit_sequence=1,
+                   version=1, created_by=author, created_at=now, created_host='',
+                   changed_by=author, changed_at=now, changed_host='', approval_state='pending', format_version=version,
+                   storage_kind='sqlite', storage_ref=str(u), data_checksum=hashlib.sha256(geometry.encode()).hexdigest(),
+                   geometry_manifest=geometry, meta=json.dumps(about, separators=(',', ':')))
+        put('objects', {k: v for k, v in row.items() if k in columns})
+        put('object_tags', dict(object_id=i, tag=tag))
+        put('object_bounds', dict(object_id=i, revision_uuid=u.bytes, **extent(p)))
+
+    def whole(v):
+        data = np.ascontiguousarray(v).tobytes()
+        return dict(byte_length=len(data), chunks=[chunk(data)], dtype=v.dtype.str, shape=list(v.shape))
+
     for i, f in enumerate(fibres, 1):
         # to a sixteenth of a voxel, so that the file packs to half the size
         p = (f['P'] if f.get('even') else np.round(16 * even(f['P'].astype(float), 38.4 / um)) / 16).astype('<f8')
@@ -97,30 +118,28 @@ def vcobj(path, fibres, volume, um):
         ends = p[np.unique(np.r_[np.arange(0, len(p), step), len(p) - 1])]
         n, parts = len(ends), {}
         for k, v in (('control_point_ids', np.arange(n).astype('<i8')), ('control_points', ends), ('line_points', p)):
-            data = np.ascontiguousarray(v).tobytes()
-            parts[k] = dict(byte_length=len(data), chunks=[chunk(data)], dtype=v.dtype.str, shape=list(v.shape))
+            parts[k] = whole(v)
         spans = {str(j): dict(annotation=dict(inline=dict(segment_to_next=SPAN) if j < n - 1 else {}), row=j) for j in range(n)}
         points = dict(allocated=book({str(j): True for j in range(n)}), identities=book(spans))
-        geometry = compact(dict(arrays=parts, attributes={}, coordinate_system='source_xyz', format_version=1, kind='fiber',
-                                sequences=dict(control_points=points, line_points=dict(annotations=None))))
-        about = dict(coordinates=dict(scale_factor=1.0, volume_uuid=volume), source=origin(f, um))
-        author, u = about['source']['made_with'].split(',')[0].split(' by ')[0], uuid.uuid4()
-        row = dict(id=i, uuid=u.bytes, state=0, lifecycle_epoch='', kind='fiber', name=f['name'], commit_sequence=1,
-                   version=1, created_by=author, created_at=now, created_host='',
-                   changed_by=author, changed_at=now, changed_host='', approval_state='pending', format_version=4,
-                   storage_kind='sqlite', storage_ref=str(u), data_checksum=hashlib.sha256(geometry.encode()).hexdigest(),
-                   geometry_manifest=geometry, meta=json.dumps(about, separators=(',', ':')))
-        put('objects', {k: v for k, v in row.items() if k in columns})
+        source = origin(f, um)
+        thing(i, 'fiber', f['name'], parts, dict(control_points=points, line_points=dict(annotations=None)), source, 'fibers', p,
+              source['made_with'].split(',')[0].split(' by ')[0], 4)
         box = {f'bbox_{k}': v for k, v in extent(p).items()}
         put('fibers', dict(object_id=i, family=f.get('family', 'H'), manual_family=0, control_point_count=len(ends),
                            line_point_count=len(p), length=float(np.linalg.norm(np.diff(p, axis=0), axis=1).sum()),
                            width=0., width_gap_fraction=.2, optimization_mode='native_fiber_trace3d', **box))
-        put('object_tags', dict(object_id=i, tag='fibers'))
-        put('object_bounds', dict(object_id=i, revision_uuid=u.bytes, **extent(p)))
         for part, v, step in (('control_points', ends, len(ends)), ('line_points', p, 256)):
             for a in range(0, max(len(v) - 1, 1), step):
                 b = v[a:a + step + 1]
                 put('spatial_regions', dict(object_id=i, array_name=part, row_start=a, row_count=len(b), **extent(b)))
+    for i, (p, turns) in enumerate(counts, len(fibres) + 1):
+        p, n = (np.round(16 * p) / 16).astype('<f8'), len(p)
+        said = {str(j): dict(annotation=dict(inline=dict(wind_a=float(v))), row=j) for j, v in enumerate(turns)}
+        points = dict(allocated=book({str(j): True for j in range(n)}), identities=book(said))
+        thing(i, 'point_collection', f'turns {turns[0]} to {turns[-1]} at plane {p[:, 2].mean():.0f}',
+              dict(point_ids=whole(np.arange(n).astype('<i8')), points=whole(p)), dict(points=points),
+              dict(winding_is_absolute=False, made_with=MITOS), 'turns', p, 'MITOS', 0)
+        put('spatial_regions', dict(object_id=i, array_name='points', row_start=0, row_count=n, **extent(p)))
     for kind, n, sql, _ in T['schema']:
         if kind == 'trigger' and n not in BOUNDS:
             c.execute(sql)
@@ -200,7 +219,7 @@ def write(out, fibres, volume, um):
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     fibres = sorted(fibres, key=lambda f: (f['turn'][0], f['name']))
     once(fibres)
-    vcobj(out + '.vcobj', fibres, volume, um)
+    vcobj(out + '.vcobj', fibres, volume, um, rows(fibres, um))
     table(out + '.csv', fibres, um)
     obj(out + '.obj', fibres, um)
     return [out + e for e in ('.vcobj', '.csv', '.obj')]
