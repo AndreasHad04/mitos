@@ -4,7 +4,7 @@
 
 Fibres that run round a scroll stay on one sheet. Here are 244,123 lines along them, 3,120 m. **[See them in 3D](https://andreashad04.github.io/mitos/)** or as a [film](https://github.com/AndreasHad04/mitos/releases/latest/download/mitos_1080p.mp4) of 18 seconds. This is a first pass.
 
-**Is a turn number wrong?** Ask the lines which turn a segment lies on, and where that changes:
+**Is a turn number wrong?** Ask the lines which turn a segment lies on, and where that changes (Python 3.10 or newer):
 
 ```
 git clone https://github.com/AndreasHad04/mitos && cd mitos && pip install -r requirements.txt
