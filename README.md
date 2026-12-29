@@ -1,6 +1,8 @@
 # MITOS: the papyrus fibres of six closed scrolls
 
-Fibres that run round a scroll stay on one sheet. Here are 244,123 lines along them, 3,120 m. **[See them in 3D](https://andreashad04.github.io/mitos/)**
+[![The fibres of PHerc. 332, each in the colour of its turn, and turn 49 rolled off flat](figures/mitos.jpg)](https://andreashad04.github.io/mitos/)
+
+Fibres that run round a scroll stay on one sheet. Here are 244,123 lines along them, 3,120 m. **[See them in 3D](https://andreashad04.github.io/mitos/)** or as a [film](https://github.com/AndreasHad04/mitos/releases/latest/download/mitos_1080p.mp4) of 18 seconds. This is a first pass.
 
 **Is a turn number wrong?** Ask the lines which turn a segment lies on, and where that changes:
 
@@ -17,7 +19,7 @@ PHerc0332_t009: turn 10 on 90%, turn 9 on 10%
 
 ![Turn 9 before and after](figures/turn.jpg)
 
-Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 below the tear, version 1.1 doesn't. The team's 20 segments of PHerc. 1667 come out on the turns in their names.
+Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 up to the tear, version 1.1 doesn't. The team's 20 segments of PHerc. 1667 come out on the turns in their names (the long ones start there).
 
 **You fit spirals?** The team's [fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) takes the store as it is. Every line is a strip that stays on one turn, rows of points count the turns outward:
 
@@ -25,7 +27,7 @@ Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 below the tear, version 1.1
 python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj
 ```
 
-In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres stayed on one turn. With the store it was 82% and 75% ([how](NOTES.md)).
+In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres stayed on one turn. With the store it was 82% and 75%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
 
 |  | lines | metres |
 | --- | --- | --- |
@@ -47,7 +49,7 @@ SCAN=https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/volumes/202
 python mitos.py lines example/PHerc1667_t024_piece $SCAN out
 ```
 
-That took a laptop's processor 70 seconds. In a folder with all turns, lines go on into the next one.
+It reads 610 MB of the scan. That took a laptop 70 to 95 seconds, most of it the connection. In a folder with all turns, lines go on into the next one.
 
 ## How far to trust it
 
@@ -60,7 +62,7 @@ Random places on hand traced fibres of two scrolls the net never saw:
 
 Counted stricter, with every fault of my surface against the lines, it's 88% and 80% after 10 mm. With its two parts on wrong sheets, PHerc. 1451 has 49%. [How I measured](NOTES.md)
 
-Paris 4, PHerc. MANB and 139 taught the net, so they can't test it.
+Paris 4, PHerc. MANB and 139 taught the net, so they can't test it. PHerc. 1667 has no hand traced fibres that I know of. All of 40 random pieces of its lines lie on one fibre.
 
 ## What it can't do
 

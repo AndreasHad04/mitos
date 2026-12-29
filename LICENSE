@@ -1,5 +1,6 @@
-The program (mitos.py, fibres) is under the MIT License, printed below.
-The weights (weights/mitos.safetensors) and the lines in the releases are under CC BY-NC 4.0
+The program (every .py file) is under the MIT License, printed below. splines.py and the body of flatnet.py come from
+atlas-fiber-2D, its licence is in LICENSE_atlas-fiber-2D.
+The weights (weights/flatnet.safetensors and weights/follow.safetensors) and the lines in the releases are under CC BY-NC 4.0
 (https://creativecommons.org/licenses/by-nc/4.0/), because they come from the scans and the hand traced
 fibres of the Vesuvius Challenge, which carry that licence.
 
