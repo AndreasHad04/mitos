@@ -66,7 +66,7 @@ h1 {
   touch-action: none;
   cursor: grab;
 }
-button, select, #card, #tip, #by {
+button, select, #card, #tip, #legend {
   background: rgba(20, 18, 15, .92);
   color: var(--fg);
   border: 1px solid var(--line);
@@ -108,38 +108,22 @@ output {
   min-width: 3.4em;
   color: var(--dim);
 }
-#card, #tip, #by {
+#card, #tip, #legend {
   position: absolute;
   z-index: 3;
   padding: 10px 14px;
   font-size: 14px;
 }
-#by {
+#legend {
   left: 14px;
   top: calc(var(--head) + 14px);
-  color: var(--dim);
-}
-#by nav {
-  align-items: center;
-}
-#legend {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-}
-#nets {
-  margin-top: 8px;
-}
-#nets i {
-  display: inline-block;
-  width: 18px;
-  height: 4px;
-  margin: 0 6px 3px 0;
-  border-radius: 2px;
+  gap: 10px;
+  color: var(--dim);
 }
 #run {
-  flex: 1;
+  width: 150px;
   height: 8px;
   border-radius: 4px;
 }
@@ -161,27 +145,80 @@ output {
   bottom: calc(var(--foot) + 14px);
   color: var(--dim);
 }
-#about {
+.panel {
   position: absolute;
   inset: 0;
   z-index: 5;
   overflow: auto;
   background: rgba(10, 9, 8, .97);
 }
-#about > div {
+.panel > div {
   max-width: 720px;
   margin: 40px auto;
   padding: 0 22px 40px;
 }
-#about h2 {
+.panel h2 {
   font: 600 20px/1.3 Georgia, serif;
   margin: 26px 0 6px;
 }
-#about a {
+.panel a {
   color: #6fb1e6;
 }
-#about-close {
+.panel .close {
   float: right;
+}
+.panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  background: #1d1a16;
+  border: 1px solid #3a342a;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.panel figure {
+  width: min(1100px, 100vw - 44px);
+  margin: 14px 0 14px 50%;
+  transform: translateX(-50%);
+}
+.panel img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.panel figcaption {
+  margin-top: 6px;
+  color: #a59d8e;
+  font-size: 14px;
+}
+#use-open {
+  border-color: #c9b48a;
+  color: #14120f;
+  background: #c9b48a;
+}
+#start {
+  position: fixed;
+  right: 18px;
+  top: calc(var(--head) + 18px);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: 340px;
+  height: auto;
+  padding: 8px;
+  text-align: left;
+  background: #14120fe6;
+}
+#start[hidden] {
+  display: none;
+}
+#start img {
+  border-radius: 4px;
+}
+#start b {
+  display: block;
+  color: #c9b48a;
 }
 @media (max-width: 1100px) {
   #sub {
@@ -197,8 +234,31 @@ output {
   }
 }
 @media (max-width: 700px) {
+  #start {
+    left: 14px;
+    right: 14px;
+    top: calc(var(--head) + 14px);
+    max-width: none;
+    white-space: normal;
+  }
+  #legend {
+    left: auto;
+    right: 14px;
+    top: auto;
+    bottom: 12px;
+    gap: 6px;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+  #run {
+    width: 60px;
+  }
+  #start img {
+    width: 96px;
+    height: auto;
+  }
   :root {
-    --head: 92px;
+    --head: 128px;
     --foot: 112px;
   }
   header, footer {
@@ -210,9 +270,9 @@ output {
   header nav:first-of-type {
     order: 9;
     width: 100%;
-  }
-  header nav:first-of-type button {
-    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
   }
   button, select {
     padding: 4px 9px;
@@ -229,18 +289,10 @@ output {
     padding: 6px 12px;
     font-size: 13px;
   }
-  #by {
-    right: 14px;
-    padding: 7px 10px;
-  }
   #card {
     left: 14px;
     top: auto;
     bottom: calc(var(--foot) + 80px);
     max-width: none;
   }
-}
-button:disabled {
-  opacity: .35;
-  cursor: default;
 }
