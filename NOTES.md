@@ -120,7 +120,7 @@ This table was measured before the release, on flat pictures of 1 to 3 mm above 
 
 I know of no hand traced fibres of this scroll. So 40 random pieces of 10 mm were drawn from its lines, on the flat picture, bare and with the line as dots. Mixed among them were 20 more whose dots were moved sideways by 0.3 mm. For all 60 it was written down whether the dots lie on one fibre all the way, before the key was opened. The lines of the release: 40 yes. The moved ones: 1 yes, 17 no, 2 couldn't be told.
 
-The same on turn 49 of PHerc. 332, the one in the first picture, finer: 20 random pieces of its lines and 10 more moved sideways by 0.15 mm. All 20 lie on one fibre, all 10 moved ones were told.
+The same on turn 49 of PHerc. 332, the one in the first picture, finer: 20 random pieces of its lines and 10 more moved sideways by 0.15 mm. All 20 lie on one fibre, all 10 moved ones were told. And on 22 turns of PHerc. MANB, whose hand traced fibres taught the net: 40 random pieces and 10 more moved by 0.15 mm. 39 lie on one fibre, 1 couldn't be told. Of the moved ones 9 were told and 1 couldn't be.
 
 ## The lines of six scrolls
 
@@ -163,6 +163,8 @@ It takes the fibre nearest to the place, and that can be the one beside it. On h
 ## The files in VC3D
 
 The official build e875441 of 24 November opened the stores of PHerc. 332, 1667 and 139 out of the archives, on the public scans. It lists all their lines with their lengths, takes them by itself for fibres that run round (H), and opens the ones I picked. The 94,871 lines of PHerc. 139 take it two to three minutes.
+
+The store has a point every 0.04 mm, the `.obj` one every 0.15 mm. It's there to look at the lines in other programs, its straight pieces lie up to 0.07 mm beside the line of the store. Every number here was measured on the store.
 
 ## Time
 
