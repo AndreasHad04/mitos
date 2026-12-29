@@ -71,6 +71,8 @@ The rows count. For 100 of my turns the fit without the store has 92, with it 10
 
 These were short fits, 6,000 steps in place of 30,000, with the pull to the nearest turn from step 5,000 on (by default it's 25,000), and the lines weighed as much as the tracks (`loss_weight_unattached_pcl_radius` 50, `loss_weight_unattached_pcl_dt` 10, `sample_count_unattached_pcls_per_step` 2000). On the piece where I tried the settings, planes 25,800 to 28,200, it went from 73% to 77% within half a turn, and with the fitter's own weights and 2,000 steps from 77% to 78%.
 
+I did it once more, with the same settings, on planes 13,200 to 15,600, where the most hand traced fibres are left, with another random start. 20 pieces run round there, 1,413 mm. Within half a turn it went from 68% to 75%, within a quarter turn from 40% to 50%, and on the same sheet 40 mm on from 50% to 62%. Most of that comes from one piece of 164 mm, without it it's 72% to 74%. 11 pieces gained and 8 lost. The fibres that run up lost again, 89% to 83%. So the lines hold a fit on its sheet where it would slip over several turns, elsewhere they change little.
+
 ## Which turn a segment lies on
 
 `turns` asks the lines of a store. A fibre that lies within 40 µm of the segment for 2 mm or more gives it its turn number, one that only goes through it doesn't. Where a fibre goes on and the segment has left it by more than 80 µm, and the fibres that lie on the segment there carry another number, it says so. At least three fibres have to agree within 2.5 mm, and three of four around each of them. A jump on the way up the scroll, which no fibre crosses, shows as one number below and another above.
@@ -79,7 +81,7 @@ All turns of a set begin on one side of the scroll. A segment that goes past tha
 
 In 60 random places of each of PHerc. 332 and PHerc. 1451 I let a turn go over to the next one within 2 mm. `turns` found 60 of 61 jumps on the way round and 58 of 59 on the way up, with the right numbers and within 3 mm. On 144 turns as they are it calls nothing.
 
-{{team}}
+The numbers in the names of the team's public segments are a check I had no hand in. 20 of these segments lie in the 2.4 µm scan of PHerc. 1667 (w011 to w041). `turns` finds every one of them on the turn in its name, with up to half of it on the turn beside, because mine don't begin at the same place. Three long ones start there and go on over five or six turns. The 37 of PHerc. 139 (w023 to w059) lie on the turn in their name and the one below. On Paris 4 the numbers agree up to about turn 68. Further out mine run ahead, by 5 at turn 101 and by 13 to 15 at turn 126. At two places where the sheets lie apart (plane 58,000, turns 113 to 120 and 129 to 135) I compared with the scan, and there every turn of mine has a sheet of its own. I haven't counted the rest of the way.
 
 It can only be as right as the turn numbers of my lines.
 

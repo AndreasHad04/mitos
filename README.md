@@ -17,7 +17,7 @@ PHerc0332_t009: turn 10 on 90%, turn 9 on 10%
 
 ![Turn 9 before and after](figures/turn.jpg)
 
-Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 below the tear, version 1.1 doesn't. The team's 20 segments of PHerc. 1667 come out with the team's own numbers.
+Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 below the tear, version 1.1 doesn't. The team's 20 segments of PHerc. 1667 come out on the turns in their names.
 
 **You fit spirals?** The team's [fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) takes the store as it is. Every line is a strip that stays on one turn, rows of points count the turns outward:
 
