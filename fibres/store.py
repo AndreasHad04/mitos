@@ -152,8 +152,9 @@ def vcobj(path, fibres, volume, um, counts=()):
         raise SystemExit(f'{path}: {good}')
 
 
-def read(path):
-    """The lines of a store that this program has written, and the name of their scan."""
+def read(path, near=None, most=None):
+    """The lines of a store that this program has written, and the name of their scan. NEAR tells from the boxes of the lines
+    (two corners each, x y z) which of them are wanted."""
     path = path if path.endswith('.vcobj') else path + '.vcobj'
     if not os.path.exists(path):
         raise SystemExit(f'There is no file {path}.')
@@ -161,9 +162,14 @@ def read(path):
     chunk = lambda h: c.execute('select data from geometry_chunks where hash=?', (bytes.fromhex(h),)).fetchone()[0]
     out, scans = [], set()
     try:
-        for name, meta, shape, family in c.execute(
-                "select o.name, o.meta, o.geometry_manifest, b.family from objects o join fibers b on b.object_id = o.id "
-                "where o.kind = 'fiber' order by o.id").fetchall():
+        B = np.array(c.execute('select object_id, bbox_min_x, bbox_min_y, bbox_min_z, bbox_max_x, bbox_max_y, bbox_max_z '
+                               'from fibers order by object_id').fetchall(), float).reshape(-1, 7)
+        if near is not None and len(B):
+            B = B[near(B[:, 1:4], B[:, 4:])]
+        for i in B[:most, 0].astype(int).tolist():
+            name, meta, shape, family = c.execute(
+                'select o.name, o.meta, o.geometry_manifest, b.family from objects o join fibers b on b.object_id = o.id where o.id = ?',
+                (i,)).fetchone()
             a, meta = json.loads(shape)['arrays']['line_points'], json.loads(meta)
             P, q = np.frombuffer(b''.join(map(chunk, a['chunks'])), a['dtype']).reshape(a['shape']), meta['source']
             s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))] * q['voxel_um'] / 1000
@@ -175,9 +181,9 @@ def read(path):
         raise SystemExit(f'{path} is not a store of this version of MITOS, it lacks the turns of its lines.')
     finally:
         c.close()
-    if not out:
+    if not out and near is None:
         raise SystemExit(f'{path} holds no line.')
-    return out, scans.pop()
+    return out, scans.pop() if scans else ''
 
 
 def table(path, fibres, um):

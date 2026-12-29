@@ -95,9 +95,10 @@ def lines(a):
 
 
 def turns(a):
-    F, scan = store.read(a.lines)
-    um = F[0]['source']['voxel_um']
-    for d in surface.folders(a.segment):
+    F, scan = store.read(a.lines, most=1)
+    um, folders = F[0]['source']['voxel_um'], surface.folders(a.segment)
+    F, _ = store.read(a.lines, TURNS.beside(surface.read(folders[0], um)) if len(folders) == 1 else None)
+    for d in folders:
         print(*TURNS.tell(F, d, um, scan), sep='\n', flush=True)
 
 

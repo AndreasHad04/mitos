@@ -11,14 +11,32 @@ ON, OFF, REACH = 40., 80., 600.                 # um from the sheet: on it, besi
 MM = 1000 / surface.NODE                        # nodes
 
 
+def beside(s):
+    """For store.read: which boxes (two corners each) can hold something within REACH of the sheet"""
+    def near(lo, hi):
+        half = np.linalg.norm(hi - lo, axis=1) / 2 + REACH / s.um + 1
+        return cKDTree(s.G[s.ok]).query((lo + hi) / 2, distance_upper_bound=half.max())[0] < half
+    return near
+
+
 def near(F, s):
     """All points of the lines that lie over the sheet: line, place along it (mm), row, column, um beside the sheet, turn"""
-    P, n = np.concatenate([f['P'] for f in F]), [len(f['P']) for f in F]
-    own, turn = np.repeat(np.arange(len(F)), n), np.concatenate([f['turn'] for f in F])
-    way = np.concatenate([np.r_[0, np.cumsum(np.linalg.norm(np.diff(f['P'], axis=0), axis=1))] for f in F]) * s.um / 1000
-    box, edge = s.G[s.ok], REACH / s.um
-    q = np.flatnonzero(((P > box.min(0) - edge) & (P < box.max(0) + edge)).all(1))
-    i, r, c, d, side = surface.project(P[q], s, REACH)
+    rc, tree, edge = np.argwhere(s.ok), cKDTree(s.G[s.ok]), REACH / s.um
+    lo, hi = s.G[s.ok].min(0) - edge, s.G[s.ok].max(0) + edge
+    ends = [f.setdefault('box', (f['P'].min(0), f['P'].max(0))) for f in F]
+    L = [i for i, (a, b) in enumerate(ends) if (b > lo).all() and (a < hi).all()]
+    if L:                                           # every 16th point first, most lines are nowhere near
+        far = np.array([15 * np.linalg.norm(np.diff(F[i]['P'], axis=0), axis=1).max() for i in L]) + edge + 1
+        n = [len(F[i]['P'][::16]) for i in L]
+        d, _ = tree.query(np.concatenate([F[i]['P'][::16] for i in L]), distance_upper_bound=far.max())
+        L = [i for i, k in zip(L, np.logical_or.reduceat(d < np.repeat(far, n), np.r_[0, np.cumsum(n)[:-1]])) if k]
+    if not L:
+        return [np.zeros(0)] * 6
+    P, n = np.concatenate([F[i]['P'] for i in L]), [len(F[i]['P']) for i in L]
+    own, turn = np.repeat(L, n), np.concatenate([F[i]['turn'] for i in L])
+    way = np.concatenate([np.r_[0, np.cumsum(np.linalg.norm(np.diff(F[i]['P'], axis=0), axis=1))] for i in L]) * s.um / 1000
+    q = np.flatnonzero(((P > lo) & (P < hi)).all(1))
+    i, r, c, d, side = surface.project(P[q], s, REACH, tree, rc)
     k = side < ON
     q = q[i[k]]
     return own[q], way[q], r[k], c[k], np.abs(d[k]), turn[q]
