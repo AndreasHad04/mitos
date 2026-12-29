@@ -91,7 +91,8 @@ def vcobj(path, fibres, volume, um):
         return chunk(compact({'0': chunk(compact(entries).encode())}).encode())
 
     for i, f in enumerate(fibres, 1):
-        p = (f['P'] if f.get('even') else even(f['P'].astype(float), 38.4 / um)).astype('<f8')
+        # to a sixteenth of a voxel, so that the file packs to half the size
+        p = (f['P'] if f.get('even') else np.round(16 * even(f['P'].astype(float), 38.4 / um)) / 16).astype('<f8')
         step = max(64, -(-len(p) // 120))
         ends = p[np.unique(np.r_[np.arange(0, len(p), step), len(p) - 1])]
         n, parts = len(ends), {}
