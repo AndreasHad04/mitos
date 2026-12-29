@@ -2,7 +2,7 @@
 
 [![The fibres of PHerc. 332, each in the colour of its turn, and turn 49 rolled off flat](figures/mitos.jpg)](https://andreashad04.github.io/mitos/)
 
-Fibres that run round a scroll stay on one sheet. Here are 244,123 lines along them, 3,120 m. **[See them in 3D](https://andreashad04.github.io/mitos/)** or as a [film](https://github.com/AndreasHad04/mitos/releases/latest/download/mitos_1080p.mp4) of 18 seconds. This is a first pass.
+Fibres that run round a scroll stay on one sheet. Here are 244,123 lines along them, 3,120 m. **[See them in 3D](https://andreashad04.github.io/mitos/)** or as a [film](https://github.com/AndreasHad04/mitos/releases/latest/download/mitos_1080p.mp4) of 18 seconds.
 
 **Is a turn number wrong?** Ask the lines which turn a segment lies on, and where that changes (Python 3.10 or newer):
 
