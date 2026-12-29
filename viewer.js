@@ -208,6 +208,7 @@ function card(s, i) {
   const t = [s.at[4 * p + 3], s.at[4 * q + 3]], name = `${s.name}_t${`${t[0]}`.padStart(3, 0)}_flat_${`${s.number[i]}`.padStart(5, 0)}`;
   $('card').innerHTML = `<b>${s.scroll}, turn ${t[0]}${t[1] !== t[0] ? ' to ' + t[1] : ''}</b>${(s.mm[i] / 10).toFixed(1)} mm, mean chance ${(s.mean[i] / 200).toFixed(2)}, lowest ${(s.low[i] / 200).toFixed(2)}<br>from z y x <code>${zyx(p)}</code><br>to z y x <code>${zyx(q)}</code><br><code>${name}</code>`;
   $('card').hidden = false;
+  $('start').hidden = true;      // both stand in the same corner
 }
 
 // a click takes the nearest line on the screen
