@@ -81,7 +81,11 @@ All turns of a set begin on one side of the scroll. A segment that goes past tha
 
 In 60 random places of each of PHerc. 332 and PHerc. 1451 I let a turn go over to the next one within 2 mm. `turns` found 60 of 61 jumps on the way round and 58 of 59 on the way up, with the right numbers and within 3 mm. On 144 turns as they are it calls nothing.
 
-The numbers in the names of the team's public segments are a check I had no hand in. 20 of these segments lie in the 2.4 µm scan of PHerc. 1667 (w011 to w041). `turns` finds every one of them on the turn in its name, with up to 55% of it on the turn beside, because mine don't begin at the same place. Three long ones start there and go on over five or six turns, and one that is merged out of several goes from turn 11 to turn 39. The 37 of PHerc. 139 (w023 to w059) lie on the turn in their name and the one below. On Paris 4 the numbers agree up to about turn 68. Further out mine run ahead, by 5 at turn 101 and by 13 to 15 at turn 126. At two places where the sheets lie apart (plane 58,000, turns 113 to 120 and 129 to 135) I compared with the scan, and there every turn of mine has a sheet of its own. I haven't counted the rest of the way.
+The numbers in the names of the team's public segments are a check I had no hand in. 20 of these segments lie in the 2.4 µm scan of PHerc. 1667 (w011 to w041). `turns` finds every one of them on the turn in its name, with up to 55% of it on the turn beside, because mine don't begin at the same place. Three long ones start there and go on over five or six turns, and one that is merged out of several goes from turn 11 to turn 39. On six of the 20 it names eight places where the segment and my turn go on along different sheets. Two sheets touch at every one of them.
+
+The 37 of PHerc. 139 (w023 to w059) agree less. Most lie on the turn in their name and the one below, w050 only on the one below. Eight of them (w033, w034, w041 to w046) have 18 to 45% on other turns, and on all but w050 `turns` names places where the segment and mine go on along different sheets. Which of the two is right there isn't settled.
+
+On Paris 4 the numbers agree up to about turn 68. Further out mine run ahead, by 5 at turn 101 and by 13 to 15 at turn 126. At two places where the sheets lie apart (plane 58,000, turns 113 to 120 and 129 to 135) I compared with the scan, and there every turn of mine has a sheet of its own. I haven't counted the rest of the way.
 
 It can only be as right as the turn numbers of my lines.
 

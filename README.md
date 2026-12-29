@@ -38,7 +38,7 @@ In short fits at two heights of PHerc. 332, 68% of the way along hand traced fib
 | [PHerc. 139](https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc0139_fibres.zip) | 94,871 | 1,157 |
 | [Paris 4](https://github.com/AndreasHad04/mitos/releases/latest/download/PHercParis4_fibres.zip) | 73,627 | 1,038 |
 
-Each zip has `.vcobj` (for VC3D), `.csv`, `.obj`.
+Each zip has `.vcobj` (for VC3D), `.csv` and `.obj` (for Blender, a point every 0.15 mm).
 
 ## Your own sheet
 
