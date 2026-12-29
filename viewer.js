@@ -304,8 +304,12 @@ async function show(key, view) {
   last = key;
   document.querySelectorAll('[data-scroll]').forEach(b => b.setAttribute('aria-pressed', b.dataset.scroll === key));
   $('tip').textContent = 'Loading the lines ..';
-  const s = await load(key);
+  const s = await load(key).catch(() => null);
   if (last !== key) return;        // another scroll was chosen meanwhile
+  if (!s) {
+    $('tip').textContent = "The lines didn't load. Choose the scroll again.";
+    return;
+  }
   if (shown) scene.remove(shown.object);
   shown = s;
   state.key = key;
