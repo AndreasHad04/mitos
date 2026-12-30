@@ -6,7 +6,7 @@
 <title>MITOS, the papyrus fibres of six closed scrolls</title>
 <meta name="description" content="The papyrus fibres of six closed Herculaneum scrolls in 3D: 244,123 lines, 3,120 m, out of the CT scans.">
 <meta property="og:title" content="MITOS, the papyrus fibres of six closed scrolls">
-<meta property="og:description" content="244,123 papyrus fibres of six closed Herculaneum scrolls in 3D. Turn them, click one for its place in the scan.">
+<meta property="og:description" content="244,123 lines along the papyrus fibres of six closed Herculaneum scrolls in 3D. Turn them, click one for its place in the scan.">
 <meta property="og:image" content="https://andreashad04.github.io/mitos/cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -49,7 +49,7 @@
     <h2>You fit spirals?</h2>
     <p>The store goes into the team's <a href="https://github.com/ScrollPrize/villa/tree/main/spiral-fitting">fitter</a> as it is. Every line is a strip that stays on one turn, and rows of points count the turns outward.</p>
     <pre>python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj</pre>
-    <p>In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres stayed on one turn. With the store it was 82% and 75%.</p>
+    <p>In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn. With the store it was 82% and 75%.</p>
     <h2>The files</h2>
     <p><a href="https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc0332_fibres.zip">PHerc. 332</a> (71 MB), <a href="https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc1451_fibres.zip">PHerc. 1451</a> (109 MB), <a href="https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc1667_fibres.zip">PHerc. 1667</a> (34 MB), <a href="https://github.com/AndreasHad04/mitos/releases/latest/download/PHercMANB_fibres.zip">PHerc. MANB</a> (160 MB), <a href="https://github.com/AndreasHad04/mitos/releases/latest/download/PHerc0139_fibres.zip">PHerc. 139</a> (473 MB), <a href="https://github.com/AndreasHad04/mitos/releases/latest/download/PHercParis4_fibres.zip">Paris 4</a> (416 MB)</p>
     <p><a href="https://github.com/AndreasHad04/mitos">The program, and how all this is measured</a></p>
@@ -63,7 +63,7 @@
     <p>The colour goes from the core to the outside, turn by turn. "Flat" shows one turn as the scan sees it, with its lines on and off.</p>
     <p>Click a line for its length, how sure the net was, and both ends in the scan (z y x, full resolution).</p>
     <h2>How far to trust it</h2>
-    <p>PHerc. 332 and 1451 have hand traced fibres that the net never saw. At 74% and 71% of random places on them there is a line, and of the lines that go on, 96% and 94% are still on the same fibre after 10 mm. Counted stricter, with every fault of my surface against the lines, it's 88% and 80% after 10 mm. Parts of PHerc. 1451 are left out, because its turns lie on wrong sheets there.</p>
+    <p>PHerc. 332 and 1451 have hand traced fibres that the net never saw. I asked random places on those that run round. Where my sheet follows the fibre there is a line at 74% and 71%, and of the lines that go on, 96% and 94% are still on the same fibre after 10 mm. Over all of these fibres, also where my sheet lies beside them or is missing, it's 56% and 39%, and 88% and 80% after 10 mm. Parts of PHerc. 1451 are left out, because its turns lie on wrong sheets there.</p>
     <p>Hand traced fibres of Paris 4, PHerc. MANB and PHerc. 139 taught the net, so they can't test it. PHerc. 1667 has none that I know of. All of 40 random pieces of its lines lie on one fibre.</p>
     <p>A line is only as good as the surface under it. Where the surface jumps to the next sheet the line goes with it. The fibres that run up the scroll aren't here.</p>
     <p><a href="https://github.com/AndreasHad04/mitos">Program, weights, lines and numbers on GitHub</a></p>
