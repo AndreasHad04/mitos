@@ -70,6 +70,15 @@
     <p>Scans and hand traced fibres: Vesuvius Challenge and EduceLab. The body of the net is that of <a href="https://github.com/Qualzz/atlas-fiber-2D">atlas-fiber-2D</a> by Qual, and it learned from his <a href="https://huggingface.co/datasets/Qualzz20/ATLAS-30K">ATLAS-30K</a> too. 3D: three.js.</p>
   </div>
 </section>
-<script type="module" src="viewer.js?v=7"></script>
+<script>
+// when the programs don't come over a bad line the page is asked for again, four times
+function lost() {
+  const n = +(sessionStorage.lost || 0);
+  sessionStorage.lost = n + 1;
+  if (n < 4) setTimeout(() => location.reload(), 500 * 2 ** n);
+  else document.getElementById('tip').textContent = "The page didn't load. Reload it.";
+}
+</script>
+<script type="module" src="viewer.js?v=8" onerror="lost()"></script>
 </body>
 </html>

@@ -3,16 +3,30 @@ import {OrbitControls} from './OrbitControls.js';
 
 const $ = id => document.getElementById(id);
 const VERSION = 4;
+sessionStorage.removeItem('lost');
 const files = {}, state = {key: '', view: 'scroll', lines: true};
 let shown = null;       // the scroll on the screen
+
+// a file that didn't come is asked for again, five times, later each time
+async function again(f) {
+  for (let q = 0; ; q++) {
+    try { return await f(q); }
+    catch (e) { if (q === 5) throw e; }
+    await new Promise(r => setTimeout(r, 300 * 2 ** q));
+  }
+}
 
 // The lines of one scroll, the longest first. By line: points, chances and length, then by point its place, as steps from
 // the point before (the low bytes of all of them, then the high ones), and its turn
 async function load(key) {
   if (files[key]) return files[key];
-  const [head, body] = await Promise.all([fetch(`data/${key}.json?v=${VERSION}`), fetch(`data/${key}.bin.gz?v=${VERSION}`)]);
-  const s = await head.json(), n = s.lines, p = s.points;
-  const raw = new Uint8Array(await new Response(body.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const [head, body] = await Promise.all(['json', 'bin.gz'].map(x => again(async () => {
+    const r = await fetch(`data/${key}.${x}?v=${VERSION}`);
+    if (!r.ok) throw Error(r.status);
+    return r.blob();
+  })));
+  const s = JSON.parse(await head.text()), n = s.lines, p = s.points;
+  const raw = new Uint8Array(await new Response(body.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   s.count = new Uint16Array(raw.buffer, 0, n);
   s.mm = new Uint16Array(raw.buffer, 2 * n, n);
   s.number = new Uint16Array(raw.buffer, 4 * n, n);
@@ -291,9 +305,19 @@ async function picture() {
   if (flat.of === s.key) return;
   flat.of = s.key;
   flat.picture = null;
-  const p = new Image();
-  p.src = `data/${s.key}_flat.webp?v=${VERSION}`;
-  await p.decode();
+  let p;
+  try {
+    await again(q => {                  // a new address each time, Safari doesn't fetch the same one again
+      p = new Image();
+      p.src = `data/${s.key}_flat.webp?v=${VERSION}${q ? '.' + q : ''}`;
+      return p.decode();
+    });
+  } catch (e) {
+    if (shown !== s) return;
+    flat.of = '';
+    if (last === s.key && state.view === 'flat') $('tip').textContent = "The flat map didn't load. Press Flat again.";
+    return;
+  }
   if (shown !== s) return;
   flat.picture = p;
   draw();
