@@ -60,7 +60,7 @@ addEventListener('load', () => missing || sessionStorage.removeItem('lost'));
   goes from turn 10 to turn 9 at rows 378 to 387, columns 16 to 88, z y x 27058 7736 8178, on the way up the scroll</pre>
     <figure><img src="turn.jpg" loading="lazy" width="1800" height="1015" alt="Turn 9 of PHerc. 332 before and after, each line in the colour of its turn"><figcaption>An old fault of mine, each line in the colour of its turn: turn 9 of my PHerc. 332 lay on turn 10 up to the tear in version 1.0. Version 1.1 mended it, and the store was made after that.</figcaption></figure>
     <h2>You fit spirals?</h2>
-    <p>The store goes into the team's <a href="https://github.com/ScrollPrize/villa/tree/main/spiral-fitting">fitter</a> as it is. Every line is a strip that stays on one turn, and rows of points count the turns outward, as far as I trust my numbers.</p>
+    <p>The store goes into the team's <a href="https://github.com/ScrollPrize/villa/tree/main/spiral-fitting">fitter</a> as it is. It takes every line for a strip that stays on one turn, and rows of points count the turns outward, as far as I trust my numbers.</p>
     <pre>python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj</pre>
     <p>In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn. With the store it was 84% and 77%, its lines weighed as much as the tracks.</p>
     <h2>The files</h2>
@@ -77,7 +77,7 @@ addEventListener('load', () => missing || sessionStorage.removeItem('lost'));
     <p>Click a line for its length, how sure the net was, and both ends in the scan (z y x, full resolution).</p>
     <h2>How far to trust it</h2>
     <p>PHerc. 332 and 1451 have hand traced fibres that the net never saw. I asked random places on those that run round. Where my sheet follows the fibre there is a line at 74% and 71% (PHerc. 1451 without its parts on wrong sheets), and of the lines that go on, 96% and 94% are still on the same fibre after 10 mm. Over all of these fibres, also where my sheet lies beside them or is missing, it's 56% and 29%, and 88% and 80% after 10 mm.</p>
-    <p>The turn numbers are mine. On PHerc. 332 turns 44 to 62 are 1 to 3 too low. On PHerc. 1451 below plane 34,900 turns 49 to 51 are 1 too high, and no number holds on 52 to 54 and from 63 on. On Paris 4 mine run ahead of the team's from turn 68 on, by 13 to 15 at turn 126. On PHerc. 139 eight of the team's 37 segments disagree with mine in part.</p>
+    <p>The turn numbers are mine. On PHerc. 332 turns 44 to 62 are 1 to 3 too low. On PHerc. 1451 below plane 34,900 turns 49 to 51 are 1 too high, and no number holds on 52 to 54 and from 63 on. On Paris 4 mine are higher than the team's from turn 68 on, by 13 to 15 at turn 126. On PHerc. 139 eight of the team's 37 segments disagree with mine in part.</p>
     <p>Hand traced fibres of Paris 4, PHerc. MANB and PHerc. 139 taught the net, so they can't test it. PHerc. 1667 has none that I know of. All of 40 random pieces of its lines lie on one fibre.</p>
     <p>A line is only as good as the surface under it. Where the surface jumps to the next sheet the line goes with it. The fibres that run up the scroll aren't here.</p>
     <p><a href="https://github.com/AndreasHad04/mitos">Program, weights, lines and numbers on GitHub</a></p>
