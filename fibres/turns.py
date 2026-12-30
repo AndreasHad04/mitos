@@ -165,6 +165,8 @@ def ask(F, s, begin=None):
     BEGIN: the Seam of the set"""
     past = Round(s, begin) if begin and s.ok.any() else None
     own, way, r, c, d, turn, same = near(F, s, past)
+    if not len(own):                            # no line anywhere near
+        return {}, []
     on = lying(own, way, d)
     if on.sum() < 10:
         return {}, []

@@ -52,7 +52,7 @@ Random places by length on all hand traced fibres that run round, also those no 
 | PHerc. 1451, on the turns of the release | 1,763 | 0.387 | 0.821 (of 778) | 0.795 (of 376) | 0.879 (of 91) | 0.833 (of 12) |
 | PHerc. 1451, all places | 2,348 | 0.290 | 0.821 (of 778) | 0.795 (of 376) | 0.879 (of 91) | 0.833 (of 12) |
 
-I wrote a second program for this count, with random places of its own. It has a line at 0.567 of 2,303 places on PHerc. 332 and at 0.360 of 3,626 on PHerc. 1451, on the turns of the release, and 0.882 and 0.818 of them still right after 10 mm.
+I wrote a second program for this count, with random places of its own. It has a line at 0.567 of 2,303 places on PHerc. 332 and at 0.360 of 3,626 on PHerc. 1451, on the turns of the release, and 0.882 and 0.818 of them still right after 10 mm. With the parts I left out it is 0.272 of all 4,799 places on PHerc. 1451.
 
 ## Do the lines stay on their sheet?
 
@@ -71,7 +71,7 @@ I laid the scan out straight along 36 of these pieces, drawn at random and mixed
 
 The same cubes tell whether the turn numbers fit. Two lines of one turn lie on one sheet, two lines of neighbouring turns one sheet apart (KOLLEMA 3, cubes across the seam left out):
 
-|  | same turn | pairs | next turn | pairs | sewn lines found |
+|  | same turn | pairs | next turn | pairs | sewn lines both nets find |
 | --- | --- | --- | --- | --- | --- |
 | PHerc. 332 | 0.984 | 3,016 | 0.935 | 7,547 | 0.954 of 409 |
 | PHerc. 1451 | 0.985 | 4,565 | 0.912 | 11,208 | 0.938 of 660 |
@@ -80,11 +80,11 @@ The same cubes tell whether the turn numbers fit. Two lines of one turn lie on o
 | PHerc. 139 | 0.992 | 6,921 | 0.933 | 16,224 | 0.937 of 851 |
 | Paris 4 | 0.987 | 5,544 | 0.929 | 13,926 | 0.950 of 785 |
 
-A sewn line is the first half of one line and the second half of a line on the next turn. v3 is no independent judge here, my turn numbers were made with it. The net of KOLLEMA 3 learned from hand traced fibres of PHerc. 332, 1451, 139 and Paris 4, never from PHerc. MANB. PHerc. 139 has no hand traced fibres in this scan, PHerc. 1667 has none that I know of.
+A sewn line is the first half of one line and the second half of a line on the next turn. Each net alone finds 94.1 to 99.8% of them. v3 is no independent judge here, my turn numbers were made with it. The net of KOLLEMA 3 learned from hand traced fibres of PHerc. 332, 1451, 139 and Paris 4, never from PHerc. MANB. PHerc. 139 has no hand traced fibres in this scan, PHerc. 1667 has none that I know of.
 
 ## In a spiral fit
 
-The team's [spiral fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) reads `PHerc0332_fibres.vcobj` as it is: 14,052 lines, all of them running round the scroll (H), in the voxels of the scan. It takes a fibre as a strip that stays on one turn. The 552 rows of points it takes as relative winding numbers. They go outward from line to line, every 3 mm of height and every 15 degrees, and each point has the turn number of its line. They end at turn 42. On PHerc. 332 the numbers of turns 44 to 62 are too low, by 1 on 44 to 46, by 2 on 47 to 53 and by 3 on 54 to 62. The lines there are fine as strips, only their numbers are not. For a fit at 9.6 µm set `fit_volume_level` to 2, every other default stays. It reads one store, so your own patches, tracks and points have to go into the same one. The team's `vc_object_ingest --db PHerc0332_fibres.vcobj` with your files is made for that, their readme shows it. For my test I put the tracks beside the lines with the team's Python library, not with that command.
+The team's [spiral fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) reads `PHerc0332_fibres.vcobj` as it is: 14,052 lines, all of them running round the scroll (H), in the voxels of the scan. It takes a fibre as a strip that stays on one turn. The 552 rows of points it takes as relative winding numbers. They go outward from line to line, every 3 mm of height and every 15 degrees, and each point has the turn number of its line. They end at turn 42. On PHerc. 332 the numbers of turns 44 to 62 are too low, by 1 on 44 to 46, by 2 on 47 to 53 and by 3 on 54 to 62. The lines there are fine as strips, only their numbers are not. The other stores have rows too: 972 in PHerc. 1451, where none of their points lies below plane 34,900 on turns 49 to 54 or from 63 on, 621 in PHerc. 1667, 1,216 in PHerc. MANB, 1,356 in PHerc. 139 and 927 in Paris 4, where they end at turn 68. For a fit at 9.6 µm set `fit_volume_level` to 2, every other default stays. It reads one store, so your own patches, tracks and points have to go into the same one. The team's `vc_object_ingest --db PHerc0332_fibres.vcobj` with your files is made for that, their readme shows it. For my test I put the tracks beside the lines with the team's Python library, not with that command.
 
 I fitted planes 7,600 to 10,000 of PHerc. 332 (5.8 mm of its height) twice. Both fits had the public [surface prediction](https://scrollprize.org/data_browser) as 37,026 tracks, the public normals, and no patch and no shell. 1,453 lines and 46 rows of the release lie in that piece. The only difference is that they're switched off in one of the two. Each fit took 6,000 steps, about an hour on a laptop without its graphics card. I chose the settings on another piece, by how well the tracks and the lines themselves are met.
 
@@ -99,7 +99,7 @@ I fitted planes 7,600 to 10,000 of PHerc. 332 (5.8 mm of its height) twice. Both
 
 The rows count too. In the second piece below 31 of them lie wholly inside. A point of a row lies within half a turn of its number at 44% of the places without the store and at 99% with it. That's against my own turn numbers, the hand traced fibres know nothing of them.
 
-These were short fits, 6,000 steps in place of 30,000, with the pull to the nearest turn from step 5,000 on (by default it's 25,000), and the lines weighed as much as the tracks (`loss_weight_unattached_pcl_radius` 50, `loss_weight_unattached_pcl_dt` 10, `sample_count_unattached_pcls_per_step` 2000). On the piece where I tried the settings, planes 25,800 to 28,200, it went from 73% to 77% within half a turn, and with the fitter's own weights and 2,000 steps from 77% to 78%. Those two were made with rows out to turn 62, wrong numbers included.
+These were short fits, 6,000 steps in place of 30,000, with the pull to the nearest turn from step 5,000 on (by default it's 25,000), and the lines weighed as much as the tracks (`loss_weight_unattached_pcl_radius` 50, `loss_weight_unattached_pcl_dt` 10, `sample_count_unattached_pcls_per_step` 2000). On the piece where I tried the settings, planes 25,800 to 28,200, it went from 73% to 77% within half a turn, and with the fitter's own weights and 2,000 steps from 77% to 78% with the lines alone and to 77% with the rows as well. Both fits with rows had them out to turn 62, wrong numbers included.
 
 I did it once more, with the same settings, on planes 13,200 to 15,600, where the most hand traced fibres are left, with another random start. 20 pieces run round there, 1,413 mm. Within half a turn it went from 68% to 77%, within a quarter turn from 40% to 51%, and on the same sheet 40 mm on from 50% to 63%. More than half of that comes from one piece of 164 mm, without it it's 72% to 77%. 15 pieces gained and 4 lost. The fibres that run up stayed about the same, 89% and 88%. So the lines help most where a fit would slip over several turns.
 
@@ -115,7 +115,7 @@ The numbers in the names of the team's public segments are a check I had no hand
 
 The 37 of PHerc. 139 (w023 to w059) agree less. Most lie on the turn in their name and the one below, w050 only on the one below. Eight of them (w033, w034, w041 to w046) have 18 to 45% on other turns, and on all but w050 `turns` names places where the segment and mine go on along different sheets. Which of the two is right there isn't settled.
 
-On Paris 4 the numbers agree up to about turn 68. Further out mine run ahead, by 5 at turn 101 and by 13 to 15 at turn 126. At two places where the sheets lie apart (plane 58,000, turns 113 to 120 and 129 to 135) I compared with the scan, and there every turn of mine has a sheet of its own. I haven't counted the rest of the way.
+On Paris 4 the numbers agree up to about turn 68. Further out mine run ahead, by 5 at turn 101 and by 13 to 15 at turn 126. At two places where the sheets lie apart (plane 58,000, turns 113 to 120 and 129 to 135) I compared with the scan, and there every turn of mine has a sheet of its own. I haven't counted the rest of the way, so the rows of points in this store end at turn 68.
 
 It can only be as right as the turn numbers of my lines.
 
@@ -164,7 +164,7 @@ The same on turn 49 of PHerc. 332, the one in the first picture, finer: 20 rando
 | Paris 4 | 133 | 10,017 | 73,627 | 1,038 | 10.1 mm | 130.4 mm | 1,292 | 239 |
 
 - PHerc. 332: version 1.1 of [its turns](https://github.com/AndreasHad04/voluta-pherc0332). The numbers of turns 44 to 62 are too low, by 1 on 44 to 46, by 2 on 47 to 53 and by 3 on 54 to 62.
-- PHerc. 1451: [its turns](https://github.com/AndreasHad04/voluta-pherc1451) without 20 to 48 below plane 34,900 and 49 to 61 below plane 31,500. There they lie on wrong sheets. Those parts come out with version 1.2.
+- PHerc. 1451: [its turns](https://github.com/AndreasHad04/voluta-pherc1451) without 20 to 48 below plane 34,900 and 49 to 61 below plane 31,500. There they lie on wrong sheets. Those parts come out with version 1.2. In what is left below plane 34,900 turns 49 to 51 are one too high, and on 52 to 54 and from 63 on I know no number that holds. 5,992 of the 24,930 lines reach into that part, 24%.
 - PHerc. 1667 and PHerc. MANB: [these](https://github.com/AndreasHad04/voluta-pherc1667) and [these](https://github.com/AndreasHad04/voluta-phercmanb) turns.
 - PHerc. 139: [its turns](https://github.com/AndreasHad04/pherc139-unrolled) lie in the 9.4 µm scan 20250728140407. I moved them into the 2.4 µm scan 20260102150214 with the published transform, and the lines lie there. Where one of its turns ends there's mostly a gap before the next one begins, so only one line goes over.
 - Paris 4: version 1.2 of [its turns](https://github.com/AndreasHad04/voluta-paris4).
@@ -192,7 +192,7 @@ It takes the fibre nearest to the place, and that can be the one beside it. On h
 
 ## The files in VC3D
 
-The official build e875441 of 24 November opened the stores of PHerc. 332, 1667 and 139 out of the archives, on the public scans. It lists all their lines with their lengths, takes them by itself for fibres that run round (H), and opens the ones I picked. The 94,871 lines of PHerc. 139 take it two to three minutes.
+The official build e875441 of 24 November opened the stores of all six archives, on the public scans. It lists all their lines with their lengths and opens the ones I picked, and it takes those by itself for fibres that run round (H). The 94,871 lines of PHerc. 139 take it two to three minutes.
 
 The store has a point every 0.04 mm, the `.obj` one every 0.15 mm. It's there to look at the lines in other programs, its straight pieces lie up to 0.07 mm beside the line of the store. Every number here was measured on the store.
 

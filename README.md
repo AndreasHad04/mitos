@@ -4,7 +4,7 @@
 
 Fibres that run round a scroll stay on one sheet. Here are 244,123 lines along them, 3,120 m. **[See them in 3D](https://andreashad04.github.io/mitos/)** or as a [film](https://github.com/AndreasHad04/mitos/releases/latest/download/mitos_1080p.mp4) of 18 seconds.
 
-**Is a turn number wrong?** Ask the lines which turn a segment lies on, and where that changes (Python 3.10 or newer):
+**Does a segment stay on its turn?** Ask the lines which turn it lies on, and where it goes over to another (Python 3.10 or newer):
 
 ```
 git clone https://github.com/AndreasHad04/mitos && cd mitos && pip install -r requirements.txt
@@ -19,15 +19,15 @@ PHerc0332_t009: turn 10 on 90%, turn 9 on 10%
 
 ![Turn 9 before and after](figures/turn.jpg)
 
-Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 up to the tear, version 1.1 doesn't. The team's 20 segments of PHerc. 1667 come out on the turns in their names (the long ones start there).
+This is an old fault of mine: turn 9 of my PHerc. 332 lay on turn 10 up to the tear in version 1.0. Version 1.1 mended it, and the store was made after that. The team's 20 segments of PHerc. 1667 come out on the turns in their names (the long ones start there).
 
-**You fit spirals?** The team's [fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) takes the store as it is. Every line is a strip that stays on one turn, rows of points count the turns outward:
+**You fit spirals?** The team's [fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) takes the store as it is. Every line is a strip that stays on one turn, and rows of points count the turns outward, [as far as I trust my numbers](#how-far-to-trust-it):
 
 ```
 python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj
 ```
 
-In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn. With the store it was 84% and 77%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
+In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn (within half a turn). With the store it was 84% and 77% after 6,000 steps with the lines weighed as much as the tracks, but at a third height, with the fitter's own weights and 2,000 steps, the lines only took it from 77% to 78%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
 
 |  | lines | metres |
 | --- | --- | --- |
@@ -60,9 +60,20 @@ Two scrolls the net never saw, random places on hand traced fibres that run roun
 | PHerc. 332 | 2,153 | 74% | 96% | 95% | 72% |
 | PHerc. 1451 | 2,379 | 71% | 94% | 93% | 77% |
 
-Over all of these fibres in the scan, also where my sheet lies beside them or is missing, 56% and 39% of the places have a line, and 88% and 80% are still on the same fibre after 10 mm. PHerc. 1451 is counted without two parts of its turns that lie on wrong sheets. [How I measured](NOTES.md)
+The shares after 10, 20 and 40 mm are of the lines that go on that far. I asked this test seven times while I built the net, and after the third time I added the rule that ends a line.
+
+Over all of these fibres in the scan, also where my sheet lies beside them or is missing, 56% and 29% of the places have a line, and 88% and 80% of the lines that go on that far are still on the same fibre after 10 mm. The table leaves out two parts of PHerc. 1451 where my turns lie on wrong sheets, and this count has them in. [How I measured](NOTES.md)
 
 Paris 4, PHerc. MANB and 139 taught the net, so they can't test it. PHerc. 1667 has no hand traced fibres that I know of. All of 40 random pieces of its lines lie on one fibre.
+
+The turn numbers are mine, and they don't hold everywhere:
+
+- PHerc. 332: turns 44 to 62 are 1 to 3 too low (turn 49 in the first picture is 51), so its rows end at turn 42.
+- PHerc. 1451: below plane 34,900 turns 49 to 51 are 1 too high, and no number holds on 52 to 54 and from 63 on. 24% of its lines lie there, but no point of a row.
+- Paris 4: from turn 68 on mine run ahead of the team's, by 13 to 15 at turn 126, so its rows end at turn 68.
+- PHerc. 139: eight of the team's 37 segments disagree with mine in part, and its rows aren't cut.
+
+On the last two it isn't settled which are right.
 
 Does a line stay on its sheet? Two nets that number the sheets inside a small cube read 300 random places of each scroll: the team's [winding model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) and the net of my [KOLLEMA 3](https://huggingface.co/datasets/andreashad/kollema-windings). The share of pieces, 1.4 mm long on average, that go over to another sheet in both, and the same for the parts of hand traced fibres that the scan confirms:
 
@@ -75,11 +86,11 @@ Does a line stay on its sheet? Two nets that number the sheets inside a small cu
 | PHerc. 139 | 1.1% of 8,020 | none in this scan |
 | Paris 4 | 1.0% of 7,806 | 1.2% of 345 |
 
-Lines I sewed together from two turns they find in 94 to 100% of the cases.
+Lines I sewed together from two turns are found in 94 to 100% of the cases, by each net alone and by both.
 
 ## What it can't do
 
-- 26% and 29% of the places in the table have no line, 44% and 61% over all of these fibres.
+- 26% and 29% of the places in the table have no line, 44% and 71% over all of these fibres.
 - `lines` doesn't notice when a surface jumps to the next sheet. `turns` does, and is as right as my turn numbers.
 - Only fibres that run round the scroll, only 2.4 µm scans.
 
