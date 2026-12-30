@@ -27,7 +27,7 @@ This is an old fault of mine: turn 9 of my PHerc. 332 lay on turn 10 up to the t
 python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj
 ```
 
-In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn (within half a turn). With the store it was 84% and 77% after 6,000 steps with the lines weighed as much as the tracks, but at a third height, with the fitter's own weights and 2,000 steps, the lines only took it from 77% to 78%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
+In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn (within half a turn). With the store it was 84% and 77% after 6,000 steps with the lines weighed as much as the tracks (more than half of the second gain comes from one piece of 164 mm), but at a third height, with the fitter's own weights and 2,000 steps, the lines only took it from 77% to 78%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
 
 |  | lines | metres |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ SCAN=https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/volumes/202
 python mitos.py lines example/PHerc1667_t024_piece $SCAN out
 ```
 
-It reads 610 MB of the scan. That took a laptop 51 to 130 seconds, most of it the connection. In a folder with all turns, lines go on into the next one.
+It reads 610 MB of the scan, and that takes most of the time, one to four minutes here. In a folder with all turns, lines go on into the next one.
 
 ## How far to trust it
 
