@@ -21,7 +21,7 @@ PHerc0332_t009: turn 10 on 90%, turn 9 on 10%
 
 This is an old fault of mine: turn 9 of my PHerc. 332 lay on turn 10 up to the tear in version 1.0. Version 1.1 mended it, and the store was made after that. The team's 20 segments of PHerc. 1667 come out on the turns in their names (the long ones start there).
 
-**You fit spirals?** The team's [fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) takes the store as it is. Every line is a strip that stays on one turn, and rows of points count the turns outward, [as far as I trust my numbers](#how-far-to-trust-it):
+**You fit spirals?** The team's [fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) takes the store as it is. It takes every line for a strip that stays on one turn, and rows of points count the turns outward, [as far as I trust my numbers](#how-far-to-trust-it):
 
 ```
 python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj
@@ -49,7 +49,7 @@ SCAN=https://vesuvius-challenge-open-data.s3.amazonaws.com/PHerc1667/volumes/202
 python mitos.py lines example/PHerc1667_t024_piece $SCAN out
 ```
 
-It reads 610 MB of the scan. That took a laptop 70 to 95 seconds, most of it the connection. In a folder with all turns, lines go on into the next one.
+It reads 610 MB of the scan. That took a laptop 51 to 130 seconds, most of it the connection. In a folder with all turns, lines go on into the next one.
 
 ## How far to trust it
 
@@ -70,7 +70,7 @@ The turn numbers are mine, and they don't hold everywhere:
 
 - PHerc. 332: turns 44 to 62 are 1 to 3 too low (turn 49 in the first picture is 51), so its rows end at turn 42.
 - PHerc. 1451: below plane 34,900 turns 49 to 51 are 1 too high, and no number holds on 52 to 54 and from 63 on. 24% of its lines lie there, but no point of a row.
-- Paris 4: from turn 68 on mine run ahead of the team's, by 13 to 15 at turn 126, so its rows end at turn 68.
+- Paris 4: from turn 68 on mine are higher than the team's, by 13 to 15 at turn 126, so its rows end at turn 68.
 - PHerc. 139: eight of the team's 37 segments disagree with mine in part, and its rows aren't cut.
 
 On the last two it isn't settled which are right.
