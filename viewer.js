@@ -3,7 +3,6 @@ import {OrbitControls} from './OrbitControls.js';
 
 const $ = id => document.getElementById(id);
 const VERSION = 4;
-sessionStorage.removeItem('lost');
 const files = {}, state = {key: '', view: 'scroll', lines: true};
 let shown = null;       // the scroll on the screen
 
