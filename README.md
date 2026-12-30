@@ -64,6 +64,19 @@ Counted stricter, with every fault of my surface against the lines, it's 88% and
 
 Paris 4, PHerc. MANB and 139 taught the net, so they can't test it. PHerc. 1667 has no hand traced fibres that I know of. All of 40 random pieces of its lines lie on one fibre.
 
+Does a line stay on its sheet? Two nets that number the sheets inside a small cube read 300 random places of each scroll: the team's [winding model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) and the net of my [KOLLEMA 3](https://huggingface.co/datasets/andreashad/kollema-windings). The share of pieces, 1.4 mm long on average, that go over to another sheet in both:
+
+|  | my lines | hand traced fibres |
+| --- | --- | --- |
+| PHerc. 332 | 1.3% of 7,789 | 0.9% of 466 |
+| PHerc. 1451 | 3.0% of 7,428 | 2.2% of 409 |
+| PHerc. 1667 | 0.4% of 3,507 | none in this scan |
+| PHerc. MANB | 1.5% of 5,686 | 0.0% of 179 |
+| PHerc. 139 | 1.1% of 8,020 | none in this scan |
+| Paris 4 | 1.0% of 7,806 | 1.2% of 345 |
+
+Lines I sewed together from two turns they find in 94 to 100% of the cases.
+
 ## What it can't do
 
 - 26% and 29% of those places have no line.

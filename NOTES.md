@@ -52,6 +52,32 @@ Random places by length on all hand traced fibres that run round, also those no 
 | PHerc. 1451, on the turns of the release | 1,763 | 0.387 | 0.821 (of 778) | 0.795 (of 376) | 0.879 (of 91) | 0.833 (of 12) |
 | PHerc. 1451, all places | 2,348 | 0.290 | 0.821 (of 778) | 0.795 (of 376) | 0.879 (of 91) | 0.833 (of 12) |
 
+## Do the lines stay on their sheet?
+
+The test above follows hand traced fibres. This one asks the lines themselves, on all six scrolls. I drew 300 places by length on the lines of each scroll and cut a cube of 192 voxels of 9.6 µm (1.8 mm) around each. The winding model v3 of the team and the net of [KOLLEMA 3](https://huggingface.co/datasets/andreashad/kollema-windings) give every voxel a sheet number. Along a line that stays on its sheet the number stays the same. A piece is what runs through the cube, at least 0.6 mm of it. It counts as gone over when the number changes by 0.75 or more along it in both nets. The hand traced fibres are those of KOLLEMA 3 (the pieces the scan confirms) in the same cubes.
+
+|  | pieces | v3 | KOLLEMA 3 | both | hand traced pieces | both |
+| --- | --- | --- | --- | --- | --- | --- |
+| PHerc. 332 | 7,789 | 0.0229 | 0.0196 | 0.0131 | 466 | 0.0086 |
+| PHerc. 1451 | 7,428 | 0.0373 | 0.0419 | 0.0296 | 409 | 0.0220 |
+| PHerc. 1667 | 3,507 | 0.0051 | 0.0074 | 0.0043 |  |  |
+| PHerc. MANB | 5,686 | 0.0171 | 0.0179 | 0.0153 | 179 | 0.0000 |
+| PHerc. 139 | 8,020 | 0.0163 | 0.0175 | 0.0115 |  |  |
+| Paris 4 | 7,806 | 0.0132 | 0.0143 | 0.0104 | 345 | 0.0116 |
+
+The same cubes tell whether the turn numbers fit. Two lines of one turn lie on one sheet, two lines of neighbouring turns one sheet apart (KOLLEMA 3, cubes across the seam left out):
+
+|  | same turn | pairs | next turn | pairs | sewn lines found |
+| --- | --- | --- | --- | --- | --- |
+| PHerc. 332 | 0.984 | 3,016 | 0.935 | 7,547 | 0.954 of 409 |
+| PHerc. 1451 | 0.985 | 4,565 | 0.912 | 11,208 | 0.938 of 660 |
+| PHerc. 1667 | 0.999 | 1,855 | 0.981 | 4,573 | 0.998 of 646 |
+| PHerc. MANB | 0.996 | 3,672 | 0.964 | 9,019 | 0.985 of 777 |
+| PHerc. 139 | 0.992 | 6,921 | 0.933 | 16,224 | 0.937 of 851 |
+| Paris 4 | 0.987 | 5,544 | 0.929 | 13,926 | 0.950 of 785 |
+
+A sewn line is the first half of one line and the second half of a line on the next turn. v3 is no independent judge here, my turn numbers were made with it. The net of KOLLEMA 3 learned from hand traced fibres of PHerc. 332, 1451, 139 and Paris 4, never from PHerc. MANB. PHerc. 139 has no hand traced fibres in this scan, PHerc. 1667 has none that I know of.
+
 ## In a spiral fit
 
 The team's [spiral fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) reads `PHerc0332_fibres.vcobj` as it is: 14,052 fibres, all of them running round the scroll (H), in the voxels of the scan. It takes a fibre as a strip that stays on one turn. The 552 rows of points it takes as relative winding numbers. They go outward from line to line, every 3 mm of height and every 15 degrees, and each point has the turn number of its line. For a fit at 9.6 µm set `fit_volume_level` to 2, every other default stays. It reads one store, so your own patches, tracks and points have to go into the same one. The team's `vc_object_ingest --db PHerc0332_fibres.vcobj` with your files is made for that, their readme shows it. For my test I put the tracks beside the lines with the team's Python library, not with that command.
