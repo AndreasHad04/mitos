@@ -27,7 +27,7 @@ Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 up to the tear, version 1.1
 python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj
 ```
 
-In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres stayed on one turn. With the store it was 82% and 75%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
+In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn. With the store it was 82% and 75%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
 
 |  | lines | metres |
 | --- | --- | --- |
@@ -53,18 +53,18 @@ It reads 610 MB of the scan. That took a laptop 70 to 95 seconds, most of it the
 
 ## How far to trust it
 
-Random places on hand traced fibres of two scrolls the net never saw:
+Two scrolls the net never saw, random places on hand traced fibres that run round. The table counts the places where my sheet follows the fibre:
 
 |  | places | with a line | same fibre after 10 mm | 20 mm | 40 mm |
 | --- | --- | --- | --- | --- | --- |
 | PHerc. 332 | 2,153 | 74% | 96% | 95% | 72% |
 | PHerc. 1451 | 2,379 | 71% | 94% | 93% | 77% |
 
-Counted stricter, with every fault of my surface against the lines, it's 88% and 80% after 10 mm. With its two parts on wrong sheets, PHerc. 1451 has 49%. [How I measured](NOTES.md)
+Over all of these fibres in the scan, also where my sheet lies beside them or is missing, 56% and 39% of the places have a line, and 88% and 80% are still on the same fibre after 10 mm. PHerc. 1451 is counted without two parts of its turns that lie on wrong sheets. [How I measured](NOTES.md)
 
 Paris 4, PHerc. MANB and 139 taught the net, so they can't test it. PHerc. 1667 has no hand traced fibres that I know of. All of 40 random pieces of its lines lie on one fibre.
 
-Does a line stay on its sheet? Two nets that number the sheets inside a small cube read 300 random places of each scroll: the team's [winding model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) and the net of my [KOLLEMA 3](https://huggingface.co/datasets/andreashad/kollema-windings). The share of pieces, 1.4 mm long on average, that go over to another sheet in both:
+Does a line stay on its sheet? Two nets that number the sheets inside a small cube read 300 random places of each scroll: the team's [winding model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) and the net of my [KOLLEMA 3](https://huggingface.co/datasets/andreashad/kollema-windings). The share of pieces, 1.4 mm long on average, that go over to another sheet in both, and the same for the parts of hand traced fibres that the scan confirms:
 
 |  | my lines | hand traced fibres |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Lines I sewed together from two turns they find in 94 to 100% of the cases.
 
 ## What it can't do
 
-- 26% and 29% of those places have no line.
+- 26% and 29% of the places in the table have no line, 44% and 61% over all of these fibres.
 - `lines` doesn't notice when a surface jumps to the next sheet. `turns` does, and is as right as my turn numbers.
 - Only fibres that run round the scroll, only 2.4 µm scans.
 

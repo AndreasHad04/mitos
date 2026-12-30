@@ -21,7 +21,7 @@ The settings of the drawer come from other turns of Paris 4. The rule was writte
 
 ## The test
 
-Random places on hand traced fibres, about one for every 4 mm of fibre. Is there a line within 40 µm of the place on the flat sheet? If so I go 5, 10, 20 and 40 mm on along the hand traced fibre. Is the line still within 40 µm of it, is it on something else, or has it ended? The shares count the lines that go on that far.
+Random places on hand traced fibres that run round, about one for every 4 mm of fibre. A place counts where my sheet follows the fibre: the fibre lies on the same turn 1 mm before and 1 mm after, at most 60 µm beside the surface (the mean over 1 mm), and runs along the turn within 18 degrees. All other places are only in the count after this one. Is there a line within 40 µm of the place on the flat sheet? If so I go 5, 10, 20 and 40 mm on along the hand traced fibre. Is the line still within 40 µm of it, is it on something else, or has it ended? The shares count the lines that go on that far.
 
 These are the files of the release, read back out of the archives:
 
@@ -42,7 +42,7 @@ How many ways stand behind the shares:
 
 I asked this test seven times while I built the net. The rule that ends a line came after the third time. Its value of 0.80 comes from Paris 4, where ways that stay over it are right at 96 to 99% and the others at 75 to 92%. A second net, taught the same way from another random start, has a line at 0.789 and 0.667 of the places, 0.978 and 0.959 of them still right after 10 mm.
 
-## A stricter count in the scan
+## Over all of these fibres in the scan
 
 Random places by length on all hand traced fibres that run round, also those no turn of mine comes near. The line has to lie within 40 µm in all three directions, so every fault of my surface counts against it.
 
@@ -51,6 +51,8 @@ Random places by length on all hand traced fibres that run round, also those no 
 | PHerc. 332 | 2,638 | 0.559 | 0.900 (of 1,862) | 0.879 (of 1,071) | 0.912 (of 441) | 0.936 (of 94) |
 | PHerc. 1451, on the turns of the release | 1,763 | 0.387 | 0.821 (of 778) | 0.795 (of 376) | 0.879 (of 91) | 0.833 (of 12) |
 | PHerc. 1451, all places | 2,348 | 0.290 | 0.821 (of 778) | 0.795 (of 376) | 0.879 (of 91) | 0.833 (of 12) |
+
+I wrote a second program for this count, with random places of its own. It has a line at 0.567 of 2,303 places on PHerc. 332 and at 0.360 of 3,626 on PHerc. 1451, on the turns of the release, and 0.882 and 0.818 of them still right after 10 mm.
 
 ## Do the lines stay on their sheet?
 
@@ -64,6 +66,8 @@ The test above follows hand traced fibres. This one asks the lines themselves, o
 | PHerc. MANB | 5,686 | 0.0171 | 0.0179 | 0.0153 | 179 | 0.0000 |
 | PHerc. 139 | 8,020 | 0.0163 | 0.0175 | 0.0115 |  |  |
 | Paris 4 | 7,806 | 0.0132 | 0.0143 | 0.0104 | 345 | 0.0116 |
+
+I laid the scan out straight along 36 of these pieces, drawn at random and mixed: from each scroll four that both nets call gone over and two where both changed by less than 0.3. Of the 24 that were called, 8 leave their sheet in the scan, 7 stay on it and 9 can't be told. Of the other 12, 11 stay and 1 leaves. So a call of both nets is a place to look at, and the shares above aren't a count of faults.
 
 The same cubes tell whether the turn numbers fit. Two lines of one turn lie on one sheet, two lines of neighbouring turns one sheet apart (KOLLEMA 3, cubes across the seam left out):
 
@@ -80,7 +84,7 @@ A sewn line is the first half of one line and the second half of a line on the n
 
 ## In a spiral fit
 
-The team's [spiral fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) reads `PHerc0332_fibres.vcobj` as it is: 14,052 fibres, all of them running round the scroll (H), in the voxels of the scan. It takes a fibre as a strip that stays on one turn. The 552 rows of points it takes as relative winding numbers. They go outward from line to line, every 3 mm of height and every 15 degrees, and each point has the turn number of its line. For a fit at 9.6 µm set `fit_volume_level` to 2, every other default stays. It reads one store, so your own patches, tracks and points have to go into the same one. The team's `vc_object_ingest --db PHerc0332_fibres.vcobj` with your files is made for that, their readme shows it. For my test I put the tracks beside the lines with the team's Python library, not with that command.
+The team's [spiral fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) reads `PHerc0332_fibres.vcobj` as it is: 14,052 lines, all of them running round the scroll (H), in the voxels of the scan. It takes a fibre as a strip that stays on one turn. The 552 rows of points it takes as relative winding numbers. They go outward from line to line, every 3 mm of height and every 15 degrees, and each point has the turn number of its line. For a fit at 9.6 µm set `fit_volume_level` to 2, every other default stays. It reads one store, so your own patches, tracks and points have to go into the same one. The team's `vc_object_ingest --db PHerc0332_fibres.vcobj` with your files is made for that, their readme shows it. For my test I put the tracks beside the lines with the team's Python library, not with that command.
 
 I fitted planes 7,600 to 10,000 of PHerc. 332 (5.8 mm of its height) twice. Both fits had the public [surface prediction](https://scrollprize.org/data_browser) as 37,026 tracks, the public normals, and no patch and no shell. 1,453 lines and 47 rows of the release lie in that piece. The only difference is that they're switched off in one of the two. Each fit took 6,000 steps, about an hour on a laptop without its graphics card. I chose the settings on another piece, by how well the tracks and the lines themselves are met.
 

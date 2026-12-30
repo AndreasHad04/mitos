@@ -89,7 +89,7 @@ def lines(a):
         raise SystemExit('No fibre was found. Does the segment lie on papyrus, does its inner face look to the middle of the scroll, and are '
                          'its places voxels of level 0 of this scan?')
     files, mm = store.write(a.out, F, volume(a), scan.um), np.array([f['mm'] for f in F])
-    print(f'{len(F)} fibres of {a.least:g} mm and more, {mm.sum() / 1000:.2f} m, middle {np.median(mm):.1f} mm, longest '
+    print(f'{len(F)} lines of {a.least:g} mm and more, {mm.sum() / 1000:.2f} m, middle {np.median(mm):.1f} mm, longest '
           f'{mm.max():.1f} mm, over the end of a turn {sum(len(set(f["turn"])) > 1 for f in F)}, {time.time() - t0:.0f} s')
     print('written', *files)
 
