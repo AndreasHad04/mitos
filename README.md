@@ -27,7 +27,7 @@ Turn 9 of my PHerc. 332: version 1.0 lies on turn 10 up to the tear, version 1.1
 python fit_spiral.py --inputs spiral-inputs.json --object-store PHerc0332_fibres.vcobj
 ```
 
-In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn. With the store it was 82% and 75%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
+In short fits at two heights of PHerc. 332, 68% of the way along hand traced fibres that run round stayed on one turn. With the store it was 84% and 77%. The fitter reads one store, so your own patches, points and tracks go into the same file ([how](NOTES.md)).
 
 |  | lines | metres |
 | --- | --- | --- |

@@ -84,24 +84,24 @@ A sewn line is the first half of one line and the second half of a line on the n
 
 ## In a spiral fit
 
-The team's [spiral fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) reads `PHerc0332_fibres.vcobj` as it is: 14,052 lines, all of them running round the scroll (H), in the voxels of the scan. It takes a fibre as a strip that stays on one turn. The 552 rows of points it takes as relative winding numbers. They go outward from line to line, every 3 mm of height and every 15 degrees, and each point has the turn number of its line. For a fit at 9.6 µm set `fit_volume_level` to 2, every other default stays. It reads one store, so your own patches, tracks and points have to go into the same one. The team's `vc_object_ingest --db PHerc0332_fibres.vcobj` with your files is made for that, their readme shows it. For my test I put the tracks beside the lines with the team's Python library, not with that command.
+The team's [spiral fitter](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting) reads `PHerc0332_fibres.vcobj` as it is: 14,052 lines, all of them running round the scroll (H), in the voxels of the scan. It takes a fibre as a strip that stays on one turn. The 552 rows of points it takes as relative winding numbers. They go outward from line to line, every 3 mm of height and every 15 degrees, and each point has the turn number of its line. They end at turn 42. On PHerc. 332 the numbers of turns 44 to 62 are too low, by 1 on 44 to 46, by 2 on 47 to 53 and by 3 on 54 to 62. The lines there are fine as strips, only their numbers are not. For a fit at 9.6 µm set `fit_volume_level` to 2, every other default stays. It reads one store, so your own patches, tracks and points have to go into the same one. The team's `vc_object_ingest --db PHerc0332_fibres.vcobj` with your files is made for that, their readme shows it. For my test I put the tracks beside the lines with the team's Python library, not with that command.
 
-I fitted planes 7,600 to 10,000 of PHerc. 332 (5.8 mm of its height) twice. Both fits had the public [surface prediction](https://scrollprize.org/data_browser) as 37,026 tracks, the public normals, and no patch and no shell. 1,453 lines and 47 rows of the release lie in that piece. The only difference is that they're switched off in one of the two. Each fit took 6,000 steps, about an hour on a laptop without its graphics card. I chose the settings on another piece, by how well the tracks and the lines themselves are met.
+I fitted planes 7,600 to 10,000 of PHerc. 332 (5.8 mm of its height) twice. Both fits had the public [surface prediction](https://scrollprize.org/data_browser) as 37,026 tracks, the public normals, and no patch and no shell. 1,453 lines and 46 rows of the release lie in that piece. The only difference is that they're switched off in one of the two. Each fit took 6,000 steps, about an hour on a laptop without its graphics card. I chose the settings on another piece, by how well the tracks and the lines themselves are met.
 
-17 pieces of the team's hand traced fibres run round in there, 1,374 mm in all. No fit has seen them. A fibre stays on one sheet, so its turn (the winding of the fitted spiral, with the angle taken off) has to stay the same:
+18 pieces of the team's hand traced fibres run round in there, 1,384 mm in all. No fit has seen them. A fibre stays on one sheet, so its turn (the winding of the fitted spiral, with the angle taken off) has to stay the same:
 
 | along hand traced fibres | within a quarter turn | within half a turn | on the same sheet 10 mm on | 20 mm on | 40 mm on |
 | --- | --- | --- | --- | --- | --- |
-| without the lines | 0.416 | 0.679 | 0.692 | 0.616 | 0.565 |
-| with the lines | 0.554 | 0.821 | 0.736 | 0.694 | 0.691 |
+| without the lines | 0.420 | 0.681 | 0.692 | 0.616 | 0.565 |
+| with the lines | 0.619 | 0.844 | 0.767 | 0.733 | 0.730 |
 
-11 of the 17 pieces gained within half a turn. The one that gained most is 183 mm long and goes over 7 turns, without it the share goes from 73% to 81%. Fibres that run up lost a little, 88% to 85% within half a turn.
+15 of the 18 pieces gained within half a turn, 2 lost. The one that gained most is 183 mm long and goes over 7 turns, without it the share goes from 73% to 83%. Fibres that run up stayed about the same, 88% and 87% within half a turn.
 
-The rows count. For 100 of my turns the fit without the store has 92, with it 100 (in the middle of the 23 rows that lie wholly in the piece). A point of a row lies within half a turn of its number at 26% of the places without the store and at 97% with it. That's against my own turn numbers, the hand traced fibres know nothing of them.
+The rows count too. In the second piece below 31 of them lie wholly inside. A point of a row lies within half a turn of its number at 44% of the places without the store and at 99% with it. That's against my own turn numbers, the hand traced fibres know nothing of them.
 
-These were short fits, 6,000 steps in place of 30,000, with the pull to the nearest turn from step 5,000 on (by default it's 25,000), and the lines weighed as much as the tracks (`loss_weight_unattached_pcl_radius` 50, `loss_weight_unattached_pcl_dt` 10, `sample_count_unattached_pcls_per_step` 2000). On the piece where I tried the settings, planes 25,800 to 28,200, it went from 73% to 77% within half a turn, and with the fitter's own weights and 2,000 steps from 77% to 78%.
+These were short fits, 6,000 steps in place of 30,000, with the pull to the nearest turn from step 5,000 on (by default it's 25,000), and the lines weighed as much as the tracks (`loss_weight_unattached_pcl_radius` 50, `loss_weight_unattached_pcl_dt` 10, `sample_count_unattached_pcls_per_step` 2000). On the piece where I tried the settings, planes 25,800 to 28,200, it went from 73% to 77% within half a turn, and with the fitter's own weights and 2,000 steps from 77% to 78%. Those two were made with rows out to turn 62, wrong numbers included.
 
-I did it once more, with the same settings, on planes 13,200 to 15,600, where the most hand traced fibres are left, with another random start. 20 pieces run round there, 1,413 mm. Within half a turn it went from 68% to 75%, within a quarter turn from 40% to 50%, and on the same sheet 40 mm on from 50% to 62%. Most of that comes from one piece of 164 mm, without it it's 72% to 74%. 11 pieces gained and 8 lost. The fibres that run up lost again, 89% to 83%. So the lines hold a fit on its sheet where it would slip over several turns, elsewhere they change little.
+I did it once more, with the same settings, on planes 13,200 to 15,600, where the most hand traced fibres are left, with another random start. 20 pieces run round there, 1,413 mm. Within half a turn it went from 68% to 77%, within a quarter turn from 40% to 51%, and on the same sheet 40 mm on from 50% to 63%. More than half of that comes from one piece of 164 mm, without it it's 72% to 77%. 15 pieces gained and 4 lost. The fibres that run up stayed about the same, 89% and 88%. So the lines help most where a fit would slip over several turns.
 
 ## Which turn a segment lies on
 
@@ -163,7 +163,7 @@ The same on turn 49 of PHerc. 332, the one in the first picture, finer: 20 rando
 | PHerc. 139 | 118 | 11,784 | 94,871 | 1,157 | 8.9 mm | 120.4 mm | 1,042 | 1 |
 | Paris 4 | 133 | 10,017 | 73,627 | 1,038 | 10.1 mm | 130.4 mm | 1,292 | 239 |
 
-- PHerc. 332: version 1.1 of [its turns](https://github.com/AndreasHad04/voluta-pherc0332).
+- PHerc. 332: version 1.1 of [its turns](https://github.com/AndreasHad04/voluta-pherc0332). The numbers of turns 44 to 62 are too low, by 1 on 44 to 46, by 2 on 47 to 53 and by 3 on 54 to 62.
 - PHerc. 1451: [its turns](https://github.com/AndreasHad04/voluta-pherc1451) without 20 to 48 below plane 34,900 and 49 to 61 below plane 31,500. There they lie on wrong sheets. Those parts come out with version 1.2.
 - PHerc. 1667 and PHerc. MANB: [these](https://github.com/AndreasHad04/voluta-pherc1667) and [these](https://github.com/AndreasHad04/voluta-phercmanb) turns.
 - PHerc. 139: [its turns](https://github.com/AndreasHad04/pherc139-unrolled) lie in the 9.4 µm scan 20250728140407. I moved them into the 2.4 µm scan 20260102150214 with the published transform, and the lines lie there. Where one of its turns ends there's mostly a gap before the next one begins, so only one line goes over.
