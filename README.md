@@ -75,18 +75,18 @@ The turn numbers are mine, and they don't hold everywhere:
 
 On the last two it isn't settled which are right.
 
-Does a line stay on its sheet? Two nets that number the sheets inside a small cube read 300 random places of each scroll: the team's [winding model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) and the net of my [KOLLEMA 3](https://huggingface.co/datasets/andreashad/kollema-windings). The share of pieces, 1.4 mm long on average, that go over to another sheet in both, and the same for the parts of hand traced fibres that the scan confirms:
+Does a line stay on its sheet? Three nets that number the sheets inside a small cube read 300 random places of each scroll: the team's winding models [v3](https://huggingface.co/scrollprize/winding_surface_model_v3) and [v4](https://huggingface.co/scrollprize/winding_surface_model_v4) and the net of my [KOLLEMA 3](https://huggingface.co/datasets/andreashad/kollema-windings). The share of pieces, 1.4 mm long on average, that go over to another sheet in all three, and the same for the parts of hand traced fibres that the scan confirms:
 
 |  | my lines | hand traced fibres |
 | --- | --- | --- |
-| PHerc. 332 | 1.3% of 7,789 | 0.9% of 466 |
-| PHerc. 1451 | 3.0% of 7,428 | 2.2% of 409 |
-| PHerc. 1667 | 0.4% of 3,507 | none in this scan |
-| PHerc. MANB | 1.5% of 5,686 | 0.0% of 179 |
-| PHerc. 139 | 1.1% of 8,020 | none in this scan |
-| Paris 4 | 1.0% of 7,806 | 1.2% of 345 |
+| PHerc. 332 | 0.9% of 7,789 | 0.4% of 466 |
+| PHerc. 1451 | 2.0% of 7,428 | 1.0% of 409 |
+| PHerc. 1667 | 0.3% of 3,507 | none in this scan |
+| PHerc. MANB | 1.1% of 5,686 | 0.0% of 179 |
+| PHerc. 139 | 0.7% of 8,020 | none in this scan |
+| Paris 4 | 0.6% of 7,806 | 0.6% of 345 |
 
-Lines I sewed together from two turns are found in 94 to 100% of the cases, by each net alone and by both.
+Lines I sewed together from two turns are found in 92 to 100% of the cases by all three nets together, and in 94 to 100% by each net alone.
 
 ## What it can't do
 
