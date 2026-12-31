@@ -164,8 +164,8 @@ The same on turn 49 of PHerc. 332, the one in the first picture, finer: 20 rando
 | Paris 4 | 133 | 10,017 | 73,627 | 1,038 | 10.1 mm | 130.4 mm | 1,292 | 239 |
 
 - PHerc. 332: version 1.1 of [its turns](https://github.com/AndreasHad04/voluta-pherc0332). The numbers of turns 44 to 62 are too low, by 1 on 44 to 46, by 2 on 47 to 53 and by 3 on 54 to 62.
-- PHerc. 1451: [its turns](https://github.com/AndreasHad04/voluta-pherc1451) without 20 to 48 below plane 34,900 and 49 to 61 below plane 31,500. There they lie on wrong sheets. Those parts come out with version 1.2. In what is left below plane 34,900 turns 49 to 51 are one too high, and on 52 to 54 and from 63 on I know no number that holds. 5,992 of the 24,930 lines reach into that part, 24%.
-- PHerc. 1667 and PHerc. MANB: [these](https://github.com/AndreasHad04/voluta-pherc1667) and [these](https://github.com/AndreasHad04/voluta-phercmanb) turns.
+- PHerc. 1451: [its turns](https://github.com/AndreasHad04/voluta-pherc1451) without 20 to 48 below plane 34,900 and 49 to 61 below plane 31,500. There they lie on wrong sheets. In what is left below plane 34,900 turns 49 to 51 are one too high, and on 52 to 54 and from 63 on I know no number that holds. 5,992 of the 24,930 lines reach into that part, 24%.
+- PHerc. 1667 and PHerc. MANB: version 1.0 of [these](https://github.com/AndreasHad04/voluta-pherc1667) and [these](https://github.com/AndreasHad04/voluta-phercmanb) turns.
 - PHerc. 139: [its turns](https://github.com/AndreasHad04/pherc139-unrolled) lie in the 9.4 µm scan 20250728140407. I moved them into the 2.4 µm scan 20260102150214 with the published transform, and the lines lie there. Where one of its turns ends there's mostly a gap before the next one begins, so only one line goes over.
 - Paris 4: version 1.2 of [its turns](https://github.com/AndreasHad04/voluta-paris4).
 
